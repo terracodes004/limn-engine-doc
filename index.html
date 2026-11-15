@@ -1,1 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Limn Engine — Home</title>
 
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="search.css">
+<link rel="manifest" href="manifest.json">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-K5KW1W2ZXR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-K5KW1W2ZXR');
+</script>
+<meta name="description" content="Limn Engine — A lightweight, high-performance 2D HTML5 Canvas game engine framework featuring an automated dual-canvas baking system, advanced physics, kinematic projectiles, multi-channel sound cloning, and built-in particle systems for rapid indie web game development.">
+<meta name="keywords" content="Limn Engine, HTML5 game engine, 2D canvas framework, javascript game development, epic.js, dual canvas optimization, performance.now easing, web audio polyphony, game physics library, indie game tools">
+<meta name="author" content="Owolabi Kehinde">
+<meta name="robots" content="index, follow">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Limn Engine — High-Performance 2D HTML5 Canvas Game Framework">
+<meta property="og:description" content="Build fast browser games without the overhead. Features native dynamic tile blitting, multi-channel sound mixing, automatic viewport culling, and zero-dependency math pipelines.">
+<meta property="og:image" content="img/logo.png">
+
+<meta property="twitter:card" content="summary_large_image">
+<meta property="twitter:title" content="Limn Engine — High-Performance 2D HTML5 Canvas Game Framework">
+<meta property="twitter:description" content="Build fast browser games without the overhead. Features native dynamic tile blitting, multi-channel sound mixing, automatic viewport culling, and zero-dependency math pipelines.">
+<meta property="twitter:image" content="img/logo.png">
+
+<meta name="theme-color" content="#000321">
+
+<style>
+  .cta-slider {
+    position: relative;
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 10px;
+  }
+
+  .cta-track {
+    display: flex;
+    transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform;
+  }
+
+  .cta-slide {
+    flex: 0 0 100%;
+    min-width: 100%;
+    padding: 14px 20px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 15px;
+    border-radius: 10px;
+    box-sizing: border-box;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .cta-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .cta-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.22);
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .cta-dot:hover { background: rgba(255, 255, 255, 0.45); }
+
+  .cta-dot.active {
+    background: var(--accent, #ff638c);
+    width: 22px;
+    border-radius: 4px;
+    box-shadow: 0 0 10px rgba(255, 99, 140, 0.6);
+  }
+
+  #installAppBtn {
+    display: none;
+    margin: 14px auto 0;
+    padding: 3mm 5mm;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cta-track { transition: none; }
+  }
+</style>
+
+<script src="head.js" defer></script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js');
+}
+
+let deferredPrompt;
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+
+  const showButton = () => {
+    const installBtn = document.getElementById('installAppBtn');
+    if (installBtn) {
+      installBtn.style.display = 'inline-block';
+
+      installBtn.addEventListener('click', async () => {
+        if (!deferredPrompt) return;
+
+        installBtn.style.display = 'none';
+        deferredPrompt.prompt();
+
+        const { outcome } = await deferredPrompt.userChoice;
+        console.log(`User choice: ${outcome}`);
+        deferredPrompt = null;
+      });
+    }
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', showButton);
+  } else {
+    showButton();
+  }
+});
+
+window.addEventListener('appinstalled', () => {
+  const installBtn = document.getElementById('installAppBtn');
+  if (installBtn) {
+    installBtn.style.display = 'none';
+  }
+  deferredPrompt = null;
+});
+</script>
+</head>
+<body>
+
+<header>
+  <div id="auth-container" style="position: absolute; top: 20px; right: 20px; z-index: 10;">
+    <div id="auth-buttons">
+      <button class="btn-signin btn-signin-ghost" onclick="window.location.href='/signup'">🔐 Sign In / Register</button>
+    </div>
+
+    <div id="user-dropdown" style="display: none; position: relative;">
+      <button id="dropdown-toggle" style="background: none; border: none; cursor: pointer; display: flex; align-items: center; padding: 0; position: relative;">
+        <img id="user-avatar" src="img/logo.png" alt="Avatar" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid #3b82f6;" />
+        <span id="avatar-badge" style="position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; background: #ef4444; border-radius: 50%; border: 2px solid #0f172a; display: none; box-shadow: 0 0 8px rgba(239,68,68,0.5); align-items: center; justify-content: center; font-size: 10px; font-weight: 700; color: white; padding: 0 4px; box-sizing: border-box;"></span>
+      </button>
+
+      <div id="dropdown-menu" class="hidden" style="position: absolute; right: 0; top: 120%; width: 220px; background-color: #0f172a; border: 1px solid #1e293b; border-radius: 8px; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5); z-index: 100; text-align: left;">
+        <div style="padding: 12px 16px; border-bottom: 1px solid #1e293b; background: #020617; border-top-left-radius: 8px; border-top-right-radius: 8px;">
+          <p style="font-size: 10px; color: #94a3b8; margin: 0; text-transform: uppercase; letter-spacing: 0.5px;">Signed in as</p>
+          <p id="user-email-display" style="font-size: 13px; font-weight: 600; color: #f8fafc; margin: 2px 0 0 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"></p>
+        </div>
+
+        <div style="padding: 6px 0;">
+          <a href="/index.html" class="dropdown-item">Dashboard Home</a>
+          <a href="#" id="open-search-modal" class="dropdown-item" style="display: flex; align-items: center; gap: 8px;">
+            <span>Search Docs</span>
+          </a>
+          <a href="/my-games.html" class="dropdown-item">My Games</a>
+          <a href="#" id="my-profile-link" class="dropdown-item" style="display: flex; justify-content: space-between; align-items: center;">
+            <span>My Profile</span>
+            <span id="profile-badge" style="display: none; background: #ef4444; color: white; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 10px; line-height: 1.4;">!</span>
+          </a>
+          <a href="/inbox.html" id="inbox-link" class="dropdown-item" style="display: flex; justify-content: space-between; align-items: center;">
+            <span>Inbox</span>
+            <span id="inbox-badge" style="display: none; background: #ef4444; color: white; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 10px; line-height: 1.4;">!</span>
+          </a>
+          <a href="/settings.html" id="settings-link" class="dropdown-item" style="display: flex; justify-content: space-between; align-items: center;">
+            <span>Settings</span>
+            <span id="settings-badge" style="display: none; background: #ef4444; color: white; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 10px; line-height: 1.4;">!</span>
+          </a>
+        </div>
+
+        <div style="border-top: 1px solid #1e293b; margin: 4px 0;"></div>
+
+        <button id="logout-btn" class="dropdown-item" style="color: #ef4444; font-weight: 500; background: none; border: none; width: 100%; text-align: left; cursor: pointer;">Log Out</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="user-banner" style="display: none;"></div>
+  <img src="img/logo.png" id="logo" alt="Limn Engine">
+  <div class="con">
+    <h1>Limn Engine</h1>
+    <center><p class="hero-text" style="color:white;">A zero-config 2D game engine for the browser. One file. No npm. Just creativity.</p></center>
+
+    <div class="cta-slider" id="ctaSlider">
+      <div class="cta-track" id="ctaTrack">
+        <a href="/arcade/" class="btn-primary cta-slide">🎮 Enter the Arcade</a>
+        <a href="editor/" class="btn-secondary cta-slide">🚀 Build a Game</a>
+        <a href="tutorial.html" class="btn-secondary cta-slide">📚 Learn the Engine →</a>
+        <a href="asset/epic.js" download class="btn-primary cta-slide">⬇ Download epic.js</a>
+      </div>
+      <div class="cta-dots" id="ctaDots" role="tablist" aria-label="Call to action"></div>
+    </div>
+
+    <button id="installAppBtn" class="btn-secondary">📱 Install App</button>
+  </div>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="index.html">🏠 Home</a></li>
+    <li><a href="tutorial.html">📚 Tutorial</a></li>
+    <li><a href="reference.html">🗒 Reference</a></li>
+    <li><a href="download.html">⬇ Download</a></li>
+    <li class="dropdown">
+      <a href="/arcade/" class="dropbtn">🎮 Arcade ▾</a>
+      <div class="dropdown-content">
+        <a href="/arcade/">Browse Games</a>
+        <a href="/arcade/leaderboard.html">Leaderboard</a>
+        <a href="/editor/">Make a Game</a>
+      </div>
+    </li>
+    <li class="nav-spacer"></li>
+  </ul>
+</nav>
+
+<main>
+  <h1>Welcome to Limn Engine</h1>
+  <fieldset>
+    <legend><h2>What is Limn Engine?</h2></legend>
+    <article>
+      <p><b>Limn Engine</b> is the fourth generation of the TCJSGame project, built by Owolabi Kehinde. Starting as JGame in 2023, it evolved through TCGame and TCJSGame into a complete architectural upgrade.</p>
+      <details>
+        <summary>see more...</summary>
+        <p>It stays true to its roots: no build tools, no complex setup. Just a single <code>epic.js</code> file and your creativity.</p>
+        <p>A powerful, beginner-friendly JavaScript 2D game engine built on HTML5 Canvas — with component-based architecture, physics, particles, tilemap support, and a dual-canvas rendering pipeline.</p>
+        <div class="tip">💡 <b>Without an engine:</b> you'd manually draw pixels, handle keyboard events, manage the game loop, and write collision detection. Limn does all of that for you.</div>
+        <table>
+          <tr><th>Feature</th><th>What Limn gives you</th></tr>
+          <tr><td><b>Display</b></td><td>Canvas, game loop, keyboard + mouse + touch input</td></tr>
+          <tr><td><b>Component</b></td><td>Rect, image, and text objects with built-in physics</td></tr>
+          <tr><td><b>Camera</b></td><td>Follow, smooth follow, zoom, shake, rotation shake</td></tr>
+          <tr><td><b>Particles</b></td><td>emit, burst, emitters, and 6 built-in presets</td></tr>
+          <tr><td><b>TileMap</b></td><td>Grid-based levels with runtime tile editing</td></tr>
+          <tr><td><b>AnimatedSprite</b></td><td>Spritesheet animation with named clips</td></tr>
+          <tr><td><b>SoundManager</b></td><td>SFX, music, volume control, mute</td></tr>
+        </table>
+      </details>
+    </article>
+  </fieldset>
+  <fieldset>
+    <legend><h2>Your First Game – Setup</h2></legend>
+    <article>
+      <p>Create an HTML file, include <code>epic.js</code>, and write the code below. You'll see a red square on a canvas in seconds.</p>
+      <details>
+        <summary>see more...</summary>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;title&gt;My Limn Game&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;script src="epic.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+const display = new Display();
+display.perform(); 
+display.start(800, 600);
+const player = new Component(50, 50, "red", 400, 300, "rect");          
+display.add(player);
+          
+function update(dt) {
+    if (display.keys[39]) player.speedX =  4;
+    if (display.keys[37]) player.speedX = -4;
+    else player.speedX = 0;
+}
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        <p>✅ <code>start()</code> creates an 800×600 canvas and starts the game loop. The red square appears because <code>display.add(player)</code> tells the engine to draw it every frame.</p>
+        <div class="warn">⚠️ Your <code>Display</code> instance <b>must</b> be assigned to a variable named <code>display</code> — the engine uses this name internally.</div>
+      </details>
+    </article>
+  </fieldset>
+  <fieldset>
+    <legend><h2>Learn the Engine</h2></legend>
+    <article>
+      <p>Limn Engine is structured into four progressive skill levels. Pick yours and start building.</p>
+      <details>
+        <summary>see more...</summary>
+        <p>Head to the <a href="tutorial.html">Tutorial page</a> to choose your level. If you already know TCJSGame v3 you only need to learn the new features.</p>
+        <p>For a full API reference, see the <a href="reference.html">Reference page</a>.</p>
+        <table>
+          <tr><th>Level</th><th>Who it's for</th><th>Link</th></tr>
+          <tr><td><span class="badge lv1">Level 1</span></td><td>First-time game devs — shapes, keys, collision</td><td><a href="beginner.html">Beginner →</a></td></tr>
+          <tr><td><span class="badge lv2">Level 2</span></td><td>Comfortable with JS — physics, camera, tilemaps</td><td><a href="intermidate.html">Intermediate →</a></td></tr>
+          <tr><td><span class="badge lv3">Level 3</span></td><td>Building full games — particles, scenes, shakes</td><td><a href="advance.html">Advanced →</a></td></tr>
+          <tr><td><span class="badge lv4">Level 4</span></td><td>Engine internals — perform(), deltaTime, pipelines</td><td><a href="10x.html">10x →</a></td></tr>
+        </table>
+      </details>
+    </article>
+  </fieldset>
+  <fieldset>
+    <legend><h2>Case Study: Space Shooter</h2></legend>
+    <article>
+      <p>Learn how to build a complete arcade space shooter using particles, camera shake, scenes, and deltaTime movement.</p>
+      <details>
+        <summary>see more...</summary>
+        <p>This walkthrough covers: linear gradient background, rocket exhaust particles, enemy spawning arrays, collision + explosions, invincibility frames, bullet limits, and game-over logic.</p>
+        <p><a href="alien.html">Read the full case study →</a> &nbsp;|&nbsp; <a href="test9.html" target="_blank">Play the live demo →</a></p>
+      </details>
+    </article>
+  </fieldset>
+  <fieldset>
+    <legend><h2>What's New in v4</h2></legend>
+    <article>
+      <details>
+        <summary>see more...</summary>
+        <table>
+          <tr><th>Feature</th><th>Description</th></tr>
+          <tr><td><b>Dual-Canvas Renderer</b></td><td>perform() activates an offscreen buffer for static objects — massive performance gain</td></tr>
+          <tr><td><b>Particle System</b></td><td>emit, burst, emitters + 6 presets: explosion, smoke, sparkle, rain, blood, magic</td></tr>
+          <tr><td><b>Camera Shake</b></td><td>camera.shake(x,y) and camera.shakeRotation(angle) — both auto-reset</td></tr>
+          <tr><td><b>Circle Collision</b></td><td>enableCircleCollision() + crashWithCircle() for round objects</td></tr>
+          <tr><td><b>destroy()</b></td><td>Properly removes a Component from the engine's render loop</td></tr>
+          <tr><td><b>fixed()</b></td><td>Lock a Component to screen position regardless of camera movement</td></tr>
+          <tr><td><b>Tctxt</b></td><td>Rich text with background fill, padding, alignment, baseline</td></tr>
+          <tr><td><b>AnimatedSprite</b></td><td>Spritesheet animation with named clips</td></tr>
+          <tr><td><b>SoundManager</b></td><td>Named sounds, music, master/sfx/music volume, mute</td></tr>
+          <tr><td><b>Scene system</b></td><td>display.scene — only Components in the active scene render</td></tr>
+          <tr><td><b>setImage / setColor</b></td><td>Swap a Component between image and rect at runtime</td></tr>
+          <tr><td><b>clearMargin</b></td><td>Control how much of the canvas is cleared per frame</td></tr>
+        </table>
+      </details>
+    </article>
+  </fieldset>
+</main>
+
+<footer>
+  <span class="footer-logo"><img id="fl" src="img/logo.png" alt="">Limn Engine</span>
+  <span>TCJSGame v4 · Created by Owolabi Kehinde</span>
+  <span style="font-family:'Space Mono',monospace;font-size:11px;">v4.0 · 2026</span>
+  <span>| <a href="/privacy.html" style="color: inherit; text-decoration: underline;">Privacy Policy</a></span>
+</footer>
+
+<div id="universal-search-overlay">
+  <div class="search-modal-box">
+    <div class="search-modal-header">
+      <span style="font-size: 18px; margin-right: 12px;">🔍</span>
+      <input type="text" id="overlay-search-input" class="search-modal-input" placeholder="Type to search documentation, tutorials, and updates...">
+      <button id="close-search-overlay" class="search-modal-close">ESC</button>
+    </div>
+    <div id="overlay-search-results" class="search-modal-results">
+      <div style="padding: 20px; text-align: center; color: #64748b; font-size: 14px;">Start typing to search across Limn Engine...</div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script type="module" src="signup/frontend/app.js"></script>
+<script src="/api/env.js"></script>
+<script src="bugTrackerSystem.js"></script>
+<script src="search.js"></script>
+<script type="module" src="script.js"></script>
+
+</body>
+</html>
