@@ -109,8 +109,10 @@ $('uploadForm').addEventListener('submit',async e=>{
   const dataUrl=await readAsDataURL(file);let preview='';if(previewFile)preview=await readAsDataURL(previewFile);
   const item={id:'u'+Date.now(),name:$('assetName').value.trim(),category:$('assetCategory').value,description:$('assetDescription').value.trim(),fileName:file.name,dataUrl,preview,created:Date.now(),color:'#263a35'};
   customAssets.unshift(item);localStorage.setItem('limnCustomAssets',JSON.stringify(customAssets));$('uploadForm').reset();closeUpload();render();toast('Asset added to this browser.');
- }catch(err){toast('Could not add this file. Try a smaller file.')}
+ }catch(err){toast('Could not add this file. Try a smaller file.')
 });
+
+   src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
 render();
   const SUPABASE_URL = "https://eduymbpfajzsxesfudix.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_fDmZOoDoT0Bjk10opLqkGg_KHBNB05V";
