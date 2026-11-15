@@ -112,6 +112,13 @@ $('uploadForm').addEventListener('submit',async e=>{
  }catch(err){toast('Could not add this file. Try a smaller file.')}
 });
 render();
+  const SUPABASE_URL = "https://eduymbpfajzsxesfudix.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_fDmZOoDoT0Bjk10opLqkGg_KHBNB05V";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
 </script>
 </body>
 </html>
