@@ -3,66 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Limn Engine — Home</title>
+<title>Limn Engine — Christmas Edition</title>
 
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="search.css">
-<link rel="manifest" href="manifest.json">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-K5KW1W2ZXR"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-K5KW1W2ZXR');
-</script>
-<meta name="description" content="Limn Engine — A lightweight, high-performance 2D HTML5 Canvas game engine framework featuring an automated dual-canvas baking system, advanced physics, kinematic projectiles, multi-channel sound cloning, and built-in particle systems for rapid indie web game development.">
-<meta name="keywords" content="Limn Engine, HTML5 game engine, 2D canvas framework, javascript game development, epic.js, dual canvas optimization, performance.now easing, web audio polyphony, game physics library, indie game tools">
-<meta name="author" content="Owolabi Kehinde">
-<meta name="robots" content="index, follow">
-
-<meta property="og:type" content="website">
-<meta property="og:title" content="Limn Engine — High-Performance 2D HTML5 Canvas Game Framework">
-<meta property="og:description" content="Build fast browser games without the overhead. Features native dynamic tile blitting, multi-channel sound mixing, automatic viewport culling, and zero-dependency math pipelines.">
-<meta property="og:image" content="img/logo.png">
-
-<meta property="twitter:card" content="summary_large_image">
-<meta property="twitter:title" content="Limn Engine — High-Performance 2D HTML5 Canvas Game Framework">
-<meta property="twitter:description" content="Build fast browser games without the overhead. Features native dynamic tile blitting, multi-channel sound mixing, automatic viewport culling, and zero-dependency math pipelines.">
-<meta property="twitter:image" content="img/logo.png">
-
-<meta name="theme-color" content="#000321">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
-  /* ============================================================
-     QUIET WINTER THEME — subtle, elegant, captivating
-     ============================================================ */
-
-  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,700&family=Inter:wght@300;400;500;600&display=swap');
-
   :root {
-    --ink: #0a0f14;
-    --deep-night: #070c12;
-    --ice: #cfe6f2;
-    --frost: rgba(207, 230, 242, 0.55);
-    --frost-dim: rgba(207, 230, 242, 0.22);
-    --pine: #0f2a24;
-    --pine-soft: #14352d;
-    --ember: #e8a24a;
-    --ember-glow: rgba(232, 162, 74, 0.35);
-    --berry: #b23a48;
-    --snow: #f4fafd;
-    --gold-thin: rgba(232, 162, 74, 0.45);
+    --garnet: #821E23;
+    --forest: #133329;
+    --brass: #B6915E;
+    --ecru: #F1EEE8;
+    --night: #060e0b;
+    --frost: rgba(241, 238, 232, 0.55);
+    --frost-dim: rgba(241, 238, 232, 0.18);
   }
 
   * { box-sizing: border-box; }
-
   html { scroll-behavior: smooth; }
 
   body {
     margin: 0;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    color: var(--ice);
-    background: var(--deep-night);
+    font-family: 'Inter', system-ui, sans-serif;
+    color: var(--ecru);
+    background: var(--night);
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     min-height: 100vh;
@@ -70,692 +33,323 @@
     overflow-x: hidden;
   }
 
-  /* Aurora sky — soft, slow, subtle */
-  body::before {
-    content: '';
+  #three-canvas {
     position: fixed;
     inset: 0;
-    z-index: -2;
-    background:
-      radial-gradient(ellipse 80% 60% at 15% 0%, rgba(38, 84, 74, 0.55), transparent 60%),
-      radial-gradient(ellipse 70% 50% at 85% 10%, rgba(90, 60, 110, 0.28), transparent 60%),
-      radial-gradient(ellipse 100% 70% at 50% 100%, rgba(8, 18, 28, 0.9), transparent 70%),
-      linear-gradient(180deg, #0a1620 0%, #070c12 55%, #060a0f 100%);
-    animation: auroraDrift 28s ease-in-out infinite alternate;
-  }
-
-  @keyframes auroraDrift {
-    0%   { background-position: 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
-    100% { background-position: 4% 2%, -4% 3%, 0% -2%, 0% 0%; }
-  }
-
-  /* Drifting snow — sparse, delicate */
-  body::after {
-    content: '';
-    position: fixed;
-    inset: 0;
-    z-index: -1;
+    z-index: 0;
     pointer-events: none;
-    background-image:
-      radial-gradient(1.4px 1.4px at 12% 18%, rgba(244, 250, 253, 0.75), transparent),
-      radial-gradient(1px 1px at 34% 62%, rgba(244, 250, 253, 0.55), transparent),
-      radial-gradient(1.6px 1.6px at 58% 28%, rgba(244, 250, 253, 0.65), transparent),
-      radial-gradient(1px 1px at 76% 74%, rgba(244, 250, 253, 0.5), transparent),
-      radial-gradient(1.3px 1.3px at 88% 42%, rgba(244, 250, 253, 0.6), transparent),
-      radial-gradient(1px 1px at 46% 88%, rgba(244, 250, 253, 0.45), transparent),
-      radial-gradient(1.2px 1.2px at 24% 44%, rgba(244, 250, 253, 0.5), transparent);
-    background-size: 240px 240px, 320px 320px, 280px 280px, 400px 400px, 360px 360px, 300px 300px, 340px 340px;
-    animation: snowFall 22s linear infinite;
-    opacity: 0.7;
+    opacity: 0;
+    transition: opacity 1.5s ease;
+  }
+  #three-canvas.ready { opacity: 1; }
+
+  .page-content { position: relative; z-index: 1; }
+  .shell { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  header { padding: 44px 0 10px; text-align: center; position: relative; }
+
+  .logo-wrap {
+    position: relative; display: inline-block;
+    width: 76px; height: 76px; margin-bottom: 6px;
   }
 
-  @keyframes snowFall {
-    0%   { background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0; }
-    100% { background-position: 20px 240px, -15px 320px, 12px 280px, -10px 400px, 18px 360px, -8px 300px, 10px 340px; }
+  .logo-wrap::before {
+    content: ''; position: absolute; inset: -5px; border-radius: 50%;
+    background: conic-gradient(from 0deg, var(--brass), var(--garnet), var(--brass), var(--forest), var(--brass));
+    animation: ornamentSpin 8s linear infinite; opacity: 0.85; filter: blur(1px);
   }
 
-  /* ---------- Layout shell ---------- */
-
-  .shell {
-    max-width: 1080px;
-    margin: 0 auto;
-    padding: 0 24px;
-    position: relative;
-    z-index: 1;
-  }
-
-  /* ---------- Header ---------- */
-
-  header {
-    padding: 40px 0 12px;
-    text-align: center;
-    position: relative;
-  }
+  @keyframes ornamentSpin { to { transform: rotate(360deg); } }
 
   #logo {
-    width: 54px;
-    height: 54px;
-    border-radius: 50%;
-    object-fit: cover;
-    filter: drop-shadow(0 0 12px rgba(232, 162, 74, 0.25));
-    border: 1px solid var(--gold-thin);
-    transition: filter 0.6s ease, transform 0.6s ease;
+    position: relative; z-index: 1;
+    width: 70px; height: 70px; border-radius: 50%;
+    object-fit: cover; border: 2px solid var(--brass); background: var(--forest);
   }
-  #logo:hover { filter: drop-shadow(0 0 18px var(--ember-glow)); transform: scale(1.04); }
 
   .con h1 {
-    font-family: 'Fraunces', Georgia, serif;
-    font-weight: 300;
-    font-size: clamp(2.2rem, 5vw, 3.4rem);
-    letter-spacing: 0.02em;
-    margin: 12px 0 6px;
-    background: linear-gradient(180deg, #f4fafd 20%, var(--ice) 55%, #9fbccd 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    font-family: 'Fraunces', Georgia, serif; font-weight: 300;
+    font-size: clamp(2.4rem, 5.5vw, 3.6rem); letter-spacing: 0.01em;
+    margin: 16px 0 6px;
+    background: linear-gradient(180deg, var(--ecru) 15%, #d4cbb8 55%, var(--brass) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
   }
 
   .hero-text {
-    color: var(--frost) !important;
-    font-weight: 300;
-    font-size: 1rem;
-    letter-spacing: 0.01em;
-    max-width: 520px;
-    margin: 0 auto 8px;
+    color: var(--frost) !important; font-weight: 300; font-size: 1rem;
+    max-width: 520px; margin: 0 auto 6px;
   }
 
-  /* Ribbon-like hairline divider under header */
+  .xmas-message {
+    max-width: 520px; margin: 18px auto 4px; padding: 16px 24px;
+    text-align: center; font-family: 'Fraunces', Georgia, serif;
+    font-weight: 300; font-size: 1.05rem; line-height: 1.7; color: var(--ecru);
+    background: rgba(19, 51, 41, 0.35);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-radius: 18px; border: 1px solid rgba(182, 145, 94, 0.25);
+    position: relative; opacity: 0; transform: translateY(12px);
+    animation: messageReveal 1.6s cubic-bezier(0.22, 1, 0.36, 1) 1.2s forwards;
+  }
+
+  .xmas-message::before {
+    content: '❄'; position: absolute; top: -10px; left: 50%;
+    transform: translateX(-50%); font-size: 14px; color: var(--brass); opacity: 0.7;
+  }
+
+  .xmas-message .signature {
+    display: block; margin-top: 8px; font-size: 0.85rem;
+    font-style: italic; color: var(--brass); opacity: 0.85;
+  }
+
+  @keyframes messageReveal { to { opacity: 1; transform: translateY(0); } }
+
   .hairline {
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--gold-thin), transparent);
-    margin: 26px 0 22px;
-    opacity: 0.8;
+    height: 1px; background: linear-gradient(90deg, transparent, var(--brass), transparent);
+    margin: 30px 0 22px; opacity: 0.5;
   }
-
-  /* ---------- CTA slider — quiet ---------- */
 
   .cta-slider {
-    position: relative;
-    width: 100%;
-    max-width: 360px;
-    margin: 0 auto;
-    overflow: hidden;
-    border-radius: 999px;
-    border: 1px solid var(--frost-dim);
-    background: rgba(10, 22, 32, 0.55);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    box-shadow: 0 1px 0 rgba(255,255,255,0.04) inset, 0 12px 30px -18px rgba(0,0,0,0.8);
+    position: relative; width: 100%; max-width: 370px; margin: 0 auto;
+    overflow: hidden; border-radius: 999px; border: 1px solid var(--frost-dim);
+    background: rgba(10, 22, 18, 0.6);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 16px 40px -20px rgba(0,0,0,0.9);
   }
 
-  .cta-track {
-    display: flex;
-    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: transform;
-  }
+  .cta-track { display: flex; transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
 
   .cta-slide {
-    flex: 0 0 100%;
-    min-width: 100%;
-    padding: 14px 22px;
-    text-align: center;
-    font-weight: 500;
-    font-size: 14.5px;
-    letter-spacing: 0.02em;
-    border-radius: 999px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    -webkit-tap-highlight-color: transparent;
-    text-decoration: none;
-    transition: background 0.4s ease, color 0.4s ease;
+    flex: 0 0 100%; min-width: 100%; padding: 14px 22px;
+    text-align: center; font-weight: 500; font-size: 14.5px;
+    letter-spacing: 0.02em; text-decoration: none;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
 
-  .btn-primary.cta-slide {
-    color: var(--ink);
-    background: linear-gradient(135deg, #f4d9a8, var(--ember) 70%);
-  }
-  .btn-secondary.cta-slide {
-    color: var(--ice);
-    background: transparent;
-  }
-  .cta-slide:hover { filter: brightness(1.08); }
+  .btn-primary.cta-slide { color: var(--night); background: linear-gradient(135deg, #d4bc8a, var(--brass) 60%, #a07d4a); }
+  .btn-secondary.cta-slide { color: var(--ecru); background: transparent; }
 
-  .cta-dots {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 7px;
-    margin-top: 14px;
-  }
+  .cta-dots { display: flex; justify-content: center; gap: 7px; margin-top: 14px; }
 
   .cta-dot {
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: var(--frost-dim);
-    border: none;
-    padding: 0;
-    cursor: pointer;
-    transition: all 0.4s ease;
-    -webkit-tap-highlight-color: transparent;
+    width: 5px; height: 5px; border-radius: 50%; background: var(--frost-dim);
+    border: none; padding: 0; cursor: pointer; transition: all 0.4s ease;
   }
-  .cta-dot:hover { background: var(--frost); }
-  .cta-dot.active {
-    width: 18px;
-    border-radius: 3px;
-    background: var(--ember);
-    box-shadow: 0 0 8px var(--ember-glow);
-  }
+  .cta-dot.active { width: 18px; border-radius: 3px; background: var(--garnet); box-shadow: 0 0 10px rgba(130, 30, 35, 0.5); }
 
-  #installAppBtn {
-    display: none;
-    margin: 16px auto 0;
-    padding: 9px 22px;
-    font-family: 'Inter', sans-serif;
-    font-size: 13px;
-    letter-spacing: 0.03em;
-    border-radius: 999px;
-    background: transparent;
-    color: var(--ice);
-    border: 1px solid var(--frost-dim);
-    cursor: pointer;
-    transition: all 0.4s ease;
-  }
-  #installAppBtn:hover { border-color: var(--ember); color: var(--ember); }
-
-  /* ---------- Nav — minimal, understated ---------- */
-
-  nav {
-    margin: 8px auto 0;
-    max-width: 900px;
-    padding: 0 24px;
-  }
+  nav { margin: 8px auto 0; max-width: 900px; padding: 0 24px; }
 
   nav ul {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 4px;
-    list-style: none;
-    margin: 0;
-    padding: 10px 0;
-    border-top: 1px solid var(--frost-dim);
-    border-bottom: 1px solid var(--frost-dim);
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 4px;
+    list-style: none; margin: 0; padding: 10px 0;
+    border-top: 1px solid var(--frost-dim); border-bottom: 1px solid var(--frost-dim);
   }
 
   nav ul li a {
-    display: inline-block;
-    color: var(--frost);
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: 400;
-    letter-spacing: 0.03em;
-    padding: 6px 13px;
-    border-radius: 999px;
+    display: inline-block; color: var(--frost); text-decoration: none;
+    font-size: 13px; padding: 6px 13px; border-radius: 999px;
     transition: color 0.35s ease, background 0.35s ease;
   }
 
-  nav ul li a:hover {
-    color: var(--snow);
-    background: rgba(207, 230, 242, 0.06);
-  }
+  nav ul li a:hover { color: var(--ecru); background: rgba(241, 238, 232, 0.06); }
 
   .dropdown { position: relative; }
   .dropdown-content {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 50%;
-    transform: translateX(-50%) translateY(6px);
-    min-width: 170px;
-    padding: 6px;
-    background: rgba(10, 22, 32, 0.92);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid var(--frost-dim);
-    border-radius: 14px;
-    box-shadow: 0 18px 40px -20px rgba(0,0,0,0.9);
-    z-index: 100;
+    display: none; position: absolute; top: 100%; left: 50%;
+    transform: translateX(-50%) translateY(6px); min-width: 170px;
+    padding: 6px; background: rgba(10, 22, 18, 0.94);
+    backdrop-filter: blur(14px); border: 1px solid var(--frost-dim);
+    border-radius: 14px; z-index: 100;
   }
   .dropdown:hover .dropdown-content { display: block; }
   .dropdown-content a {
-    display: block;
-    padding: 8px 12px;
-    font-size: 12.5px;
-    color: var(--frost);
-    text-decoration: none;
-    border-radius: 8px;
-    transition: background 0.3s ease, color 0.3s ease;
+    display: block; padding: 8px 12px; font-size: 12.5px;
+    color: var(--frost); text-decoration: none; border-radius: 8px;
   }
-  .dropdown-content a:hover { background: rgba(232, 162, 74, 0.1); color: var(--ember); }
+  .dropdown-content a:hover { background: rgba(182, 145, 94, 0.1); color: var(--brass); }
 
-  /* ---------- Main content — frosted panels ---------- */
-
-  main {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 30px 24px 0;
-    position: relative;
-    z-index: 1;
-  }
+  main { max-width: 900px; margin: 0 auto; padding: 30px 24px 0; }
 
   main > h1 {
-    font-family: 'Fraunces', Georgia, serif;
-    font-weight: 300;
-    font-size: clamp(1.6rem, 3.4vw, 2.2rem);
-    text-align: center;
-    letter-spacing: 0.01em;
-    color: var(--snow);
-    margin: 20px 0 26px;
-    opacity: 0.95;
+    font-family: 'Fraunces', Georgia, serif; font-weight: 300;
+    font-size: clamp(1.6rem, 3.4vw, 2.2rem); text-align: center;
+    color: var(--ecru); margin: 20px 0 26px; opacity: 0.95;
   }
 
-  /* Fieldset reimagined as frosted glass card with gold hairline top */
   fieldset {
-    border: 1px solid var(--frost-dim);
-    border-radius: 20px;
-    margin: 26px 0;
-    padding: 24px 28px 26px;
-    background: linear-gradient(180deg, rgba(15, 35, 45, 0.55), rgba(8, 18, 26, 0.4));
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    box-shadow: 0 1px 0 rgba(255,255,255,0.05) inset, 0 30px 60px -40px rgba(0,0,0,0.9);
-    position: relative;
-    transition: border-color 0.5s ease, transform 0.5s ease;
+    border: 1px solid var(--frost-dim); border-radius: 20px;
+    margin: 26px 0; padding: 24px 28px 26px;
+    background: linear-gradient(180deg, rgba(19, 51, 41, 0.5), rgba(7, 16, 12, 0.45));
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); position: relative;
   }
   fieldset::before {
-    content: '';
-    position: absolute;
-    top: -1px;
-    left: 24px;
-    right: 24px;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--gold-thin), transparent);
-    opacity: 0.7;
+    content: ''; position: absolute; top: -1px; left: 24px; right: 24px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--brass), transparent); opacity: 0.5;
   }
-  fieldset:hover { border-color: rgba(232, 162, 74, 0.28); }
 
-  legend {
-    padding: 0 14px;
-    margin-left: 8px;
-  }
+  legend { padding: 0 14px; margin-left: 8px; }
   legend h2 {
-    font-family: 'Fraunces', Georgia, serif;
-    font-weight: 400;
-    font-size: 1.35rem;
-    letter-spacing: 0.01em;
-    color: var(--snow);
-    margin: 0;
+    font-family: 'Fraunces', Georgia, serif; font-weight: 400;
+    font-size: 1.35rem; color: var(--ecru); margin: 0;
   }
 
   article p { color: var(--frost); font-size: 0.94rem; margin: 0 0 12px; }
-  article b, article strong { color: var(--ice); font-weight: 600; }
+  article b { color: #e8ddd0; font-weight: 600; }
 
   details {
-    margin-top: 14px;
-    padding: 12px 16px;
-    border-radius: 14px;
-    background: rgba(4, 12, 18, 0.5);
-    border: 1px solid rgba(207, 230, 242, 0.08);
+    margin-top: 14px; padding: 12px 16px; border-radius: 14px;
+    background: rgba(4, 10, 8, 0.5); border: 1px solid rgba(241, 238, 232, 0.06);
   }
   summary {
-    cursor: pointer;
-    font-size: 0.86rem;
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    color: var(--ember);
-    list-style: none;
-    padding: 4px 0;
-    transition: opacity 0.3s ease;
+    cursor: pointer; font-size: 0.86rem; font-weight: 500;
+    color: var(--brass); list-style: none; padding: 4px 0;
   }
   summary::-webkit-details-marker { display: none; }
-  summary::after { content: ' →'; opacity: 0.6; }
-  details[open] summary::after { content: ' ↓'; opacity: 0.6; }
-  summary:hover { opacity: 0.8; }
+  summary::after { content: ' →'; opacity: 0.5; }
+  details[open] summary::after { content: ' ↓'; opacity: 0.5; }
 
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 16px 0 6px;
-    font-size: 0.86rem;
-  }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0 6px; font-size: 0.86rem; }
   th {
-    text-align: left;
-    font-weight: 500;
-    font-size: 0.74rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ember);
-    padding: 9px 12px;
-    border-bottom: 1px solid var(--gold-thin);
-    background: transparent;
+    text-align: left; font-weight: 500; font-size: 0.74rem;
+    text-transform: uppercase; color: var(--brass); padding: 9px 12px;
+    border-bottom: 1px solid rgba(182, 145, 94, 0.35);
   }
-  td {
-    padding: 9px 12px;
-    border-bottom: 1px solid rgba(207, 230, 242, 0.08);
-    color: var(--frost);
-    vertical-align: top;
-  }
+  td { padding: 9px 12px; border-bottom: 1px solid rgba(241, 238, 232, 0.06); color: var(--frost); }
   tr:last-child td { border-bottom: none; }
-  tr:hover td { background: rgba(207, 230, 242, 0.03); }
-  td b { color: var(--ice); font-weight: 500; }
-
-  pre {
-    background: rgba(2, 8, 12, 0.85);
-    border: 1px solid rgba(207, 230, 242, 0.08);
-    border-left: 2px solid var(--ember);
-    border-radius: 12px;
-    padding: 16px 18px;
-    overflow-x: auto;
-    font-size: 0.78rem;
-    line-height: 1.7;
-    color: #b8d4de;
-    margin: 14px 0;
-  }
+  td b { color: #e8ddd0; font-weight: 500; }
 
   code {
-    font-family: 'Space Mono', ui-monospace, monospace;
-    font-size: 0.86em;
-    background: rgba(232, 162, 74, 0.08);
-    color: var(--ember);
-    padding: 1px 7px;
-    border-radius: 6px;
+    font-family: 'Space Mono', ui-monospace, monospace; font-size: 0.86em;
+    background: rgba(182, 145, 94, 0.08); color: var(--brass);
+    padding: 1px 7px; border-radius: 6px;
+  }
+  pre {
+    background: rgba(2, 7, 5, 0.9); border-left: 2px solid var(--garnet);
+    border-radius: 12px; padding: 16px 18px; overflow-x: auto;
+    font-size: 0.78rem; color: #c4d9cf;
   }
   pre code { background: none; color: inherit; padding: 0; }
 
   .tip, .warn {
-    padding: 12px 16px;
-    border-radius: 12px;
-    margin: 14px 0;
-    font-size: 0.88rem;
-    border-left: 2px solid;
+    padding: 12px 16px; border-radius: 12px; margin: 14px 0;
+    font-size: 0.88rem; border-left: 2px solid;
   }
-  .tip {
-    background: rgba(38, 84, 74, 0.25);
-    border-color: #3d8b73;
-    color: #c7e8dd;
-  }
-  .warn {
-    background: rgba(120, 40, 50, 0.2);
-    border-color: var(--berry);
-    color: #f0c9cf;
-  }
+  .tip { background: rgba(19, 51, 41, 0.4); border-color: #3d8b6e; color: #c7e8d9; }
+  .warn { background: rgba(130, 30, 35, 0.15); border-color: var(--garnet); color: #e8c4c6; }
 
   .badge {
-    display: inline-block;
-    padding: 3px 11px;
-    border-radius: 999px;
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
+    display: inline-block; padding: 3px 11px; border-radius: 999px;
+    font-size: 0.72rem; font-weight: 600;
   }
-  .lv1 { background: rgba(120, 190, 160, 0.15); color: #a8dcc4; border: 1px solid rgba(120, 190, 160, 0.3); }
-  .lv2 { background: rgba(232, 162, 74, 0.12); color: #f0c994; border: 1px solid rgba(232, 162, 74, 0.3); }
-  .lv3 { background: rgba(210, 130, 90, 0.12); color: #e8b09a; border: 1px solid rgba(210, 130, 90, 0.3); }
-  .lv4 { background: rgba(178, 58, 72, 0.15); color: #e8a4ae; border: 1px solid rgba(178, 58, 72, 0.35); }
+  .lv1 { background: rgba(100, 180, 150, 0.12); color: #a8dcc4; border: 1px solid rgba(100, 180, 150, 0.25); }
+  .lv2 { background: rgba(182, 145, 94, 0.1); color: #d4bc8a; border: 1px solid rgba(182, 145, 94, 0.25); }
+  .lv3 { background: rgba(200, 120, 80, 0.1); color: #e8b09a; border: 1px solid rgba(200, 120, 80, 0.25); }
+  .lv4 { background: rgba(130, 30, 35, 0.15); color: #e8a4a8; border: 1px solid rgba(130, 30, 35, 0.3); }
 
-  a { color: var(--ember); text-decoration: none; transition: opacity 0.3s ease; }
-  a:hover { opacity: 0.75; text-decoration: underline; text-underline-offset: 3px; }
-
-  /* ---------- Footer — quiet close ---------- */
+  a { color: var(--brass); text-decoration: none; }
+  a:hover { opacity: 0.75; text-decoration: underline; }
 
   footer {
-    max-width: 900px;
-    margin: 60px auto 0;
-    padding: 30px 24px 40px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 10px 26px;
-    font-size: 0.78rem;
-    letter-spacing: 0.02em;
-    color: rgba(207, 230, 242, 0.4);
-    border-top: 1px solid var(--frost-dim);
-    position: relative;
-    z-index: 1;
+    max-width: 900px; margin: 60px auto 0; padding: 30px 24px 40px;
+    display: flex; flex-wrap: wrap; justify-content: center;
+    gap: 10px 26px; font-size: 0.78rem;
+    color: rgba(241, 238, 232, 0.35); border-top: 1px solid var(--frost-dim);
   }
-  .footer-logo {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    color: var(--frost);
-    font-weight: 500;
-  }
-  #fl {
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 1px solid var(--gold-thin);
-  }
+  .footer-logo { display: flex; align-items: center; gap: 9px; color: var(--frost); font-weight: 500; }
+  #fl { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; border: 1px solid var(--brass); }
 
-  /* ---------- Auth / dropdown (function preserved) ---------- */
-
-  #auth-container {
-    position: absolute;
-    top: 18px;
-    right: 18px;
-    z-index: 10;
-  }
-
+  #auth-container { position: absolute; top: 18px; right: 18px; z-index: 10; }
   .btn-signin-ghost {
-    background: rgba(10, 22, 32, 0.55);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid var(--frost-dim);
-    color: var(--frost);
-    padding: 7px 16px;
-    border-radius: 999px;
-    font-family: 'Inter', sans-serif;
-    font-size: 12px;
-    letter-spacing: 0.03em;
-    cursor: pointer;
-    transition: all 0.4s ease;
+    background: rgba(10, 22, 18, 0.6); backdrop-filter: blur(8px);
+    border: 1px solid var(--frost-dim); color: var(--frost);
+    padding: 7px 16px; border-radius: 999px; font-size: 12px;
+    cursor: pointer; transition: all 0.4s ease;
   }
-  .btn-signin-ghost:hover {
-    border-color: var(--ember);
-    color: var(--ember);
-    box-shadow: 0 0 20px -6px var(--ember-glow);
-  }
-
-  .dropdown-item {
-    display: block;
-    padding: 8px 14px;
-    font-size: 12.5px;
-    color: var(--frost);
-    text-decoration: none;
-    border-radius: 8px;
-    transition: background 0.3s ease, color 0.3s ease;
-  }
-  .dropdown-item:hover {
-    background: rgba(232, 162, 74, 0.1);
-    color: var(--ember);
-  }
-
-  /* ---------- Search overlay — frosted ---------- */
+  .btn-signin-ghost:hover { border-color: var(--brass); color: var(--brass); }
 
   #universal-search-overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(4, 10, 16, 0.82);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    z-index: 1000;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
+    display: none; position: fixed; inset: 0;
+    background: rgba(4, 9, 7, 0.85); backdrop-filter: blur(16px);
+    z-index: 1000; align-items: center; justify-content: center; padding: 20px;
   }
   #universal-search-overlay.active { display: flex; }
-
   .search-modal-box {
-    width: 100%;
-    max-width: 600px;
-    background: linear-gradient(180deg, rgba(15, 35, 45, 0.85), rgba(8, 18, 26, 0.9));
-    border: 1px solid var(--frost-dim);
-    border-radius: 20px;
-    padding: 8px 8px 8px 20px;
-    box-shadow: 0 40px 80px -30px rgba(0,0,0,0.95);
+    width: 100%; max-width: 600px;
+    background: linear-gradient(180deg, rgba(19, 51, 41, 0.85), rgba(7, 16, 12, 0.9));
+    border: 1px solid var(--frost-dim); border-radius: 20px; padding: 8px 8px 8px 20px;
   }
-  .search-modal-header {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
+  .search-modal-header { display: flex; align-items: center; gap: 10px; }
   .search-modal-input {
-    flex: 1;
-    background: transparent;
-    border: none;
-    outline: none;
-    color: var(--snow);
-    font-family: 'Inter', sans-serif;
-    font-size: 15px;
-    padding: 14px 0;
-    letter-spacing: 0.01em;
+    flex: 1; background: transparent; border: none; outline: none;
+    color: var(--ecru); font-size: 15px; padding: 14px 0;
   }
-  .search-modal-input::placeholder { color: rgba(207, 230, 242, 0.3); }
+  .search-modal-input::placeholder { color: rgba(241, 238, 232, 0.3); }
   .search-modal-close {
-    background: transparent;
-    border: 1px solid var(--frost-dim);
-    color: var(--frost);
-    font-size: 11px;
-    letter-spacing: 0.05em;
-    padding: 7px 12px;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: all 0.3s ease;
+    background: transparent; border: 1px solid var(--frost-dim);
+    color: var(--frost); font-size: 11px; padding: 7px 12px;
+    border-radius: 8px; cursor: pointer;
   }
-  .search-modal-close:hover { border-color: var(--ember); color: var(--ember); }
   .search-modal-results {
-    margin-top: 14px;
-    padding: 10px 12px 14px;
-    border-top: 1px solid rgba(207, 230, 242, 0.08);
-    color: var(--frost);
-    font-size: 13px;
+    margin-top: 14px; padding: 10px 12px 14px;
+    border-top: 1px solid rgba(241, 238, 232, 0.06);
+    color: var(--frost); font-size: 13px;
   }
 
-  /* ---------- Responsive ---------- */
-
-  @media (max-width: 620px) {
-    header { padding: 30px 0 8px; }
-    .con h1 { margin: 10px 0 4px; }
-    fieldset { padding: 20px 18px 22px; border-radius: 16px; }
-    legend { padding: 0 8px; }
-    legend h2 { font-size: 1.15rem; }
-    nav ul { gap: 2px; padding: 8px 0; }
-    nav ul li a { padding: 5px 9px; font-size: 12px; }
-    main { padding: 20px 16px 0; }
-    .shell { padding: 0 16px; }
+  .sound-hint {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    z-index: 50; padding: 10px 22px;
+    background: rgba(19, 51, 41, 0.85); backdrop-filter: blur(10px);
+    border: 1px solid var(--brass); border-radius: 999px;
+    font-size: 12px; letter-spacing: 0.04em; color: var(--ecru);
+    cursor: pointer; opacity: 0; animation: hintFade 0.8s ease 3s forwards;
+    transition: opacity 0.4s ease, transform 0.4s ease;
   }
+  .sound-hint:hover { transform: translateX(-50%) scale(1.04); }
+  .sound-hint.dismissed { opacity: 0; pointer-events: none; }
+
+  @keyframes hintFade { to { opacity: 1; } }
 
   @media (prefers-reduced-motion: reduce) {
-    body::before, body::after { animation: none; }
+    .logo-wrap::before { animation: none; }
+    .xmas-message { opacity: 1; transform: none; animation: none; }
+    #three-canvas { display: none; }
     .cta-track { transition: none; }
-    html { scroll-behavior: auto; }
+    .sound-hint { display: none; }
+  }
+
+  @media (max-width: 620px) {
+    .shell { padding: 0 16px; }
+    fieldset { padding: 20px 18px 22px; }
+    nav ul li a { padding: 5px 9px; font-size: 12px; }
   }
 </style>
-
-<script src="head.js" defer></script>
-<script>
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js');
-}
-
-let deferredPrompt;
-
-window.addEventListener('beforeinstallprompt', (e) => {
-  e.preventDefault();
-  deferredPrompt = e;
-
-  const showButton = () => {
-    const installBtn = document.getElementById('installAppBtn');
-    if (installBtn) {
-      installBtn.style.display = 'inline-block';
-
-      installBtn.addEventListener('click', async () => {
-        if (!deferredPrompt) return;
-
-        installBtn.style.display = 'none';
-        deferredPrompt.prompt();
-
-        const { outcome } = await deferredPrompt.userChoice;
-        console.log(`User choice: ${outcome}`);
-        deferredPrompt = null;
-      });
-    }
-  };
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', showButton);
-  } else {
-    showButton();
-  }
-});
-
-window.addEventListener('appinstalled', () => {
-  const installBtn = document.getElementById('installAppBtn');
-  if (installBtn) {
-    installBtn.style.display = 'none';
-  }
-  deferredPrompt = null;
-});
-</script>
 </head>
 <body>
 
+<canvas id="three-canvas"></canvas>
+
+<button class="sound-hint" id="soundHint" aria-label="Play Christmas greeting">
+  🔊 Click to hear our Christmas greeting
+</button>
+
+<div class="page-content">
+
 <header>
   <div id="auth-container">
-    <div id="auth-buttons">
-      <button class="btn-signin btn-signin-ghost" onclick="window.location.href='/signup'">🔐 Sign In / Register</button>
-    </div>
-
-    <div id="user-dropdown" style="display: none; position: relative;">
-      <button id="dropdown-toggle" style="background: none; border: none; cursor: pointer; display: flex; align-items: center; padding: 0; position: relative;">
-        <img id="user-avatar" src="img/logo.png" alt="Avatar" style="width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1px solid rgba(232,162,74,0.45);" />
-        <span id="avatar-badge" style="position: absolute; top: -3px; right: -3px; min-width: 17px; height: 17px; background: #b23a48; border-radius: 50%; border: 2px solid #070c12; display: none; box-shadow: 0 0 8px rgba(178,58,72,0.5); align-items: center; justify-content: center; font-size: 9px; font-weight: 700; color: white; padding: 0 3px; box-sizing: border-box;"></span>
-      </button>
-
-      <div id="dropdown-menu" class="hidden" style="position: absolute; right: 0; top: 130%; width: 210px; background: rgba(10,22,32,0.94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(207,230,242,0.18); border-radius: 14px; box-shadow: 0 18px 40px -20px rgba(0,0,0,0.9); z-index: 100; text-align: left; padding: 6px;">
-        <div style="padding: 10px 12px 12px; border-bottom: 1px solid rgba(207,230,242,0.1);">
-          <p style="font-size: 9px; color: rgba(207,230,242,0.45); margin: 0; text-transform: uppercase; letter-spacing: 0.08em;">Signed in as</p>
-          <p id="user-email-display" style="font-size: 12.5px; font-weight: 500; color: #f4fafd; margin: 3px 0 0 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"></p>
-        </div>
-
-        <div style="padding: 4px 0;">
-          <a href="/index.html" class="dropdown-item">Dashboard Home</a>
-          <a href="#" id="open-search-modal" class="dropdown-item">Search Docs</a>
-          <a href="/my-games.html" class="dropdown-item">My Games</a>
-          <a href="#" id="my-profile-link" class="dropdown-item" style="display: flex; justify-content: space-between; align-items: center;">
-            <span>My Profile</span>
-            <span id="profile-badge" style="display: none; background: #b23a48; color: white; font-size: 9px; font-weight: 700; padding: 1px 7px; border-radius: 9px; line-height: 1.5;">!</span>
-          </a>
-          <a href="/inbox.html" id="inbox-link" class="dropdown-item" style="display: flex; justify-content: space-between; align-items: center;">
-            <span>Inbox</span>
-            <span id="inbox-badge" style="display: none; background: #b23a48; color: white; font-size: 9px; font-weight: 700; padding: 1px 7px; border-radius: 9px; line-height: 1.5;">!</span>
-          </a>
-          <a href="/settings.html" id="settings-link" class="dropdown-item" style="display: flex; justify-content: space-between; align-items: center;">
-            <span>Settings</span>
-            <span id="settings-badge" style="display: none; background: #b23a48; color: white; font-size: 9px; font-weight: 700; padding: 1px 7px; border-radius: 9px; line-height: 1.5;">!</span>
-          </a>
-        </div>
-
-        <div style="border-top: 1px solid rgba(207,230,242,0.1); margin: 4px 0;"></div>
-
-        <button id="logout-btn" class="dropdown-item" style="color: #e8a4ae; font-weight: 500; background: none; border: none; width: 100%; text-align: left; cursor: pointer;">Log Out</button>
-      </div>
-    </div>
+    <button class="btn-signin btn-signin-ghost" onclick="window.location.href='/signup'">🔐 Sign In / Register</button>
   </div>
 
-  <div id="user-banner" style="display: none;"></div>
-
   <div class="shell">
-    <img src="img/logo.png" id="logo" alt="Limn Engine">
+    <div class="logo-wrap">
+      <img src="img/logo.png" id="logo" alt="Limn Engine" onerror="this.style.display='none'">
+    </div>
     <div class="con">
       <h1>Limn Engine</h1>
       <p class="hero-text">A zero-config 2D game engine for the browser. One file. No npm. Just creativity.</p>
+
+      <div class="xmas-message">
+        The Limn team wishes you a Merry Christmas and a peaceful New Year.
+        May your holidays be filled with good code, good company, and well-earned rest.
+        <span class="signature">— From all of us at Limn</span>
+      </div>
 
       <div class="cta-slider" id="ctaSlider">
         <div class="cta-track" id="ctaTrack">
@@ -763,12 +357,9 @@ window.addEventListener('appinstalled', () => {
           <a href="editor/" class="btn-secondary cta-slide">Build a Game</a>
           <a href="tutorial.html" class="btn-secondary cta-slide">Learn the Engine →</a>
           <a href="asset/epic.js" download class="btn-primary cta-slide">Download epic.js</a>
-          <a href="asset-store/index.html" class="btn-secondary cta-slide">Use Limn Assets</a>
         </div>
-        <div class="cta-dots" id="ctaDots" role="tablist" aria-label="Call to action"></div>
+        <div class="cta-dots" id="ctaDots"></div>
       </div>
-
-      <button id="installAppBtn" class="btn-secondary">Install App</button>
     </div>
     <div class="hairline"></div>
   </div>
@@ -781,19 +372,19 @@ window.addEventListener('appinstalled', () => {
     <li><a href="reference.html">Reference</a></li>
     <li><a href="download.html">Download</a></li>
     <li class="dropdown">
-      <a href="/arcade/" class="dropbtn">Arcade ▾</a>
+      <a href="/arcade/">Arcade ▾</a>
       <div class="dropdown-content">
         <a href="/arcade/">Browse Games</a>
         <a href="/arcade/leaderboard.html">Leaderboard</a>
         <a href="/editor/">Make a Game</a>
       </div>
     </li>
-    <li class="nav-spacer"></li>
   </ul>
 </nav>
 
 <main>
   <h1>Welcome to Limn Engine</h1>
+
   <fieldset>
     <legend><h2>What is Limn Engine?</h2></legend>
     <article>
@@ -801,7 +392,6 @@ window.addEventListener('appinstalled', () => {
       <details>
         <summary>see more</summary>
         <p>It stays true to its roots: no build tools, no complex setup. Just a single <code>epic.js</code> file and your creativity.</p>
-        <p>A powerful, beginner-friendly JavaScript 2D game engine built on HTML5 Canvas — with component-based architecture, physics, particles, tilemap support, and a dual-canvas rendering pipeline.</p>
         <div class="tip">💡 <b>Without an engine:</b> you'd manually draw pixels, handle keyboard events, manage the game loop, and write collision detection. Limn does all of that for you.</div>
         <table>
           <tr><th>Feature</th><th>What Limn gives you</th></tr>
@@ -810,51 +400,37 @@ window.addEventListener('appinstalled', () => {
           <tr><td><b>Camera</b></td><td>Follow, smooth follow, zoom, shake, rotation shake</td></tr>
           <tr><td><b>Particles</b></td><td>emit, burst, emitters, and 6 built-in presets</td></tr>
           <tr><td><b>TileMap</b></td><td>Grid-based levels with runtime tile editing</td></tr>
-          <tr><td><b>AnimatedSprite</b></td><td>Spritesheet animation with named clips</td></tr>
           <tr><td><b>SoundManager</b></td><td>SFX, music, volume control, mute</td></tr>
         </table>
       </details>
     </article>
   </fieldset>
+
   <fieldset>
     <legend><h2>Your First Game – Setup</h2></legend>
     <article>
       <p>Create an HTML file, include <code>epic.js</code>, and write the code below. You'll see a red square on a canvas in seconds.</p>
       <details>
         <summary>see more</summary>
-        <pre><code>&lt;!DOCTYPE html&gt;
-&lt;html&gt;
-&lt;head&gt;&lt;title&gt;My Limn Game&lt;/title&gt;&lt;/head&gt;
-&lt;body&gt;
-&lt;script src="epic.js"&gt;&lt;/script&gt;
+        <pre><code>&lt;script src="epic.js"&gt;&lt;/script&gt;
 &lt;script&gt;
 const display = new Display();
 display.perform(); 
 display.start(800, 600);
 const player = new Component(50, 50, "red", 400, 300, "rect");          
 display.add(player);
-          
-function update(dt) {
-    if (display.keys[39]) player.speedX =  4;
-    if (display.keys[37]) player.speedX = -4;
-    else player.speedX = 0;
-}
-&lt;/script&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
-        <p>✅ <code>start()</code> creates an 800×600 canvas and starts the game loop. The red square appears because <code>display.add(player)</code> tells the engine to draw it every frame.</p>
-        <div class="warn">⚠️ Your <code>Display</code> instance <b>must</b> be assigned to a variable named <code>display</code> — the engine uses this name internally.</div>
+&lt;/script&gt;</code></pre>
+        <div class="warn">⚠️ Your <code>Display</code> instance <b>must</b> be assigned to a variable named <code>display</code>.</div>
       </details>
     </article>
   </fieldset>
+
   <fieldset>
     <legend><h2>Learn the Engine</h2></legend>
     <article>
       <p>Limn Engine is structured into four progressive skill levels. Pick yours and start building.</p>
       <details>
         <summary>see more</summary>
-        <p>Head to the <a href="tutorial.html">Tutorial page</a> to choose your level. If you already know TCJSGame v3 you only need to learn the new features.</p>
-        <p>For a full API reference, see the <a href="reference.html">Reference page</a>.</p>
         <table>
           <tr><th>Level</th><th>Who it's for</th><th>Link</th></tr>
           <tr><td><span class="badge lv1">Level 1</span></td><td>First-time game devs — shapes, keys, collision</td><td><a href="beginner.html">Beginner →</a></td></tr>
@@ -865,17 +441,7 @@ function update(dt) {
       </details>
     </article>
   </fieldset>
-  <fieldset>
-    <legend><h2>Case Study: Space Shooter</h2></legend>
-    <article>
-      <p>Learn how to build a complete arcade space shooter using particles, camera shake, scenes, and deltaTime movement.</p>
-      <details>
-        <summary>see more</summary>
-        <p>This walkthrough covers: linear gradient background, rocket exhaust particles, enemy spawning arrays, collision + explosions, invincibility frames, bullet limits, and game-over logic.</p>
-        <p><a href="alien.html">Read the full case study →</a> &nbsp;|&nbsp; <a href="test9.html" target="_blank">Play the live demo →</a></p>
-      </details>
-    </article>
-  </fieldset>
+
   <fieldset>
     <legend><h2>What's New in v4</h2></legend>
     <article>
@@ -883,18 +449,11 @@ function update(dt) {
         <summary>see more</summary>
         <table>
           <tr><th>Feature</th><th>Description</th></tr>
-          <tr><td><b>Dual-Canvas Renderer</b></td><td>perform() activates an offscreen buffer for static objects — massive performance gain</td></tr>
-          <tr><td><b>Particle System</b></td><td>emit, burst, emitters + 6 presets: explosion, smoke, sparkle, rain, blood, magic</td></tr>
-          <tr><td><b>Camera Shake</b></td><td>camera.shake(x,y) and camera.shakeRotation(angle) — both auto-reset</td></tr>
-          <tr><td><b>Circle Collision</b></td><td>enableCircleCollision() + crashWithCircle() for round objects</td></tr>
-          <tr><td><b>destroy()</b></td><td>Properly removes a Component from the engine's render loop</td></tr>
-          <tr><td><b>fixed()</b></td><td>Lock a Component to screen position regardless of camera movement</td></tr>
-          <tr><td><b>Tctxt</b></td><td>Rich text with background fill, padding, alignment, baseline</td></tr>
-          <tr><td><b>AnimatedSprite</b></td><td>Spritesheet animation with named clips</td></tr>
-          <tr><td><b>SoundManager</b></td><td>Named sounds, music, master/sfx/music volume, mute</td></tr>
+          <tr><td><b>Dual-Canvas Renderer</b></td><td>perform() activates an offscreen buffer for static objects</td></tr>
+          <tr><td><b>Particle System</b></td><td>emit, burst, emitters + 6 presets</td></tr>
+          <tr><td><b>Camera Shake</b></td><td>camera.shake(x,y) and camera.shakeRotation(angle)</td></tr>
+          <tr><td><b>Circle Collision</b></td><td>enableCircleCollision() + crashWithCircle()</td></tr>
           <tr><td><b>Scene system</b></td><td>display.scene — only Components in the active scene render</td></tr>
-          <tr><td><b>setImage / setColor</b></td><td>Swap a Component between image and rect at runtime</td></tr>
-          <tr><td><b>clearMargin</b></td><td>Control how much of the canvas is cleared per frame</td></tr>
         </table>
       </details>
     </article>
@@ -902,34 +461,543 @@ function update(dt) {
 </main>
 
 <footer>
-  <span class="footer-logo"><img id="fl" src="img/logo.png" alt="">Limn Engine</span>
+  <span class="footer-logo"><img id="fl" src="img/logo.png" alt="" onerror="this.style.display='none'">Limn Engine</span>
   <span>TCJSGame v4 · Created by Owolabi Kehinde</span>
   <span style="font-family:'Space Mono',monospace;font-size:11px;">v4.0 · 2026</span>
-  <span>| <a href="/privacy.html">Privacy Policy</a></span>
 </footer>
+
+</div>
 
 <div id="universal-search-overlay">
   <div class="search-modal-box">
     <div class="search-modal-header">
-      <span style="font-size: 16px; opacity: 0.5;">🔍</span>
-      <input type="text" id="overlay-search-input" class="search-modal-input" placeholder="Search documentation, tutorials, updates...">
+      <span style="opacity: 0.5;">🔍</span>
+      <input type="text" id="overlay-search-input" class="search-modal-input" placeholder="Search documentation...">
       <button id="close-search-overlay" class="search-modal-close">ESC</button>
     </div>
     <div id="overlay-search-results" class="search-modal-results">
-      <div style="padding: 16px 0; text-align: center; color: rgba(207,230,242,0.35); font-size: 13px;">Start typing to search across Limn Engine...</div>
+      <div style="padding: 16px 0; text-align: center; color: rgba(241,238,232,0.3); font-size: 13px;">Start typing to search...</div>
     </div>
   </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-<script type="module" src="signup/frontend/app.js"></script>
-<script src="/api/env.js"></script>
-<script src="bugTrackerSystem.js"></script>
-<script src="search.js"></script>
-<script type="module" src="script.js"></script>
+<audio id="xmasAudio" preload="auto" loop="false">
+  <source src="https://upload.wikimedia.org/wikipedia/commons/d/d1/We_Wish_You_a_Merry_Christmas.ogg" type="audio/ogg">
+</audio>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "./three.module.js"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+
+const canvas = document.getElementById('three-canvas');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (!reducedMotion && canvas) {
+  initThreeScene();
+}
+
+async function initThreeScene() {
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0x060e0b, 0.014);
+
+  const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 200);
+  camera.position.set(0, 4, 34);
+  camera.lookAt(0, 3, 0);
+
+  const renderer = new THREE.WebGLRenderer({
+    canvas,
+    alpha: true,
+    antialias: true,
+    powerPreference: 'low-power'
+  });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setClearColor(0x000000, 0);
+
+  const textureLoader = new THREE.TextureLoader();
+
+  const moonTexture = textureLoader.load('./moon_1024.jpg');
+
+  const moonMaterial = new THREE.MeshStandardMaterial({
+    map: moonTexture,
+    bumpMap: moonTexture,
+    bumpScale: 0.05,
+    roughness: 1.0,
+    metalness: 0.0,
+    emissive: 0x1a1a22,
+    emissiveIntensity: 0.15
+  });
+
+  const moon = new THREE.Mesh(
+    new THREE.SphereGeometry(2.5, 128, 128),
+    moonMaterial
+  );
+  moon.position.set(-9, 9, -18);
+  scene.add(moon);
+
+  function makeGlowTexture() {
+    const c = document.createElement('canvas');
+    c.width = c.height = 256;
+    const ctx = c.getContext('2d');
+    const g = ctx.createRadialGradient(128, 128, 0, 128, 128, 128);
+    g.addColorStop(0, 'rgba(245,240,225,0.35)');
+    g.addColorStop(0.4, 'rgba(245,240,225,0.12)');
+    g.addColorStop(1, 'rgba(245,240,225,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 256, 256);
+    return new THREE.CanvasTexture(c);
+  }
+
+  const glow = new THREE.Sprite(new THREE.SpriteMaterial({
+    map: makeGlowTexture(),
+    transparent: true,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+  }));
+  glow.scale.set(11, 11, 1);
+  glow.position.copy(moon.position);
+  scene.add(glow);
+
+  const moonLight = new THREE.DirectionalLight(0xfff4e0, 2.5);
+  moonLight.position.set(-25, 15, 5);
+  scene.add(moonLight);
+
+  const ambientLight = new THREE.AmbientLight(0x304050, 0.5);
+  scene.add(ambientLight);
+
+  const townGroup = new THREE.Group();
+  townGroup.position.set(0, -4, -10);
+  scene.add(townGroup);
+
+  const houseCount = 22;
+  const houseColors = [0x1a2e25, 0x132329, 0x1f2b22, 0x162a2a];
+
+  for (let i = 0; i < houseCount; i++) {
+    const houseGroup = new THREE.Group();
+
+    const x = (i - houseCount / 2) * 1.8 + (Math.random() - 0.5) * 0.8;
+    const z = -Math.random() * 8;
+    const scale = 0.5 + Math.random() * 0.7;
+
+    const bodyWidth = 1.2 + Math.random() * 0.6;
+    const bodyHeight = 0.8 + Math.random() * 0.8;
+    const bodyGeo = new THREE.BoxGeometry(bodyWidth, bodyHeight, 1);
+    const bodyMat = new THREE.MeshBasicMaterial({
+      color: houseColors[Math.floor(Math.random() * houseColors.length)],
+      transparent: true,
+      opacity: 0.85
+    });
+    const body = new THREE.Mesh(bodyGeo, bodyMat);
+    body.position.y = bodyHeight / 2;
+    houseGroup.add(body);
+
+    const roofGeo = new THREE.ConeGeometry(bodyWidth * 0.75, bodyHeight * 0.6, 4);
+    const roofMat = new THREE.MeshBasicMaterial({ color: 0x0f1a14, transparent: true, opacity: 0.9 });
+    const roof = new THREE.Mesh(roofGeo, roofMat);
+    roof.position.y = bodyHeight + bodyHeight * 0.3;
+    roof.rotation.y = Math.PI / 4;
+    houseGroup.add(roof);
+
+    const windowCount = 1 + Math.floor(Math.random() * 3);
+    for (let w = 0; w < windowCount; w++) {
+      const winGeo = new THREE.PlaneGeometry(0.15, 0.15);
+      const winMat = new THREE.MeshBasicMaterial({
+        color: Math.random() > 0.3 ? 0xf5d78a : 0xf5a623,
+        transparent: true,
+        opacity: 0.6 + Math.random() * 0.4
+      });
+      const win = new THREE.Mesh(winGeo, winMat);
+      win.position.set(
+        (Math.random() - 0.5) * bodyWidth * 0.6,
+        bodyHeight * 0.3 + Math.random() * bodyHeight * 0.4,
+        0.51
+      );
+      houseGroup.add(win);
+    }
+
+    if (Math.random() > 0.5) {
+      const chimneyGeo = new THREE.BoxGeometry(0.15, 0.35, 0.15);
+      const chimneyMat = new THREE.MeshBasicMaterial({ color: 0x0f1a14 });
+      const chimney = new THREE.Mesh(chimneyGeo, chimneyMat);
+      chimney.position.set(bodyWidth * 0.25, bodyHeight + bodyHeight * 0.6, 0);
+      houseGroup.add(chimney);
+    }
+
+    houseGroup.position.set(x, 0, z);
+    houseGroup.scale.setScalar(scale);
+    townGroup.add(houseGroup);
+  }
+
+  const groundGeo = new THREE.PlaneGeometry(60, 20);
+  const groundMat = new THREE.MeshBasicMaterial({ color: 0x0a1a14, transparent: true, opacity: 0.7 });
+  const ground = new THREE.Mesh(groundGeo, groundMat);
+  ground.rotation.x = -Math.PI / 2;
+  ground.position.y = -0.01;
+  townGroup.add(ground);
+
+  const treeGroup = new THREE.Group();
+  treeGroup.position.set(0, -2, 2);
+  scene.add(treeGroup);
+
+  const TREE_COUNT = 2800;
+  const treePositions = new Float32Array(TREE_COUNT * 3);
+  const treeColors = new Float32Array(TREE_COUNT * 3);
+  const treePhases = new Float32Array(TREE_COUNT);
+
+  const colorGarnet = new THREE.Color(0x821E23);
+  const colorBrass = new THREE.Color(0xB6915E);
+  const colorForest = new THREE.Color(0x2a6b4f);
+
+  for (let i = 0; i < TREE_COUNT; i++) {
+    const t = Math.random();
+    const height = t * 14;
+    const radius = (1 - t) * 5.5 + 0.3;
+    const angle = Math.random() * Math.PI * 2 + t * 8;
+
+    const x = Math.cos(angle) * radius * (0.7 + Math.random() * 0.3);
+    const z = Math.sin(angle) * radius * (0.7 + Math.random() * 0.3);
+    const y = height + (Math.random() - 0.5) * 0.4;
+
+    treePositions[i * 3] = x;
+    treePositions[i * 3 + 1] = y;
+    treePositions[i * 3 + 2] = z;
+
+    const color = new THREE.Color();
+    if (t < 0.4) {
+      color.lerpColors(colorForest, colorGarnet, Math.random());
+    } else if (t < 0.75) {
+      color.lerpColors(colorGarnet, colorBrass, (t - 0.4) / 0.35);
+    } else {
+      color.copy(colorBrass).multiplyScalar(0.8 + Math.random() * 0.4);
+    }
+    treeColors[i * 3] = color.r;
+    treeColors[i * 3 + 1] = color.g;
+    treeColors[i * 3 + 2] = color.b;
+
+    treePhases[i] = Math.random() * Math.PI * 2;
+  }
+
+  const treeGeometry = new THREE.BufferGeometry();
+  treeGeometry.setAttribute('position', new THREE.BufferAttribute(treePositions, 3));
+  treeGeometry.setAttribute('color', new THREE.BufferAttribute(treeColors, 3));
+  treeGeometry.setAttribute('phase', new THREE.BufferAttribute(treePhases, 1));
+
+  const treeMaterial = new THREE.ShaderMaterial({
+    uniforms: { uTime: { value: 0 }, uSize: { value: 4.5 } },
+    vertexShader: `
+      uniform float uTime;
+      uniform float uSize;
+      attribute float phase;
+      attribute vec3 color;
+      varying vec3 vColor;
+      varying float vAlpha;
+      void main() {
+        vColor = color;
+        vec3 pos = position;
+        float pulse = sin(uTime * 1.8 + phase) * 0.12 + 0.88;
+        pos *= pulse;
+        pos.x += sin(uTime * 0.6 + phase) * 0.08;
+        pos.z += cos(uTime * 0.5 + phase) * 0.08;
+        vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
+        gl_PointSize = uSize * (14.0 / -mvPosition.z) * pulse;
+        gl_Position = projectionMatrix * mvPosition;
+        vAlpha = 0.55 + pulse * 0.45;
+      }
+    `,
+    fragmentShader: `
+      varying vec3 vColor;
+      varying float vAlpha;
+      void main() {
+        float d = length(gl_PointCoord - 0.5);
+        if (d > 0.5) discard;
+        float alpha = smoothstep(0.5, 0.05, d) * vAlpha;
+        gl_FragColor = vec4(vColor, alpha);
+      }
+    `,
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending
+  });
+
+  const tree = new THREE.Points(treeGeometry, treeMaterial);
+  treeGroup.add(tree);
+
+  const strandLights = [];
+  const strandColors = [0xff4444, 0xffaa00, 0x44ff88, 0x44aaff, 0xff44aa, 0xffff44];
+
+  function createLightStrand(yPosition, sagAmount, zPosition, bulbCount) {
+    const group = new THREE.Group();
+    const strandWidth = 34;
+    const wirePoints = [];
+    for (let i = 0; i <= 40; i++) {
+      const t = i / 40;
+      const x = (t - 0.5) * strandWidth;
+      const sag = Math.sin(t * Math.PI) * sagAmount;
+      const y = yPosition - sag;
+      wirePoints.push(new THREE.Vector3(x, y, zPosition));
+    }
+
+    const wireGeo = new THREE.BufferGeometry().setFromPoints(wirePoints);
+    const wireMat = new THREE.LineBasicMaterial({ color: 0x1a2e25, transparent: true, opacity: 0.6 });
+    group.add(new THREE.Line(wireGeo, wireMat));
+
+    const bulbGeometry = new THREE.SphereGeometry(0.08, 8, 8);
+
+    for (let i = 0; i < bulbCount; i++) {
+      const t = (i + 0.5) / bulbCount;
+      const x = (t - 0.5) * strandWidth;
+      const sag = Math.sin(t * Math.PI) * sagAmount;
+      const y = yPosition - sag;
+
+      const colorHex = strandColors[i % strandColors.length];
+      const bulbMat = new THREE.MeshBasicMaterial({ color: colorHex, transparent: true, opacity: 0.9 });
+      const bulb = new THREE.Mesh(bulbGeometry, bulbMat);
+      bulb.position.set(x, y, zPosition);
+
+      const glowGeo = new THREE.SphereGeometry(0.22, 8, 8);
+      const glowMat = new THREE.MeshBasicMaterial({
+        color: colorHex, transparent: true, opacity: 0.18,
+        depthWrite: false, blending: THREE.AdditiveBlending
+      });
+      const glowMesh = new THREE.Mesh(glowGeo, glowMat);
+      glowMesh.position.copy(bulb.position);
+      group.add(glowMesh);
+
+      strandLights.push({
+        bulb, glow: glowMesh,
+        baseColor: new THREE.Color(colorHex),
+        phase: Math.random() * Math.PI * 2
+      });
+
+      group.add(bulb);
+    }
+
+    return group;
+  }
+
+  scene.add(createLightStrand(9.5, 1.8, 6, 38));
+  scene.add(createLightStrand(7.5, 1.2, 7, 32));
+
+  const SNOW_COUNT = 700;
+  const snowPositions = new Float32Array(SNOW_COUNT * 3);
+  const snowVelocities = new Float32Array(SNOW_COUNT);
+
+  for (let i = 0; i < SNOW_COUNT; i++) {
+    snowPositions[i * 3] = (Math.random() - 0.5) * 60;
+    snowPositions[i * 3 + 1] = Math.random() * 40 - 5;
+    snowPositions[i * 3 + 2] = (Math.random() - 0.5) * 40;
+    snowVelocities[i] = 0.015 + Math.random() * 0.035;
+  }
+
+  const snowGeometry = new THREE.BufferGeometry();
+  snowGeometry.setAttribute('position', new THREE.BufferAttribute(snowPositions, 3));
+
+  const snowMaterial = new THREE.PointsMaterial({
+    color: 0xf1eee8, size: 0.16, transparent: true, opacity: 0.55,
+    sizeAttenuation: true, depthWrite: false, blending: THREE.AdditiveBlending
+  });
+
+  const snow = new THREE.Points(snowGeometry, snowMaterial);
+  scene.add(snow);
+
+  const fireworkPool = [];
+  const FIREWORK_COLORS = [0xff4444, 0xffaa00, 0x44ff88, 0x44aaff, 0xff44aa, 0xffff44, 0xff8844];
+
+  function launchFirework() {
+    const origin = new THREE.Vector3(
+      (Math.random() - 0.5) * 18,
+      9 + Math.random() * 5,
+      -8 + Math.random() * 4
+    );
+
+    const color1 = FIREWORK_COLORS[Math.floor(Math.random() * FIREWORK_COLORS.length)];
+    const color2 = FIREWORK_COLORS[Math.floor(Math.random() * FIREWORK_COLORS.length)];
+
+    const particleCount = 120;
+    const positions = new Float32Array(particleCount * 3);
+    const velocities = [];
+    const colors = new Float32Array(particleCount * 3);
+
+    const c1 = new THREE.Color(color1);
+    const c2 = new THREE.Color(color2);
+
+    for (let i = 0; i < particleCount; i++) {
+      positions[i * 3] = origin.x;
+      positions[i * 3 + 1] = origin.y;
+      positions[i * 3 + 2] = origin.z;
+
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.acos(2 * Math.random() - 1);
+      const speed = 2 + Math.random() * 4;
+
+      velocities.push(new THREE.Vector3(
+        Math.sin(phi) * Math.cos(theta) * speed,
+        Math.sin(phi) * Math.sin(theta) * speed,
+        Math.cos(phi) * speed
+      ));
+
+      const mixed = c1.clone().lerp(c2, Math.random());
+      colors[i * 3] = mixed.r;
+      colors[i * 3 + 1] = mixed.g;
+      colors[i * 3 + 2] = mixed.b;
+    }
+
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+    const mat = new THREE.PointsMaterial({
+      size: 0.12,
+      vertexColors: true,
+      transparent: true,
+      opacity: 1,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      sizeAttenuation: true
+    });
+
+    const points = new THREE.Points(geo, mat);
+    scene.add(points);
+
+    fireworkPool.push({
+      points, velocities, geo, mat,
+      life: 2.5,
+      maxLife: 2.5
+    });
+  }
+
+  setTimeout(launchFirework, 2500);
+  setInterval(() => {
+    if (Math.random() > 0.35) launchFirework();
+  }, 7000);
+
+  const clock = new THREE.Clock();
+  let frameId = null;
+  let isVisible = true;
+
+  function animate() {
+    frameId = requestAnimationFrame(animate);
+    if (!isVisible) return;
+
+    const elapsed = clock.getElapsedTime();
+    const delta = Math.min(clock.getDelta(), 0.05);
+
+    treeMaterial.uniforms.uTime.value = elapsed;
+
+    moon.rotation.y = elapsed * 0.02;
+
+    const positions = snow.geometry.attributes.position.array;
+    for (let i = 0; i < SNOW_COUNT; i++) {
+      positions[i * 3 + 1] -= snowVelocities[i];
+      positions[i * 3] += Math.sin(elapsed * 0.5 + i) * 0.002;
+      if (positions[i * 3 + 1] < -6) {
+        positions[i * 3 + 1] = 35;
+        positions[i * 3] = (Math.random() - 0.5) * 60;
+        positions[i * 3 + 2] = (Math.random() - 0.5) * 40;
+      }
+    }
+    snow.geometry.attributes.position.needsUpdate = true;
+
+    for (let i = 0; i < strandLights.length; i++) {
+      const light = strandLights[i];
+      const twinkle = Math.sin(elapsed * 2.2 + light.phase) * 0.5 + 0.5;
+      light.bulb.material.opacity = 0.5 + twinkle * 0.5;
+      light.glow.material.opacity = 0.08 + twinkle * 0.22;
+      light.glow.scale.setScalar(0.8 + twinkle * 0.4);
+    }
+
+    for (let i = fireworkPool.length - 1; i >= 0; i--) {
+      const fw = fireworkPool[i];
+      fw.life -= delta;
+
+      const positions = fw.geo.attributes.position.array;
+      for (let j = 0; j < fw.velocities.length; j++) {
+        const v = fw.velocities[j];
+        v.y -= 3.5 * delta;
+        v.multiplyScalar(0.985);
+        positions[j * 3] += v.x * delta;
+        positions[j * 3 + 1] += v.y * delta;
+        positions[j * 3 + 2] += v.z * delta;
+      }
+      fw.geo.attributes.position.needsUpdate = true;
+
+      fw.mat.opacity = Math.max(0, fw.life / fw.maxLife);
+
+      if (fw.life <= 0) {
+        scene.remove(fw.points);
+        fw.geo.dispose();
+        fw.mat.dispose();
+        fireworkPool.splice(i, 1);
+      }
+    }
+
+    camera.position.x = Math.sin(elapsed * 0.08) * 1.5;
+    camera.position.y = 4 + Math.cos(elapsed * 0.06) * 0.4;
+    camera.lookAt(0, 3, 0);
+
+    renderer.render(scene, camera);
+  }
+
+  const observer = new IntersectionObserver(([entry]) => {
+    isVisible = entry.isIntersecting;
+    if (isVisible && frameId === null) {
+      animate();
+    }
+  }, { threshold: 0.01 });
+  observer.observe(canvas);
+
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+
+  canvas.classList.add('ready');
+  animate();
+}
+</script>
 
 <script>
-/* CTA slider — same behavior, quieter visuals */
+(function () {
+  const audio = document.getElementById('xmasAudio');
+  const hint = document.getElementById('soundHint');
+  if (!audio || !hint) return;
+
+  let played = false;
+
+  function playGreeting() {
+    if (played) return;
+    played = true;
+    audio.volume = 0.35;
+    audio.loop = false;
+
+    const playPromise = audio.play();
+    if (playPromise !== undefined) {
+      playPromise
+        .then(() => hint.classList.add('dismissed'))
+        .catch(() => { played = false; });
+    }
+  }
+
+  hint.addEventListener('click', playGreeting);
+
+  document.querySelector('header')?.addEventListener('click', function (e) {
+    if (e.target.closest('a, button')) return;
+    playGreeting();
+  });
+
+  audio.addEventListener('ended', function () {
+    hint.classList.add('dismissed');
+  });
+})();
+
 document.addEventListener('DOMContentLoaded', function () {
   const track = document.getElementById('ctaTrack');
   const slides = document.querySelectorAll('.cta-slide');
@@ -943,8 +1011,6 @@ document.addEventListener('DOMContentLoaded', function () {
     const dot = document.createElement('button');
     dot.classList.add('cta-dot');
     if (i === 0) dot.classList.add('active');
-    dot.setAttribute('role', 'tab');
-    dot.setAttribute('aria-label', 'Slide ' + (i + 1));
     dot.addEventListener('click', function () { goToSlide(i); });
     dotsContainer.appendChild(dot);
   }
@@ -961,7 +1027,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
   let timer = setInterval(function () { goToSlide(currentIndex + 1); }, 6000);
 
-  // pause on hover for a calmer feel
   const slider = document.getElementById('ctaSlider');
   if (slider) {
     slider.addEventListener('mouseenter', function () { clearInterval(timer); });
