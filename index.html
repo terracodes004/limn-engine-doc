@@ -1,271 +1,686 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Limn Engine — Home</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Limn Engine — Christmas Edition 🎄</title>
 
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="search.css">
-<link rel="manifest" href="manifest.json">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-K5KW1W2ZXR"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-K5KW1W2ZXR');
-</script>
-<meta name="description" content="Limn Engine — A lightweight, high-performance 2D HTML5 Canvas game engine framework featuring an automated dual-canvas baking system, advanced physics, kinematic projectiles, multi-channel sound cloning, and built-in particle systems for rapid indie web game development.">
-<meta name="keywords" content="Limn Engine, HTML5 game engine, 2D canvas framework, javascript game development, epic.js, dual canvas optimization, performance.now easing, web audio polyphony, game physics library, indie game tools">
-<meta name="author" content="Owolabi Kehinde">
-<meta name="robots" content="index, follow">
+  <!-- Google Fonts for festive feel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 
-<meta property="og:type" content="website">
-<meta property="og:title" content="Limn Engine — High-Performance 2D HTML5 Canvas Game Framework">
-<meta property="og:description" content="Build fast browser games without the overhead. Features native dynamic tile blitting, multi-channel sound mixing, automatic viewport culling, and zero-dependency math pipelines.">
-<meta property="og:image" content="img/logo.png">
-
-<meta property="twitter:card" content="summary_large_image">
-<meta property="twitter:title" content="Limn Engine — High-Performance 2D HTML5 Canvas Game Framework">
-<meta property="twitter:description" content="Build fast browser games without the overhead. Features native dynamic tile blitting, multi-channel sound mixing, automatic viewport culling, and zero-dependency math pipelines.">
-<meta property="twitter:image" content="img/logo.png">
-
-<meta name="theme-color" content="#000321">
-
-<style>
-  .cta-slider {
-    position: relative;
-    width: 100%;
-    max-width: 340px;
-    margin: 0 auto;
-    overflow: hidden;
-    border-radius: 10px;
-  }
-
-  .cta-track {
-    display: flex;
-    transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
-    will-change: transform;
-  }
-
-  .cta-slide {
-    flex: 0 0 100%;
-    min-width: 100%;
-    padding: 14px 20px;
-    text-align: center;
-    font-weight: 700;
-    font-size: 15px;
-    border-radius: 10px;
-    box-sizing: border-box;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  .cta-dots {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 8px;
-    margin-top: 16px;
-  }
-
-  .cta-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.22);
-    border: none;
-    padding: 0;
-    cursor: pointer;
-    transition: all 0.25s ease;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  .cta-dot:hover { background: rgba(255, 255, 255, 0.45); }
-
-  .cta-dot.active {
-    background: var(--accent, #ff638c);
-    width: 22px;
-    border-radius: 4px;
-    box-shadow: 0 0 10px rgba(255, 99, 140, 0.6);
-  }
-
-  #installAppBtn {
-    display: none;
-    margin: 14px auto 0;
-    padding: 3mm 5mm;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .cta-track { transition: none; }
-  }
-</style>
-
-<script src="head.js" defer></script>
-<script>
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js');
-}
-
-let deferredPrompt;
-
-window.addEventListener('beforeinstallprompt', (e) => {
-  e.preventDefault();
-  deferredPrompt = e;
-
-  const showButton = () => {
-    const installBtn = document.getElementById('installAppBtn');
-    if (installBtn) {
-      installBtn.style.display = 'inline-block';
-
-      installBtn.addEventListener('click', async () => {
-        if (!deferredPrompt) return;
-
-        installBtn.style.display = 'none';
-        deferredPrompt.prompt();
-
-        const { outcome } = await deferredPrompt.userChoice;
-        console.log(`User choice: ${outcome}`);
-        deferredPrompt = null;
-      });
+  <style>
+    /* ===== CHRISTMAS THEME ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
-  };
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', showButton);
-  } else {
-    showButton();
-  }
-});
+    body {
+      background: #0b1b2b; /* deep winter night */
+      background-image: 
+        radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.08) 0%, transparent 25%),
+        radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.06) 0%, transparent 30%),
+        repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255, 255, 255, 0.02) 10px, rgba(255, 255, 255, 0.02) 20px);
+      color: #f1f5f9;
+      font-family: 'Space Mono', monospace;
+      line-height: 1.6;
+      padding: 0 20px 20px;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
 
-window.addEventListener('appinstalled', () => {
-  const installBtn = document.getElementById('installAppBtn');
-  if (installBtn) {
-    installBtn.style.display = 'none';
-  }
-  deferredPrompt = null;
-});
-</script>
+    /* snow overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        radial-gradient(2px 2px at 10% 20%, white, transparent),
+        radial-gradient(2px 2px at 90% 40%, white, transparent),
+        radial-gradient(2px 2px at 30% 70%, white, transparent),
+        radial-gradient(2px 2px at 70% 80%, white, transparent),
+        radial-gradient(3px 3px at 50% 10%, white, transparent);
+      background-size: 200px 200px, 300px 300px, 250px 250px, 350px 350px, 400px 400px;
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: 0;
+      animation: snowDrift 12s linear infinite;
+    }
+
+    @keyframes snowDrift {
+      0% { background-position: 0 0, 0 0, 0 0, 0 0, 0 0; }
+      100% { background-position: 0 200px, 100px 300px, -50px 250px, 150px 350px, -100px 400px; }
+    }
+
+    /* Christmas accents */
+    .xmas-glow {
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.5), 0 0 20px rgba(255, 0, 0, 0.3);
+    }
+
+    /* ---- HEADER & NAV ---- */
+    header {
+      position: relative;
+      text-align: center;
+      padding: 20px 0 30px;
+      background: linear-gradient(180deg, rgba(0, 30, 60, 0.8) 0%, transparent 100%);
+      border-bottom: 3px solid #c41e3a;
+      margin-bottom: 15px;
+      z-index: 2;
+    }
+
+    #logo {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      border: 3px solid #d4af37;
+      box-shadow: 0 0 20px #c41e3a;
+      object-fit: cover;
+      transition: transform 0.3s;
+    }
+    #logo:hover { transform: rotate(10deg) scale(1.05); }
+
+    .con h1 {
+      font-family: 'Mountains of Christmas', cursive;
+      font-size: 3.5rem;
+      color: #fff5e6;
+      text-shadow: 3px 3px 0 #1a5e1a, 6px 6px 0 rgba(196, 30, 58, 0.6);
+      letter-spacing: 3px;
+      margin-top: 5px;
+    }
+
+    .hero-text {
+      color: #e2e8f0 !important;
+      font-size: 1.1rem;
+      background: rgba(0, 20, 40, 0.7);
+      display: inline-block;
+      padding: 8px 22px;
+      border-radius: 40px;
+      border: 2px solid #d4af37;
+      backdrop-filter: blur(3px);
+      margin: 10px 0 15px;
+    }
+
+    /* ---- CTA Slider (Christmas style) ---- */
+    .cta-slider {
+      position: relative;
+      width: 100%;
+      max-width: 380px;
+      margin: 0 auto 10px;
+      overflow: hidden;
+      border-radius: 50px;
+      border: 2px solid #d4af37;
+      background: #132c33;
+      box-shadow: 0 8px 0 #0a1f2a, 0 10px 25px rgba(0,0,0,0.8);
+    }
+
+    .cta-track {
+      display: flex;
+      transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+      will-change: transform;
+    }
+
+    .cta-slide {
+      flex: 0 0 100%;
+      min-width: 100%;
+      padding: 16px 20px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 16px;
+      border-radius: 50px;
+      box-sizing: border-box;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Space Mono', monospace;
+      transition: all 0.2s;
+      text-decoration: none;
+      color: #0b1b2b;
+    }
+
+    .btn-primary.cta-slide {
+      background: linear-gradient(135deg, #d4af37, #f7e05e);
+      color: #0b1b2b;
+    }
+    .btn-secondary.cta-slide {
+      background: linear-gradient(135deg, #1e5a2e, #2e7d4a);
+      color: #f8fafc;
+    }
+
+    .cta-slide:hover { filter: brightness(1.1); }
+
+    .cta-dots {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .cta-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.22);
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .cta-dot:hover { background: #d4af37; }
+    .cta-dot.active {
+      background: #c41e3a;
+      width: 26px;
+      border-radius: 10px;
+      box-shadow: 0 0 12px #c41e3a;
+    }
+
+    /* install button */
+    #installAppBtn {
+      display: none;
+      margin: 14px auto 0;
+      padding: 10px 26px;
+      border-radius: 40px;
+      background: #1e5a2e;
+      color: white;
+      border: 2px solid #d4af37;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+      font-family: 'Space Mono', monospace;
+    }
+    #installAppBtn:hover { background: #2e7d4a; transform: scale(1.03); }
+
+    /* ---- Navigation (Christmas) ---- */
+    nav {
+      background: #0d2b1e; /* deep pine */
+      border-radius: 50px;
+      padding: 8px 20px;
+      margin: 10px 0 20px;
+      border: 2px solid #d4af37;
+      box-shadow: 0 6px 0 #061a12, 0 8px 20px rgba(0,0,0,0.6);
+      z-index: 2;
+      position: relative;
+    }
+
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      list-style: none;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    nav ul li a {
+      color: #f1f5e8;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 30px;
+      font-size: 14px;
+      transition: 0.2s;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    nav ul li a:hover {
+      background: #c41e3a;
+      color: white;
+      box-shadow: 0 0 15px #c41e3a;
+    }
+
+    .dropdown { position: relative; }
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background: #0d2b1e;
+      min-width: 180px;
+      border-radius: 16px;
+      border: 2px solid #d4af37;
+      top: 100%;
+      left: 0;
+      z-index: 100;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.8);
+    }
+    .dropdown:hover .dropdown-content { display: block; }
+    .dropdown-content a {
+      display: block;
+      padding: 10px 16px;
+      color: #f1f5e8;
+      text-decoration: none;
+      border-radius: 12px;
+    }
+    .dropdown-content a:hover { background: #c41e3a; }
+
+    /* ---- MAIN CONTENT (Christmas cards) ---- */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      z-index: 2;
+      position: relative;
+    }
+
+    main > h1 {
+      font-family: 'Mountains of Christmas', cursive;
+      font-size: 2.8rem;
+      color: #ffd966;
+      text-align: center;
+      margin: 15px 0 10px;
+      text-shadow: 2px 2px 0 #8b0000;
+    }
+
+    fieldset {
+      border: 3px solid #d4af37;
+      border-radius: 30px;
+      margin: 30px 0;
+      padding: 20px 25px;
+      background: rgba(8, 28, 18, 0.75);
+      backdrop-filter: blur(4px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5), inset 0 0 25px rgba(212, 175, 55, 0.1);
+      transition: 0.2s;
+    }
+    fieldset:hover { border-color: #c41e3a; box-shadow: 0 10px 30px rgba(196, 30, 58, 0.3); }
+
+    legend {
+      padding: 0 18px;
+    }
+    legend h2 {
+      font-family: 'Mountains of Christmas', cursive;
+      font-size: 2rem;
+      color: #f7e05e;
+      text-shadow: 1px 1px 0 #8b0000;
+      margin: 0;
+    }
+
+    article p { margin-bottom: 12px; color: #d1d9e6; }
+
+    details {
+      margin-top: 12px;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 10px 15px;
+      border-radius: 20px;
+      border-left: 5px solid #c41e3a;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: bold;
+      color: #ffd966;
+      font-size: 1rem;
+      padding: 5px;
+      transition: 0.2s;
+    }
+    summary:hover { color: #ff8c8c; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+      font-size: 14px;
+    }
+    th {
+      background: #1e5a2e;
+      color: #ffd966;
+      padding: 10px;
+      border: 1px solid #d4af37;
+      border-radius: 8px 8px 0 0;
+    }
+    td {
+      padding: 10px;
+      border: 1px solid #2d4a2d;
+      background: rgba(10, 30, 20, 0.6);
+    }
+    tr:nth-child(even) td { background: rgba(15, 40, 25, 0.7); }
+
+    pre {
+      background: #0a1f0f;
+      border-left: 8px solid #d4af37;
+      padding: 15px;
+      border-radius: 16px;
+      overflow-x: auto;
+      color: #b6e6b6;
+      font-size: 13px;
+      margin: 15px 0;
+    }
+
+    code {
+      background: #1a2e1a;
+      padding: 2px 8px;
+      border-radius: 12px;
+      color: #ffd966;
+      font-family: 'Space Mono', monospace;
+    }
+
+    .tip, .warn {
+      padding: 12px 18px;
+      border-radius: 30px;
+      margin: 15px 0;
+      font-weight: 500;
+    }
+    .tip {
+      background: #1e3d2b;
+      border-left: 8px solid #d4af37;
+      color: #f0f7e6;
+    }
+    .warn {
+      background: #3d1e1e;
+      border-left: 8px solid #c41e3a;
+      color: #ffe0e0;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 30px;
+      font-weight: bold;
+      font-size: 12px;
+      color: #0b1b2b;
+    }
+    .lv1 { background: #a3d9a5; }
+    .lv2 { background: #f7e05e; }
+    .lv3 { background: #f4a261; }
+    .lv4 { background: #e76f51; color: white; }
+
+    a { color: #ffd966; text-decoration: underline; }
+    a:hover { color: #ff8c8c; }
+
+    /* ---- FOOTER ---- */
+    footer {
+      margin-top: 50px;
+      padding: 25px 15px;
+      background: #0a1f0f;
+      border-top: 4px double #d4af37;
+      border-radius: 50px 50px 0 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+      color: #cbd5e1;
+      font-size: 14px;
+      position: relative;
+      z-index: 2;
+    }
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: bold;
+      color: #ffd966;
+    }
+    #fl { width: 32px; height: 32px; border-radius: 50%; border: 2px solid #d4af37; }
+
+    /* ---- AUTH / DROPDOWN (keep functionality) ---- */
+    #auth-container {
+      position: absolute; top: 20px; right: 20px; z-index: 10;
+    }
+    .btn-signin-ghost {
+      background: #1e5a2e;
+      border: 2px solid #d4af37;
+      color: white;
+      padding: 8px 18px;
+      border-radius: 40px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+    .btn-signin-ghost:hover { background: #c41e3a; box-shadow: 0 0 15px #c41e3a; }
+
+    /* dropdown items */
+    .dropdown-item {
+      display: block;
+      padding: 8px 16px;
+      color: #f1f5e8;
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+    .dropdown-item:hover { background: #c41e3a; }
+
+    /* modal search overlay - christmas */
+    #universal-search-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0, 15, 5, 0.9);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+    #universal-search-overlay.active { display: flex; }
+    .search-modal-box {
+      background: #0d2b1e;
+      border: 4px solid #d4af37;
+      border-radius: 40px;
+      width: 90%; max-width: 650px;
+      padding: 25px;
+      box-shadow: 0 0 50px #c41e3a;
+    }
+    .search-modal-header {
+      display: flex;
+      align-items: center;
+      border-bottom: 2px solid #d4af37;
+      padding-bottom: 15px;
+    }
+    .search-modal-input {
+      flex: 1;
+      background: #051a0b;
+      border: 2px solid #d4af37;
+      border-radius: 40px;
+      padding: 12px 20px;
+      color: white;
+      font-size: 16px;
+      outline: none;
+    }
+    .search-modal-close {
+      background: #c41e3a;
+      border: none;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 30px;
+      margin-left: 12px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .search-modal-results { margin-top: 20px; color: #cbd5e1; }
+
+    /* responsive */
+    @media (max-width: 700px) {
+      .con h1 { font-size: 2.5rem; }
+      nav ul { gap: 5px; }
+      nav ul li a { padding: 6px 10px; font-size: 12px; }
+      fieldset { padding: 15px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cta-track { transition: none; }
+      body::before { animation: none; }
+    }
+  </style>
+
+  <!-- service worker etc. (preserved) -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js');
+    }
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      const showButton = () => {
+        const installBtn = document.getElementById('installAppBtn');
+        if (installBtn) {
+          installBtn.style.display = 'inline-block';
+          installBtn.addEventListener('click', async () => {
+            if (!deferredPrompt) return;
+            installBtn.style.display = 'none';
+            deferredPrompt.prompt();
+            const { outcome } = await deferredPrompt.userChoice;
+            console.log(`User choice: ${outcome}`);
+            deferredPrompt = null;
+          });
+        }
+      };
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', showButton);
+      } else {
+        showButton();
+      }
+    });
+    window.addEventListener('appinstalled', () => {
+      const installBtn = document.getElementById('installAppBtn');
+      if (installBtn) installBtn.style.display = 'none';
+      deferredPrompt = null;
+    });
+
+    // cta slider init (same logic)
+    document.addEventListener('DOMContentLoaded', function() {
+      const track = document.getElementById('ctaTrack');
+      const slides = document.querySelectorAll('.cta-slide');
+      const dotsContainer = document.getElementById('ctaDots');
+      if (!track || !slides.length || !dotsContainer) return;
+
+      let currentIndex = 0;
+      const total = slides.length;
+
+      for (let i = 0; i < total; i++) {
+        const dot = document.createElement('button');
+        dot.classList.add('cta-dot');
+        if (i === 0) dot.classList.add('active');
+        dot.setAttribute('role', 'tab');
+        dot.setAttribute('aria-label', `Slide ${i+1}`);
+        dot.addEventListener('click', () => goToSlide(i));
+        dotsContainer.appendChild(dot);
+      }
+
+      function goToSlide(index) {
+        if (index < 0) index = total - 1;
+        if (index >= total) index = 0;
+        currentIndex = index;
+        track.style.transform = `translateX(-${currentIndex * 100}%)`;
+        document.querySelectorAll('.cta-dot').forEach((dot, i) => {
+          dot.classList.toggle('active', i === currentIndex);
+        });
+      }
+
+      // auto advance
+      setInterval(() => {
+        goToSlide(currentIndex + 1);
+      }, 5000);
+    });
+  </script>
 </head>
 <body>
 
-<header>
-  <div id="auth-container" style="position: absolute; top: 20px; right: 20px; z-index: 10;">
-    <div id="auth-buttons">
-      <button class="btn-signin btn-signin-ghost" onclick="window.location.href='/signup'">🔐 Sign In / Register</button>
-    </div>
-
-    <div id="user-dropdown" style="display: none; position: relative;">
-      <button id="dropdown-toggle" style="background: none; border: none; cursor: pointer; display: flex; align-items: center; padding: 0; position: relative;">
-        <img id="user-avatar" src="img/logo.png" alt="Avatar" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid #3b82f6;" />
-        <span id="avatar-badge" style="position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; background: #ef4444; border-radius: 50%; border: 2px solid #0f172a; display: none; box-shadow: 0 0 8px rgba(239,68,68,0.5); align-items: center; justify-content: center; font-size: 10px; font-weight: 700; color: white; padding: 0 4px; box-sizing: border-box;"></span>
-      </button>
-
-      <div id="dropdown-menu" class="hidden" style="position: absolute; right: 0; top: 120%; width: 220px; background-color: #0f172a; border: 1px solid #1e293b; border-radius: 8px; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5); z-index: 100; text-align: left;">
-        <div style="padding: 12px 16px; border-bottom: 1px solid #1e293b; background: #020617; border-top-left-radius: 8px; border-top-right-radius: 8px;">
-          <p style="font-size: 10px; color: #94a3b8; margin: 0; text-transform: uppercase; letter-spacing: 0.5px;">Signed in as</p>
-          <p id="user-email-display" style="font-size: 13px; font-weight: 600; color: #f8fafc; margin: 2px 0 0 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"></p>
+  <!-- ===== HEADER (preserving auth container etc.) ===== -->
+  <header>
+    <div id="auth-container">
+      <div id="auth-buttons">
+        <button class="btn-signin btn-signin-ghost" onclick="window.location.href='/signup'">🔐 Sign In / Register</button>
+      </div>
+      <!-- user dropdown preserved (visual only, functionality kept minimal) -->
+      <div id="user-dropdown" style="display: none; position: relative;">
+        <button id="dropdown-toggle" style="background: none; border: none; cursor: pointer; display: flex; align-items: center; padding: 0; position: relative;">
+          <img id="user-avatar" src="img/logo.png" alt="Avatar" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid #d4af37;" />
+          <span id="avatar-badge" style="position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; background: #ef4444; border-radius: 50%; border: 2px solid #0f172a; display: none; box-shadow: 0 0 8px rgba(239,68,68,0.5); align-items: center; justify-content: center; font-size: 10px; font-weight: 700; color: white; padding: 0 4px; box-sizing: border-box;"></span>
+        </button>
+        <div id="dropdown-menu" class="hidden" style="position: absolute; right: 0; top: 120%; width: 220px; background-color: #0d2b1e; border: 2px solid #d4af37; border-radius: 20px; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.8); z-index: 100; text-align: left;">
+          <div style="padding: 12px 16px; border-bottom: 1px solid #d4af37; background: #051a0b; border-top-left-radius: 20px; border-top-right-radius: 20px;">
+            <p style="font-size: 10px; color: #94a3b8; margin: 0; text-transform: uppercase;">Signed in as</p>
+            <p id="user-email-display" style="font-size: 13px; font-weight: 600; color: #f8fafc; margin: 2px 0 0 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"></p>
+          </div>
+          <div style="padding: 6px 0;">
+            <a href="/index.html" class="dropdown-item">Dashboard Home</a>
+            <a href="#" id="open-search-modal" class="dropdown-item">Search Docs</a>
+            <a href="/my-games.html" class="dropdown-item">My Games</a>
+            <a href="#" id="my-profile-link" class="dropdown-item">My Profile</a>
+            <a href="/inbox.html" id="inbox-link" class="dropdown-item">Inbox</a>
+            <a href="/settings.html" id="settings-link" class="dropdown-item">Settings</a>
+          </div>
+          <div style="border-top: 1px solid #d4af37; margin: 4px 0;"></div>
+          <button id="logout-btn" class="dropdown-item" style="color: #ff8c8c; font-weight: 500; background: none; border: none; width: 100%; text-align: left; cursor: pointer;">Log Out</button>
         </div>
+      </div>
+    </div>
 
-        <div style="padding: 6px 0;">
-          <a href="/index.html" class="dropdown-item">Dashboard Home</a>
-          <a href="#" id="open-search-modal" class="dropdown-item" style="display: flex; align-items: center; gap: 8px;">
-            <span>Search Docs</span>
-          </a>
-          <a href="/my-games.html" class="dropdown-item">My Games</a>
-          <a href="#" id="my-profile-link" class="dropdown-item" style="display: flex; justify-content: space-between; align-items: center;">
-            <span>My Profile</span>
-            <span id="profile-badge" style="display: none; background: #ef4444; color: white; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 10px; line-height: 1.4;">!</span>
-          </a>
-          <a href="/inbox.html" id="inbox-link" class="dropdown-item" style="display: flex; justify-content: space-between; align-items: center;">
-            <span>Inbox</span>
-            <span id="inbox-badge" style="display: none; background: #ef4444; color: white; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 10px; line-height: 1.4;">!</span>
-          </a>
-          <a href="/settings.html" id="settings-link" class="dropdown-item" style="display: flex; justify-content: space-between; align-items: center;">
-            <span>Settings</span>
-            <span id="settings-badge" style="display: none; background: #ef4444; color: white; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 10px; line-height: 1.4;">!</span>
-          </a>
+    <div id="user-banner" style="display: none;"></div>
+    <img src="img/logo.png" id="logo" alt="Limn Engine Christmas logo">
+    <div class="con">
+      <h1 class="xmas-glow">Limn Engine</h1>
+      <center><p class="hero-text" style="color:white;">A zero-config 2D game engine for the browser. One file. No npm. Just creativity.</p></center>
+
+      <!-- Christmas CTA slider -->
+      <div class="cta-slider" id="ctaSlider">
+        <div class="cta-track" id="ctaTrack">
+          <a href="/arcade/" class="btn-primary cta-slide">🎮 Enter the Arcade</a>
+          <a href="editor/" class="btn-secondary cta-slide">🚀 Build a Game</a>
+          <a href="tutorial.html" class="btn-secondary cta-slide">📚 Learn the Engine →</a>
+          <a href="asset/epic.js" download class="btn-primary cta-slide">⬇ Download epic.js</a>
+          <a href="asset-store/index.html" class="btn-secondary cta-slide">Use limn Assets 🛒</a>
         </div>
-
-        <div style="border-top: 1px solid #1e293b; margin: 4px 0;"></div>
-
-        <button id="logout-btn" class="dropdown-item" style="color: #ef4444; font-weight: 500; background: none; border: none; width: 100%; text-align: left; cursor: pointer;">Log Out</button>
+        <div class="cta-dots" id="ctaDots" role="tablist" aria-label="Call to action"></div>
       </div>
+
+      <button id="installAppBtn" class="btn-secondary">📱 Install App</button>
     </div>
-  </div>
+  </header>
 
-  <div id="user-banner" style="display: none;"></div>
-  <img src="img/logo.png" id="logo" alt="Limn Engine">
-  <div class="con">
-    <h1>Limn Engine</h1>
-    <center><p class="hero-text" style="color:white;">A zero-config 2D game engine for the browser. One file. No npm. Just creativity.</p></center>
+  <nav>
+    <ul>
+      <li><a href="index.html">🏠 Home</a></li>
+      <li><a href="tutorial.html">📚 Tutorial</a></li>
+      <li><a href="reference.html">🗒 Reference</a></li>
+      <li><a href="download.html">⬇ Download</a></li>
+      <li class="dropdown">
+        <a href="/arcade/" class="dropbtn">🎮 Arcade ▾</a>
+        <div class="dropdown-content">
+          <a href="/arcade/">Browse Games</a>
+          <a href="/arcade/leaderboard.html">Leaderboard</a>
+          <a href="/editor/">Make a Game</a>
+        </div>
+      </li>
+      <li class="nav-spacer"></li>
+    </ul>
+  </nav>
 
-    <div class="cta-slider" id="ctaSlider">
-      <div class="cta-track" id="ctaTrack">
-        <a href="/arcade/" class="btn-primary cta-slide">🎮 Enter the Arcade</a>
-        <a href="editor/" class="btn-secondary cta-slide">🚀 Build a Game</a>
-        <a href="tutorial.html" class="btn-secondary cta-slide">📚 Learn the Engine →</a>
-        <a href="asset/epic.js" download class="btn-primary cta-slide">⬇ Download epic.js</a>
-        <a href="asset-store/index.html" class="btn-secondary cta-slide">Use limn Assets 🛒</a>
-      </div>
-      <div class="cta-dots" id="ctaDots" role="tablist" aria-label="Call to action"></div>
-    </div>
-
-    <button id="installAppBtn" class="btn-secondary">📱 Install App</button>
-  </div>
-</header>
-
-<nav>
-  <ul>
-    <li><a href="index.html">🏠 Home</a></li>
-    <li><a href="tutorial.html">📚 Tutorial</a></li>
-    <li><a href="reference.html">🗒 Reference</a></li>
-    <li><a href="download.html">⬇ Download</a></li>
-    <li class="dropdown">
-      <a href="/arcade/" class="dropbtn">🎮 Arcade ▾</a>
-      <div class="dropdown-content">
-        <a href="/arcade/">Browse Games</a>
-        <a href="/arcade/leaderboard.html">Leaderboard</a>
-        <a href="/editor/">Make a Game</a>
-      </div>
-    </li>
-    <li class="nav-spacer"></li>
-  </ul>
-</nav>
-
-<main>
-  <h1>Welcome to Limn Engine</h1>
-  <fieldset>
-    <legend><h2>What is Limn Engine?</h2></legend>
-    <article>
-      <p><b>Limn Engine</b> is the fourth generation of the TCJSGame project, built by Owolabi Kehinde. Starting as JGame in 2023, it evolved through TCGame and TCJSGame into a complete architectural upgrade.</p>
-      <details>
-        <summary>see more...</summary>
-        <p>It stays true to its roots: no build tools, no complex setup. Just a single <code>epic.js</code> file and your creativity.</p>
-        <p>A powerful, beginner-friendly JavaScript 2D game engine built on HTML5 Canvas — with component-based architecture, physics, particles, tilemap support, and a dual-canvas rendering pipeline.</p>
-        <div class="tip">💡 <b>Without an engine:</b> you'd manually draw pixels, handle keyboard events, manage the game loop, and write collision detection. Limn does all of that for you.</div>
-        <table>
-          <tr><th>Feature</th><th>What Limn gives you</th></tr>
-          <tr><td><b>Display</b></td><td>Canvas, game loop, keyboard + mouse + touch input</td></tr>
-          <tr><td><b>Component</b></td><td>Rect, image, and text objects with built-in physics</td></tr>
-          <tr><td><b>Camera</b></td><td>Follow, smooth follow, zoom, shake, rotation shake</td></tr>
-          <tr><td><b>Particles</b></td><td>emit, burst, emitters, and 6 built-in presets</td></tr>
-          <tr><td><b>TileMap</b></td><td>Grid-based levels with runtime tile editing</td></tr>
-          <tr><td><b>AnimatedSprite</b></td><td>Spritesheet animation with named clips</td></tr>
-          <tr><td><b>SoundManager</b></td><td>SFX, music, volume control, mute</td></tr>
-        </table>
-      </details>
-    </article>
-  </fieldset>
-  <fieldset>
-    <legend><h2>Your First Game – Setup</h2></legend>
-    <article>
-      <p>Create an HTML file, include <code>epic.js</code>, and write the code below. You'll see a red square on a canvas in seconds.</p>
-      <details>
-        <summary>see more...</summary>
-        <pre><code>&lt;!DOCTYPE html&gt;
+  <!-- ===== MAIN CONTENT ===== -->
+  <main>
+    <h1>Welcome to Limn Engine</h1>
+    <fieldset>
+      <legend><h2>What is Limn Engine?</h2></legend>
+      <article>
+        <p><b>Limn Engine</b> is the fourth generation of the TCJSGame project, built by Owolabi Kehinde. Starting as JGame in 2023, it evolved through TCGame and TCJSGame into a complete architectural upgrade.</p>
+        <details>
+          <summary>see more...</summary>
+          <p>It stays true to its roots: no build tools, no complex setup. Just a single <code>epic.js</code> file and your creativity.</p>
+          <p>A powerful, beginner-friendly JavaScript 2D game engine built on HTML5 Canvas — with component-based architecture, physics, particles, tilemap support, and a dual-canvas rendering pipeline.</p>
+          <div class="tip">💡 <b>Without an engine:</b> you'd manually draw pixels, handle keyboard events, manage the game loop, and write collision detection. Limn does all of that for you.</div>
+          <table>
+            <tr><th>Feature</th><th>What Limn gives you</th></tr>
+            <tr><td><b>Display</b></td><td>Canvas, game loop, keyboard + mouse + touch input</td></tr>
+            <tr><td><b>Component</b></td><td>Rect, image, and text objects with built-in physics</td></tr>
+            <tr><td><b>Camera</b></td><td>Follow, smooth follow, zoom, shake, rotation shake</td></tr>
+            <tr><td><b>Particles</b></td><td>emit, burst, emitters, and 6 built-in presets</td></tr>
+            <tr><td><b>TileMap</b></td><td>Grid-based levels with runtime tile editing</td></tr>
+            <tr><td><b>AnimatedSprite</b></td><td>Spritesheet animation with named clips</td></tr>
+            <tr><td><b>SoundManager</b></td><td>SFX, music, volume control, mute</td></tr>
+          </table>
+        </details>
+      </article>
+    </fieldset>
+    <fieldset>
+      <legend><h2>Your First Game – Setup</h2></legend>
+      <article>
+        <p>Create an HTML file, include <code>epic.js</code>, and write the code below. You'll see a red square on a canvas in seconds.</p>
+        <details>
+          <summary>see more...</summary>
+          <pre><code>&lt;!DOCTYPE html&gt;
 &lt;html&gt;
 &lt;head&gt;&lt;title&gt;My Limn Game&lt;/title&gt;&lt;/head&gt;
 &lt;body&gt;
@@ -285,91 +700,51 @@ function update(dt) {
 &lt;/script&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
-        <p>✅ <code>start()</code> creates an 800×600 canvas and starts the game loop. The red square appears because <code>display.add(player)</code> tells the engine to draw it every frame.</p>
-        <div class="warn">⚠️ Your <code>Display</code> instance <b>must</b> be assigned to a variable named <code>display</code> — the engine uses this name internally.</div>
-      </details>
-    </article>
-  </fieldset>
-  <fieldset>
-    <legend><h2>Learn the Engine</h2></legend>
-    <article>
-      <p>Limn Engine is structured into four progressive skill levels. Pick yours and start building.</p>
-      <details>
-        <summary>see more...</summary>
-        <p>Head to the <a href="tutorial.html">Tutorial page</a> to choose your level. If you already know TCJSGame v3 you only need to learn the new features.</p>
-        <p>For a full API reference, see the <a href="reference.html">Reference page</a>.</p>
-        <table>
-          <tr><th>Level</th><th>Who it's for</th><th>Link</th></tr>
-          <tr><td><span class="badge lv1">Level 1</span></td><td>First-time game devs — shapes, keys, collision</td><td><a href="beginner.html">Beginner →</a></td></tr>
-          <tr><td><span class="badge lv2">Level 2</span></td><td>Comfortable with JS — physics, camera, tilemaps</td><td><a href="intermidate.html">Intermediate →</a></td></tr>
-          <tr><td><span class="badge lv3">Level 3</span></td><td>Building full games — particles, scenes, shakes</td><td><a href="advance.html">Advanced →</a></td></tr>
-          <tr><td><span class="badge lv4">Level 4</span></td><td>Engine internals — perform(), deltaTime, pipelines</td><td><a href="10x.html">10x →</a></td></tr>
-        </table>
-      </details>
-    </article>
-  </fieldset>
-  <fieldset>
-    <legend><h2>Case Study: Space Shooter</h2></legend>
-    <article>
-      <p>Learn how to build a complete arcade space shooter using particles, camera shake, scenes, and deltaTime movement.</p>
-      <details>
-        <summary>see more...</summary>
-        <p>This walkthrough covers: linear gradient background, rocket exhaust particles, enemy spawning arrays, collision + explosions, invincibility frames, bullet limits, and game-over logic.</p>
-        <p><a href="alien.html">Read the full case study →</a> &nbsp;|&nbsp; <a href="test9.html" target="_blank">Play the live demo →</a></p>
-      </details>
-    </article>
-  </fieldset>
-  <fieldset>
-    <legend><h2>What's New in v4</h2></legend>
-    <article>
-      <details>
-        <summary>see more...</summary>
-        <table>
-          <tr><th>Feature</th><th>Description</th></tr>
-          <tr><td><b>Dual-Canvas Renderer</b></td><td>perform() activates an offscreen buffer for static objects — massive performance gain</td></tr>
-          <tr><td><b>Particle System</b></td><td>emit, burst, emitters + 6 presets: explosion, smoke, sparkle, rain, blood, magic</td></tr>
-          <tr><td><b>Camera Shake</b></td><td>camera.shake(x,y) and camera.shakeRotation(angle) — both auto-reset</td></tr>
-          <tr><td><b>Circle Collision</b></td><td>enableCircleCollision() + crashWithCircle() for round objects</td></tr>
-          <tr><td><b>destroy()</b></td><td>Properly removes a Component from the engine's render loop</td></tr>
-          <tr><td><b>fixed()</b></td><td>Lock a Component to screen position regardless of camera movement</td></tr>
-          <tr><td><b>Tctxt</b></td><td>Rich text with background fill, padding, alignment, baseline</td></tr>
-          <tr><td><b>AnimatedSprite</b></td><td>Spritesheet animation with named clips</td></tr>
-          <tr><td><b>SoundManager</b></td><td>Named sounds, music, master/sfx/music volume, mute</td></tr>
-          <tr><td><b>Scene system</b></td><td>display.scene — only Components in the active scene render</td></tr>
-          <tr><td><b>setImage / setColor</b></td><td>Swap a Component between image and rect at runtime</td></tr>
-          <tr><td><b>clearMargin</b></td><td>Control how much of the canvas is cleared per frame</td></tr>
-        </table>
-      </details>
-    </article>
-  </fieldset>
-</main>
-
-<footer>
-  <span class="footer-logo"><img id="fl" src="img/logo.png" alt="">Limn Engine</span>
-  <span>TCJSGame v4 · Created by Owolabi Kehinde</span>
-  <span style="font-family:'Space Mono',monospace;font-size:11px;">v4.0 · 2026</span>
-  <span>| <a href="/privacy.html" style="color: inherit; text-decoration: underline;">Privacy Policy</a></span>
-</footer>
-
-<div id="universal-search-overlay">
-  <div class="search-modal-box">
-    <div class="search-modal-header">
-      <span style="font-size: 18px; margin-right: 12px;">🔍</span>
-      <input type="text" id="overlay-search-input" class="search-modal-input" placeholder="Type to search documentation, tutorials, and updates...">
-      <button id="close-search-overlay" class="search-modal-close">ESC</button>
-    </div>
-    <div id="overlay-search-results" class="search-modal-results">
-      <div style="padding: 20px; text-align: center; color: #64748b; font-size: 14px;">Start typing to search across Limn Engine...</div>
-    </div>
-  </div>
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-<script type="module" src="signup/frontend/app.js"></script>
-<script src="/api/env.js"></script>
-<script src="bugTrackerSystem.js"></script>
-<script src="search.js"></script>
-<script type="module" src="script.js"></script>
-
-</body>
-</html>
+          <p>✅ <code>start()</code> creates an 800×600 canvas and starts the game loop. The red square appears because <code>display.add(player)</code> tells the engine to draw it every frame.</p>
+          <div class="warn">⚠️ Your <code>Display</code> instance <b>must</b> be assigned to a variable named <code>display</code> — the engine uses this name internally.</div>
+        </details>
+      </article>
+    </fieldset>
+    <fieldset>
+      <legend><h2>Learn the Engine</h2></legend>
+      <article>
+        <p>Limn Engine is structured into four progressive skill levels. Pick yours and start building.</p>
+        <details>
+          <summary>see more...</summary>
+          <p>Head to the <a href="tutorial.html">Tutorial page</a> to choose your level. If you already know TCJSGame v3 you only need to learn the new features.</p>
+          <p>For a full API reference, see the <a href="reference.html">Reference page</a>.</p>
+          <table>
+            <tr><th>Level</th><th>Who it's for</th><th>Link</th></tr>
+            <tr><td><span class="badge lv1">Level 1</span></td><td>First-time game devs — shapes, keys, collision</td><td><a href="beginner.html">Beginner →</a></td></tr>
+            <tr><td><span class="badge lv2">Level 2</span></td><td>Comfortable with JS — physics, camera, tilemaps</td><td><a href="intermidate.html">Intermediate →</a></td></tr>
+            <tr><td><span class="badge lv3">Level 3</span></td><td>Building full games — particles, scenes, shakes</td><td><a href="advance.html">Advanced →</a></td></tr>
+            <tr><td><span class="badge lv4">Level 4</span></td><td>Engine internals — perform(), deltaTime, pipelines</td><td><a href="10x.html">10x →</a></td></tr>
+          </table>
+        </details>
+      </article>
+    </fieldset>
+    <fieldset>
+      <legend><h2>Case Study: Space Shooter</h2></legend>
+      <article>
+        <p>Learn how to build a complete arcade space shooter using particles, camera shake, scenes, and deltaTime movement.</p>
+        <details>
+          <summary>see more...</summary>
+          <p>This walkthrough covers: linear gradient background, rocket exhaust particles, enemy spawning arrays, collision + explosions, invincibility frames, bullet limits, and game-over logic.</p>
+          <p><a href="alien.html">Read the full case study →</a> &nbsp;|&nbsp; <a href="test9.html" target="_blank">Play the live demo →</a></p>
+        </details>
+      </article>
+    </fieldset>
+    <fieldset>
+      <legend><h2>What's New in v4</h2></legend>
+      <article>
+        <details>
+          <summary>see more...</summary>
+          <table>
+            <tr><th>Feature</th><th>Description</th></tr>
+            <tr><td><b>Dual-Canvas Renderer</b></td><td>perform() activates an offscreen buffer for static objects — massive performance gain</td></tr>
+            <tr><td><b>Particle System</b></td><td>emit, burst, emitters + 6 presets: explosion, smoke, sparkle, rain, blood, magic</td></tr>
+            <tr><td><b>Camera Shake</b></td><td>camera.shake(x,y) and camera.shakeRotation(angle) — both auto-reset</td></tr>
+            <tr><td><b>Circle Collision</b></td><td>enableCircleCollision() + crashWithCircle() for round objects</td></tr>
+            <tr><td><b>destroy()</b></td><td>Properly removes a Component from the engine's render loop</td></tr>
+            <tr><td><b>fixed()</b></td><td>Lock a Component to screen position regardless of camera movement</td></tr>
+            <tr><td><
