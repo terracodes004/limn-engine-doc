@@ -55,6 +55,8 @@
   .shell { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
   header { padding: 44px 0 10px; text-align: center; position: relative; }
 
+  body.banner-visible header { padding-top: 100px; }
+
   .logo-wrap {
     position: relative; display: inline-block;
     width: 76px; height: 76px; margin-bottom: 6px;
@@ -269,7 +271,7 @@
   #fl { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; border: 1px solid var(--brass); }
 
   /* ============================================================
-     AUTH + LOGGED-IN STATE — Christmas styled
+     AUTH — user dropdown, avatar ring, banner
      ============================================================ */
 
   #auth-container {
@@ -308,28 +310,45 @@
   }
 
   #dropdown-toggle {
-    background: conic-gradient(from 0deg, var(--brass), var(--garnet), var(--brass), var(--forest), var(--brass)) border-box !important;
-    border: 2px solid transparent !important;
-    border-radius: 50%;
-    padding: 2px !important;
+    background: none !important;
+    border: none !important;
+    padding: 0 !important;
+    cursor: pointer !important;
     position: relative;
-    cursor: pointer;
-    width: auto !important;
-    height: auto !important;
-    box-shadow:
-      0 0 12px rgba(232, 201, 122, 0.4),
-      0 0 24px rgba(184, 50, 58, 0.3),
-      0 0 36px rgba(19, 51, 41, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    pointer-events: auto !important;
+  }
+
+  #dropdown-toggle::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(
+      from 0deg,
+      var(--brass),
+      var(--garnet-bright),
+      var(--brass),
+      var(--forest-light),
+      var(--brass)
+    );
     animation: avatarRingSpin 8s linear infinite;
+    z-index: 0;
+    pointer-events: none;
   }
 
   @keyframes avatarRingSpin {
-    from { filter: hue-rotate(0deg); }
-    to { filter: hue-rotate(360deg); }
+    to { transform: rotate(360deg); }
   }
 
   #dropdown-toggle #user-avatar {
-    border: none !important;
+    position: relative;
+    z-index: 1;
+    border: 2px solid var(--night) !important;
     box-shadow: none !important;
     border-radius: 50%;
     width: 40px !important;
@@ -337,15 +356,32 @@
     object-fit: cover;
     display: block;
     background: var(--forest) !important;
-    border: 1px solid var(--brass) !important;
+    pointer-events: auto;
   }
 
   #dropdown-toggle #avatar-badge {
-    z-index: 999 !important;
+    z-index: 2;
     position: absolute;
-    background: var(--garnet) !important;
-    border: 2px solid var(--night) !important;
-    box-shadow: 0 0 8px rgba(184, 50, 58, 0.6) !important;
+    top: -2px;
+    right: -2px;
+    background: var(--garnet-bright);
+    border: 2px solid var(--night);
+    box-shadow: 0 0 8px rgba(184, 50, 58, 0.6);
+    min-width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+    color: white;
+    padding: 0 4px;
+    box-sizing: border-box;
+  }
+
+  #dropdown-toggle #avatar-badge.visible {
+    display: flex;
   }
 
   #dropdown-menu {
@@ -441,7 +477,7 @@
     position: fixed !important;
     top: 14px !important;
     left: 50% !important;
-    transform: translateX(-50%) !important;
+    transform: translateX(-50%) translateY(-100px) !important;
     z-index: 90 !important;
 
     color: #F1EEE8 !important;
@@ -478,10 +514,12 @@
     text-overflow: ellipsis !important;
 
     animation: bannerPulse 3s ease-in-out infinite !important;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) !important;
   }
 
   #user-banner.visible {
     display: inline-flex !important;
+    transform: translateX(-50%) translateY(0) !important;
   }
 
   #user-banner > span {
@@ -622,15 +660,17 @@
     #three-canvas { display: none; }
     .cta-track { transition: none; }
     .sound-hint { display: none; }
-    #dropdown-toggle { animation: none; }
+    #dropdown-toggle::before { animation: none; }
     #user-banner { animation: none !important; }
     #user-banner .greeting-emoji { animation: none !important; }
+    #user-banner.visible { transform: translateX(-50%) translateY(0) !important; }
   }
 
   @media (max-width: 620px) {
     .shell { padding: 0 16px; }
     fieldset { padding: 20px 18px 22px; }
     nav ul li a { padding: 5px 9px; font-size: 12px; }
+    body.banner-visible header { padding-top: 96px; }
   }
 </style>
 </head>
@@ -651,9 +691,9 @@
     </div>
 
     <div id="user-dropdown" style="display: none; position: relative;">
-      <button id="dropdown-toggle" style="background: none; border: none; cursor: pointer; display: flex; align-items: center; padding: 0; position: relative;">
+      <button id="dropdown-toggle" type="button" aria-label="Open user menu">
         <img id="user-avatar" src="img/logo.png" alt="Avatar" />
-        <span id="avatar-badge" style="position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; border-radius: 50%; display: none; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; color: white; padding: 0 4px; box-sizing: border-box;"></span>
+        <span id="avatar-badge" class="dropdown-badge">!</span>
       </button>
 
       <div id="dropdown-menu" class="hidden">
@@ -1449,14 +1489,25 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 })();
+
+(function () {
+  const banner = document.getElementById('user-banner');
+  if (!banner) return;
+  const observer = new MutationObserver(function () {
+    if (banner.classList.contains('visible')) {
+      document.body.classList.add('banner-visible');
+    } else {
+      document.body.classList.remove('banner-visible');
+    }
+  });
+  observer.observe(banner, { attributes: true, attributeFilter: ['class', 'style'] });
+})();
 </script>
 
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script type="module" src="signup/frontend/app.js"></script>
 <script src="/api/env.js"></script>
-<script src="bugTrackerSystem.js"></script>
-<script src="search.js"></script>
-<script type="module" src="script.js"></script>
+<script src="script.js"></script>
 
 </body>
 </html>
