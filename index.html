@@ -517,11 +517,12 @@ if (!reducedMotion && canvas) {
 
 async function initThreeScene() {
   const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x060e0b, 0.012);
+  scene.fog = new THREE.FogExp2(0x060e0b, 0.008);
 
-  const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 300);
-  camera.position.set(0, 6, 50);
-  camera.lookAt(0, 6, 0);
+  const fov = 55;
+  const camera = new THREE.PerspectiveCamera(fov, window.innerWidth / window.innerHeight, 0.1, 500);
+  camera.position.set(0, 8, 55);
+  camera.lookAt(0, 8, 0);
 
   const renderer = new THREE.WebGLRenderer({
     canvas,
@@ -532,6 +533,16 @@ async function initThreeScene() {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.setClearColor(0x000000, 0);
+
+  const computeView = () => {
+    const dist = camera.position.z;
+    const vFov = fov * Math.PI / 180;
+    const h = 2 * Math.tan(vFov / 2) * dist;
+    const w = h * camera.aspect;
+    return { w, h };
+  };
+
+  let view = computeView();
 
   const textureLoader = new THREE.TextureLoader();
 
@@ -551,7 +562,7 @@ async function initThreeScene() {
     new THREE.SphereGeometry(3.5, 128, 128),
     moonMaterial
   );
-  moon.position.set(-18, 14, -30);
+  moon.position.set(-view.w * 0.3, view.h * 0.35, -view.w * 0.5);
   scene.add(moon);
 
   function makeGlowTexture() {
@@ -578,24 +589,24 @@ async function initThreeScene() {
   scene.add(glow);
 
   const moonLight = new THREE.DirectionalLight(0xfff4e0, 2.5);
-  moonLight.position.set(-40, 25, 10);
+  moonLight.position.set(-view.w * 0.5, view.h * 0.6, 10);
   scene.add(moonLight);
 
   const ambientLight = new THREE.AmbientLight(0x304050, 0.5);
   scene.add(ambientLight);
 
   const townGroup = new THREE.Group();
-  townGroup.position.set(0, -6, -14);
+  townGroup.position.set(0, -view.h * 0.35, -view.w * 0.2);
   scene.add(townGroup);
 
-  const houseCount = 40;
+  const houseCount = Math.floor(view.w / 2.5);
   const houseColors = [0x1a2e25, 0x132329, 0x1f2b22, 0x162a2a];
 
   for (let i = 0; i < houseCount; i++) {
     const houseGroup = new THREE.Group();
 
     const x = (i - houseCount / 2) * 2.6 + (Math.random() - 0.5) * 1.2;
-    const z = -Math.random() * 18;
+    const z = -Math.random() * view.w * 0.3;
     const scale = 0.6 + Math.random() * 0.9;
 
     const bodyWidth = 1.2 + Math.random() * 0.6;
@@ -647,7 +658,7 @@ async function initThreeScene() {
     townGroup.add(houseGroup);
   }
 
-  const groundGeo = new THREE.PlaneGeometry(140, 60);
+  const groundGeo = new THREE.PlaneGeometry(view.w * 2.5, view.h * 2);
   const groundMat = new THREE.MeshBasicMaterial({ color: 0x0a1a14, transparent: true, opacity: 0.7 });
   const ground = new THREE.Mesh(groundGeo, groundMat);
   ground.rotation.x = -Math.PI / 2;
@@ -655,7 +666,7 @@ async function initThreeScene() {
   townGroup.add(ground);
 
   const treeGroup = new THREE.Group();
-  treeGroup.position.set(0, -3, -6);
+  treeGroup.position.set(0, -view.h * 0.15, -view.w * 0.1);
   scene.add(treeGroup);
 
   const TREE_COUNT = 3200;
@@ -667,10 +678,13 @@ async function initThreeScene() {
   const colorBrass = new THREE.Color(0xB6915E);
   const colorForest = new THREE.Color(0x2a6b4f);
 
+  const treeHeight = view.h * 0.55;
+  const treeRadius = view.w * 0.12;
+
   for (let i = 0; i < TREE_COUNT; i++) {
     const t = Math.random();
-    const height = t * 22;
-    const radius = (1 - t) * 7 + 0.4;
+    const height = t * treeHeight;
+    const radius = (1 - t) * treeRadius + 0.4;
     const angle = Math.random() * Math.PI * 2 + t * 8;
 
     const x = Math.cos(angle) * radius * (0.7 + Math.random() * 0.3);
@@ -746,7 +760,7 @@ async function initThreeScene() {
 
   function createLightStrand(yPosition, sagAmount, zPosition, bulbCount) {
     const group = new THREE.Group();
-    const strandWidth = 80;
+    const strandWidth = view.w * 1.4;
     const wirePoints = [];
     for (let i = 0; i <= 60; i++) {
       const t = i / 60;
@@ -794,17 +808,21 @@ async function initThreeScene() {
     return group;
   }
 
-  scene.add(createLightStrand(14, 3.5, 4, 70));
-  scene.add(createLightStrand(11, 2.5, 5, 60));
+  scene.add(createLightStrand(view.h * 0.35, view.h * 0.1, view.w * 0.1, 70));
+  scene.add(createLightStrand(view.h * 0.25, view.h * 0.07, view.w * 0.12, 60));
 
   const SNOW_COUNT = 1000;
   const snowPositions = new Float32Array(SNOW_COUNT * 3);
   const snowVelocities = new Float32Array(SNOW_COUNT);
 
+  const snowSpreadX = view.w * 1.2;
+  const snowSpreadZ = view.w * 0.8;
+  const snowTop = view.h * 0.6;
+
   for (let i = 0; i < SNOW_COUNT; i++) {
-    snowPositions[i * 3] = (Math.random() - 0.5) * 80;
-    snowPositions[i * 3 + 1] = Math.random() * 55 - 5;
-    snowPositions[i * 3 + 2] = (Math.random() - 0.5) * 60;
+    snowPositions[i * 3] = (Math.random() - 0.5) * snowSpreadX;
+    snowPositions[i * 3 + 1] = Math.random() * snowTop;
+    snowPositions[i * 3 + 2] = (Math.random() - 0.5) * snowSpreadZ;
     snowVelocities[i] = 0.015 + Math.random() * 0.035;
   }
 
@@ -824,9 +842,9 @@ async function initThreeScene() {
 
   function launchFirework() {
     const origin = new THREE.Vector3(
-      (Math.random() - 0.5) * 40,
-      8 + Math.random() * 4,
-      -15 + Math.random() * 8
+      (Math.random() - 0.5) * view.w * 0.8,
+      view.h * 0.05 + Math.random() * view.h * 0.2,
+      -view.w * 0.25 + Math.random() * view.w * 0.15
     );
 
     const color1 = FIREWORK_COLORS[Math.floor(Math.random() * FIREWORK_COLORS.length)];
@@ -840,6 +858,8 @@ async function initThreeScene() {
     const c1 = new THREE.Color(color1);
     const c2 = new THREE.Color(color2);
 
+    const burstSpeed = view.h * 0.08;
+
     for (let i = 0; i < particleCount; i++) {
       positions[i * 3] = origin.x;
       positions[i * 3 + 1] = origin.y;
@@ -847,7 +867,7 @@ async function initThreeScene() {
 
       const theta = Math.random() * Math.PI * 2;
       const phi = Math.acos(2 * Math.random() - 1);
-      const speed = 3 + Math.random() * 6;
+      const speed = burstSpeed * (0.5 + Math.random());
 
       velocities.push(new THREE.Vector3(
         Math.sin(phi) * Math.cos(theta) * speed,
@@ -866,7 +886,7 @@ async function initThreeScene() {
     geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
 
     const mat = new THREE.PointsMaterial({
-      size: 0.28,
+      size: view.h * 0.015,
       vertexColors: true,
       transparent: true,
       opacity: 1,
@@ -909,10 +929,10 @@ async function initThreeScene() {
     for (let i = 0; i < SNOW_COUNT; i++) {
       positions[i * 3 + 1] -= snowVelocities[i];
       positions[i * 3] += Math.sin(elapsed * 0.5 + i) * 0.003;
-      if (positions[i * 3 + 1] < -6) {
-        positions[i * 3 + 1] = 50;
-        positions[i * 3] = (Math.random() - 0.5) * 80;
-        positions[i * 3 + 2] = (Math.random() - 0.5) * 60;
+      if (positions[i * 3 + 1] < -view.h * 0.2) {
+        positions[i * 3 + 1] = view.h * 0.6;
+        positions[i * 3] = (Math.random() - 0.5) * snowSpreadX;
+        positions[i * 3 + 2] = (Math.random() - 0.5) * snowSpreadZ;
       }
     }
     snow.geometry.attributes.position.needsUpdate = true;
@@ -932,7 +952,7 @@ async function initThreeScene() {
       const positions = fw.geo.attributes.position.array;
       for (let j = 0; j < fw.velocities.length; j++) {
         const v = fw.velocities[j];
-        v.y -= 2.5 * delta;
+        v.y -= view.h * 0.03 * delta;
         v.multiplyScalar(0.975);
         positions[j * 3] += v.x * delta;
         positions[j * 3 + 1] += v.y * delta;
@@ -950,9 +970,9 @@ async function initThreeScene() {
       }
     }
 
-    camera.position.x = Math.sin(elapsed * 0.08) * 4;
-    camera.position.y = 6 + Math.cos(elapsed * 0.06) * 0.6;
-    camera.lookAt(0, 6, 0);
+    camera.position.x = Math.sin(elapsed * 0.08) * view.w * 0.03;
+    camera.position.y = 8 + Math.cos(elapsed * 0.06) * 0.6;
+    camera.lookAt(0, 8, 0);
 
     renderer.render(scene, camera);
   }
@@ -969,6 +989,7 @@ async function initThreeScene() {
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
     renderer.setSize(window.innerWidth, window.innerHeight);
+    view = computeView();
   });
 
   canvas.classList.add('ready');
