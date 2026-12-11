@@ -268,14 +268,307 @@
   .footer-logo { display: flex; align-items: center; gap: 9px; color: var(--warm-frost); font-weight: 500; }
   #fl { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; border: 1px solid var(--brass); }
 
-  #auth-container { position: absolute; top: 18px; right: 18px; z-index: 10; }
-  .btn-signin-ghost {
-    background: rgba(10, 22, 18, 0.6); backdrop-filter: blur(8px);
-    border: 1px solid var(--frost-dim); color: var(--warm-frost);
-    padding: 7px 16px; border-radius: 999px; font-size: 12px;
-    cursor: pointer; transition: all 0.4s ease;
+  /* ============================================================
+     AUTH + LOGGED-IN STATE — Christmas styled
+     ============================================================ */
+
+  #auth-container {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 10;
   }
-  .btn-signin-ghost:hover { border-color: var(--brass-bright); color: var(--brass-bright); }
+
+  .btn-signin-ghost {
+    background: rgba(19, 51, 41, 0.65);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(212, 188, 138, 0.35);
+    color: var(--champagne);
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .btn-signin-ghost:hover {
+    border-color: var(--brass-bright);
+    color: var(--brass-bright);
+    background: rgba(30, 74, 58, 0.75);
+    box-shadow: 0 0 20px -6px rgba(232, 201, 122, 0.5);
+    transform: translateY(-1px);
+  }
+
+  #user-dropdown {
+    position: relative;
+  }
+
+  #dropdown-toggle {
+    background: conic-gradient(from 0deg, var(--brass), var(--garnet), var(--brass), var(--forest), var(--brass)) border-box !important;
+    border: 2px solid transparent !important;
+    border-radius: 50%;
+    padding: 2px !important;
+    position: relative;
+    cursor: pointer;
+    width: auto !important;
+    height: auto !important;
+    box-shadow:
+      0 0 12px rgba(232, 201, 122, 0.4),
+      0 0 24px rgba(184, 50, 58, 0.3),
+      0 0 36px rgba(19, 51, 41, 0.3);
+    animation: avatarRingSpin 8s linear infinite;
+  }
+
+  @keyframes avatarRingSpin {
+    from { filter: hue-rotate(0deg); }
+    to { filter: hue-rotate(360deg); }
+  }
+
+  #dropdown-toggle #user-avatar {
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 50%;
+    width: 40px !important;
+    height: 40px !important;
+    object-fit: cover;
+    display: block;
+    background: var(--forest) !important;
+    border: 1px solid var(--brass) !important;
+  }
+
+  #dropdown-toggle #avatar-badge {
+    z-index: 999 !important;
+    position: absolute;
+    background: var(--garnet) !important;
+    border: 2px solid var(--night) !important;
+    box-shadow: 0 0 8px rgba(184, 50, 58, 0.6) !important;
+  }
+
+  #dropdown-menu {
+    position: absolute;
+    right: 0;
+    top: 130%;
+    z-index: 99999;
+    width: 220px;
+    background: rgba(10, 22, 18, 0.95);
+    border: 1px solid rgba(212, 188, 138, 0.4);
+    border-radius: 14px;
+    box-shadow: 0 20px 44px -22px rgba(0, 0, 0, 0.95), inset 0 0 20px rgba(182, 145, 94, 0.05);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    overflow: hidden;
+    text-align: left;
+    padding: 6px;
+  }
+
+  #dropdown-menu .dropdown-header {
+    padding: 10px 12px 12px;
+    border-bottom: 1px solid rgba(232, 221, 208, 0.1);
+    background: linear-gradient(180deg, rgba(19, 51, 41, 0.5), transparent);
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+  }
+
+  #dropdown-menu .dropdown-header p:first-child {
+    font-size: 9px;
+    color: rgba(232, 221, 208, 0.45);
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  #user-email-display {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--ecru);
+    margin: 3px 0 0 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .dropdown-item {
+    display: block;
+    padding: 8px 12px;
+    font-size: 12.5px;
+    color: var(--warm-frost);
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background 0.25s ease, color 0.25s ease;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .dropdown-item:hover {
+    background: rgba(182, 145, 94, 0.12);
+    color: var(--brass-bright);
+  }
+
+  .dropdown-badge {
+    display: none;
+    background: var(--garnet-bright);
+    color: white;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 9px;
+    line-height: 1.5;
+  }
+
+  #logout-btn {
+    color: #e8a4a8;
+    font-weight: 500;
+    background: none;
+    border: none;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+    border-top: 1px solid rgba(232, 221, 208, 0.1);
+    margin-top: 4px;
+    padding-top: 10px;
+  }
+
+  #logout-btn:hover {
+    background: rgba(184, 50, 58, 0.15);
+    color: #f0c9cf;
+  }
+
+  #user-banner {
+    position: fixed !important;
+    top: 14px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    z-index: 90 !important;
+
+    color: #F1EEE8 !important;
+    border: 2px solid transparent !important;
+    border-radius: 100px !important;
+    padding: 8px 22px !important;
+    font-size: 0.82rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.3px !important;
+    text-decoration: none !important;
+
+    display: none;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+
+    background:
+      linear-gradient(rgba(10, 22, 18, 0.92), rgba(10, 22, 18, 0.92)) padding-box,
+      conic-gradient(from 0deg,
+        var(--brass), var(--garnet), var(--brass),
+        var(--forest), var(--brass), var(--garnet), var(--brass)) border-box !important;
+
+    box-shadow:
+      0 0 10px rgba(232, 201, 122, 0.4),
+      0 0 20px rgba(184, 50, 58, 0.3),
+      0 0 30px rgba(19, 51, 41, 0.4) !important;
+
+    max-width: 90vw !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+
+    animation: bannerPulse 3s ease-in-out infinite !important;
+  }
+
+  #user-banner.visible {
+    display: inline-flex !important;
+  }
+
+  #user-banner > span {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    position: relative !important;
+    z-index: 1 !important;
+  }
+
+  #user-banner strong {
+    color: var(--brass-bright) !important;
+    font-weight: 800 !important;
+    text-shadow: 0 0 8px rgba(232, 201, 122, 0.5) !important;
+  }
+
+  #user-banner .greeting-emoji {
+    display: inline-block !important;
+  }
+
+  #user-banner .greeting-emoji.emoji-sun {
+    animation: sunSpin 8s linear infinite !important;
+    transform-origin: center !important;
+  }
+
+  #user-banner .greeting-emoji.emoji-cloud {
+    animation: cloudFloat 3s ease-in-out infinite !important;
+  }
+
+  #user-banner .greeting-emoji.emoji-sunset {
+    animation: sunsetTilt 4s ease-in-out infinite !important;
+    transform-origin: center bottom !important;
+  }
+
+  #user-banner .greeting-emoji.emoji-moon {
+    animation: moonGlow 3s ease-in-out infinite !important;
+  }
+
+  @keyframes sunSpin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  @keyframes cloudFloat {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-2px); }
+  }
+
+  @keyframes sunsetTilt {
+    0%, 100% { transform: rotate(0deg); }
+    25%      { transform: rotate(-6deg); }
+    75%      { transform: rotate(6deg); }
+  }
+
+  @keyframes moonGlow {
+    0%, 100% {
+      filter: drop-shadow(0 0 3px rgba(232, 201, 122, 0.5));
+      transform: scale(1);
+    }
+    50% {
+      filter: drop-shadow(0 0 8px rgba(232, 201, 122, 0.9));
+      transform: scale(1.08);
+    }
+  }
+
+  @keyframes bannerPulse {
+    0%, 100% {
+      box-shadow:
+        0 0 10px rgba(232, 201, 122, 0.4),
+        0 0 20px rgba(184, 50, 58, 0.3),
+        0 0 30px rgba(19, 51, 41, 0.4);
+    }
+    50% {
+      box-shadow:
+        0 0 14px rgba(232, 201, 122, 0.65),
+        0 0 26px rgba(184, 50, 58, 0.5),
+        0 0 40px rgba(19, 51, 41, 0.6);
+    }
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  /* ============================================================
+     SEARCH OVERLAY
+     ============================================================ */
 
   #universal-search-overlay {
     display: none; position: fixed; inset: 0;
@@ -305,6 +598,10 @@
     color: var(--warm-frost); font-size: 13px;
   }
 
+  /* ============================================================
+     SOUND HINT
+     ============================================================ */
+
   .sound-hint {
     position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
     z-index: 50; padding: 10px 22px;
@@ -325,6 +622,9 @@
     #three-canvas { display: none; }
     .cta-track { transition: none; }
     .sound-hint { display: none; }
+    #dropdown-toggle { animation: none; }
+    #user-banner { animation: none !important; }
+    #user-banner .greeting-emoji { animation: none !important; }
   }
 
   @media (max-width: 620px) {
@@ -346,35 +646,68 @@
 
 <header>
   <div id="auth-container">
-    <button class="btn-signin btn-signin-ghost" onclick="window.location.href='/signup'">🔐 Sign In / Register</button>
-  </div>
-
-  <div class="shell">
-    <div class="logo-wrap">
-      <img src="img/logo.png" id="logo" alt="Limn Engine" onerror="this.style.display='none'">
+    <div id="auth-buttons">
+      <button class="btn-signin btn-signin-ghost" onclick="window.location.href='/signup'">🔐 Sign In / Register</button>
     </div>
-    <div class="con">
-      <h1>Limn Engine</h1>
-      <p class="hero-text">A zero-config 2D game engine for the browser. One file. No npm. Just creativity.</p>
 
-      <div class="xmas-message">
-        The Limn team wishes you a Merry Christmas and a peaceful New Year.
-        May your holidays be filled with good code, good company, and well-earned rest.
-        <span class="signature">— From all of us at Limn</span>
-      </div>
+    <div id="user-dropdown" style="display: none; position: relative;">
+      <button id="dropdown-toggle" style="background: none; border: none; cursor: pointer; display: flex; align-items: center; padding: 0; position: relative;">
+        <img id="user-avatar" src="img/logo.png" alt="Avatar" />
+        <span id="avatar-badge" style="position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; border-radius: 50%; display: none; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; color: white; padding: 0 4px; box-sizing: border-box;"></span>
+      </button>
 
-      <div class="cta-slider" id="ctaSlider">
-        <div class="cta-track" id="ctaTrack">
-          <a href="/arcade/" class="btn-primary cta-slide">Enter the Arcade</a>
-          <a href="editor/" class="btn-secondary cta-slide">Build a Game</a>
-          <a href="tutorial.html" class="btn-secondary cta-slide">Learn the Engine →</a>
-          <a href="asset/epic.js" download class="btn-primary cta-slide">Download epic.js</a>
+      <div id="dropdown-menu" class="hidden">
+        <div class="dropdown-header">
+          <p>Signed in as</p>
+          <p id="user-email-display"></p>
         </div>
-        <div class="cta-dots" id="ctaDots"></div>
+
+        <div style="padding: 4px 0;">
+          <a href="/index.html" class="dropdown-item">Dashboard Home</a>
+          <a href="#" id="open-search-modal" class="dropdown-item">Search Docs</a>
+          <a href="/my-games.html" class="dropdown-item">My Games</a>
+          <a href="#" id="my-profile-link" class="dropdown-item" style="display: flex; justify-content: space-between; align-items: center;">
+            <span>My Profile</span>
+            <span id="profile-badge" class="dropdown-badge">!</span>
+          </a>
+          <a href="/inbox.html" id="inbox-link" class="dropdown-item" style="display: flex; justify-content: space-between; align-items: center;">
+            <span>Inbox</span>
+            <span id="inbox-badge" class="dropdown-badge">!</span>
+          </a>
+          <a href="/settings.html" id="settings-link" class="dropdown-item" style="display: flex; justify-content: space-between; align-items: center;">
+            <span>Settings</span>
+            <span id="settings-badge" class="dropdown-badge">!</span>
+          </a>
+        </div>
+
+        <button id="logout-btn" class="dropdown-item">Log Out</button>
       </div>
     </div>
-    <div class="hairline"></div>
   </div>
+
+  <div id="user-banner" style="display: none;"></div>
+  <img src="img/logo.png" id="logo" alt="Limn Engine" onerror="this.style.display='none'">
+  <div class="con">
+    <h1>Limn Engine</h1>
+    <p class="hero-text">A zero-config 2D game engine for the browser. One file. No npm. Just creativity.</p>
+
+    <div class="xmas-message">
+      The Limn team wishes you a Merry Christmas and a peaceful New Year.
+      May your holidays be filled with good code, good company, and well-earned rest.
+      <span class="signature">— From all of us at Limn</span>
+    </div>
+
+    <div class="cta-slider" id="ctaSlider">
+      <div class="cta-track" id="ctaTrack">
+        <a href="/arcade/" class="btn-primary cta-slide">Enter the Arcade</a>
+        <a href="editor/" class="btn-secondary cta-slide">Build a Game</a>
+        <a href="tutorial.html" class="btn-secondary cta-slide">Learn the Engine →</a>
+        <a href="asset/epic.js" download class="btn-primary cta-slide">Download epic.js</a>
+      </div>
+      <div class="cta-dots" id="ctaDots"></div>
+    </div>
+  </div>
+  <div class="hairline"></div>
 </header>
 
 <nav>
@@ -1084,6 +1417,46 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 });
 </script>
+
+<script>
+(function () {
+  const toggle = document.getElementById('dropdown-toggle');
+  const menu = document.getElementById('dropdown-menu');
+  if (toggle && menu) {
+    toggle.addEventListener('click', function (e) {
+      e.stopPropagation();
+      menu.classList.toggle('hidden');
+    });
+    document.addEventListener('click', function (e) {
+      if (!menu.contains(e.target) && !toggle.contains(e.target)) {
+        menu.classList.add('hidden');
+      }
+    });
+  }
+
+  const searchLink = document.getElementById('open-search-modal');
+  const overlay = document.getElementById('universal-search-overlay');
+  const closeBtn = document.getElementById('close-search-overlay');
+  if (searchLink && overlay) {
+    searchLink.addEventListener('click', function (e) {
+      e.preventDefault();
+      overlay.classList.add('active');
+    });
+  }
+  if (closeBtn && overlay) {
+    closeBtn.addEventListener('click', function () {
+      overlay.classList.remove('active');
+    });
+  }
+})();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script type="module" src="signup/frontend/app.js"></script>
+<script src="/api/env.js"></script>
+<script src="bugTrackerSystem.js"></script>
+<script src="search.js"></script>
+<script type="module" src="script.js"></script>
 
 </body>
 </html>
