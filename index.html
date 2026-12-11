@@ -3,103 +3,40 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Limn Engine — Home</title>
+<title>Limn Engine — Christmas Edition</title>
 
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="search.css">
-<link rel="manifest" href="manifest.json">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-K5KW1W2ZXR"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-K5KW1W2ZXR');
-</script>
-<meta name="description" content="Limn Engine — A lightweight, high-performance 2D HTML5 Canvas game engine framework featuring an automated dual-canvas baking system, advanced physics, kinematic projectiles, multi-channel sound cloning, and built-in particle systems for rapid indie web game development.">
-<meta name="keywords" content="Limn Engine, HTML5 game engine, 2D canvas framework, javascript game development, epic.js, dual canvas optimization, performance.now easing, web audio polyphony, game physics library, indie game tools">
-<meta name="author" content="Owolabi Kehinde">
-<meta name="robots" content="index, follow">
-
-<meta property="og:type" content="website">
-<meta property="og:title" content="Limn Engine — High-Performance 2D HTML5 Canvas Game Framework">
-<meta property="og:description" content="Build fast browser games without the overhead. Features native dynamic tile blitting, multi-channel sound mixing, automatic viewport culling, and zero-dependency math pipelines.">
-<meta property="og:image" content="img/logo.png">
-
-<meta property="twitter:card" content="summary_large_image">
-<meta property="twitter:title" content="Limn Engine — High-Performance 2D HTML5 Canvas Game Framework">
-<meta property="twitter:description" content="Build fast browser games without the overhead. Features native dynamic tile blitting, multi-channel sound mixing, automatic viewport culling, and zero-dependency math pipelines.">
-<meta property="twitter:image" content="img/logo.png">
-
-<meta name="theme-color" content="#000321">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
-  .cta-slider {
+  :root {
+    --garnet: #821E23;
+    --garnet-bright: #b8323a;
+    --forest: #133329;
+    --forest-light: #1e4a3a;
+    --brass: #B6915E;
+    --brass-light: #d4bc8a;
+    --brass-bright: #e8c97a;
+    --ecru: #F1EEE8;
+    --champagne: #e8ddd0;
+    --warm-frost: rgba(232, 221, 208, 0.72);
+    --warm-dim: rgba(232, 221, 208, 0.32);
+    --night: #060e0b;
+    --frost-dim: rgba(232, 221, 208, 0.18);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    font-family: 'Inter', system-ui, sans-serif;
+    color: var(--champagne);
+    background: var(--night);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
     position: relative;
-    width: 100%;
-    max-width: 340px;
-    margin: 0 auto;
-    overflow: hidden;
-    border-radius: 10px;
-  }
-
-  .cta-track {
-    display: flex;
-    transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
-    will-change: transform;
-  }
-
-  .cta-slide {
-    flex: 0 0 100%;
-    min-width: 100%;
-    padding: 14px 20px;
-    text-align: center;
-    font-weight: 700;
-    font-size: 15px;
-    border-radius: 10px;
-    box-sizing: border-box;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  .cta-dots {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 8px;
-    margin-top: 16px;
-  }
-
-  .cta-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.22);
-    border: none;
-    padding: 0;
-    cursor: pointer;
-    transition: all 0.25s ease;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  .cta-dot:hover { background: rgba(255, 255, 255, 0.45); }
-
-  .cta-dot.active {
-    background: var(--accent, #ff638c);
-    width: 22px;
-    border-radius: 4px;
-    box-shadow: 0 0 10px rgba(255, 99, 140, 0.6);
-  }
-
-  #installAppBtn {
-    display: none;
-    margin: 14px auto 0;
-    padding: 3mm 5mm;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .cta-track { transition: none; }
+    overflow-x: hidden;
   }
 
   #three-canvas {
@@ -115,69 +52,556 @@
   #three-canvas.ready { opacity: 1; }
 
   .page-content { position: relative; z-index: 1; }
+  .shell { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  header { padding: 44px 0 10px; text-align: center; position: relative; }
+
+  body.banner-visible header { padding-top: 100px; }
+
+  .logo-wrap {
+    position: relative; display: inline-block;
+    width: 76px; height: 76px; margin-bottom: 6px;
+  }
+
+  .logo-wrap::before {
+    content: ''; position: absolute; inset: -5px; border-radius: 50%;
+    background: conic-gradient(from 0deg, var(--brass), var(--garnet), var(--brass), var(--forest), var(--brass));
+    animation: ornamentSpin 8s linear infinite; opacity: 0.85; filter: blur(1px);
+  }
+
+  @keyframes ornamentSpin { to { transform: rotate(360deg); } }
+
+  #logo {
+    position: relative; z-index: 1;
+    width: 70px; height: 70px; border-radius: 50%;
+    object-fit: cover; border: 2px solid var(--brass); background: var(--forest);
+  }
+
+  .con h1 {
+    font-family: 'Fraunces', Georgia, serif; font-weight: 300;
+    font-size: clamp(2.4rem, 5.5vw, 3.6rem); letter-spacing: 0.01em;
+    margin: 16px 0 6px;
+    background: linear-gradient(180deg, var(--ecru) 10%, var(--brass-light) 45%, var(--garnet-bright) 90%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+
+  .hero-text {
+    color: var(--warm-frost) !important; font-weight: 300; font-size: 1rem;
+    max-width: 520px; margin: 0 auto 6px;
+  }
 
   .xmas-message {
-    max-width: 520px;
-    margin: 18px auto 24px;
-    padding: 16px 24px;
-    text-align: center;
-    font-family: Georgia, serif;
-    font-size: 1.05rem;
-    line-height: 1.7;
-    color: #e8ddd0;
+    max-width: 520px; margin: 18px auto 24px; padding: 16px 24px;
+    text-align: center; font-family: 'Fraunces', Georgia, serif;
+    font-weight: 300; font-size: 1.05rem; line-height: 1.7; color: var(--champagne);
     background: linear-gradient(180deg, rgba(30, 74, 58, 0.45), rgba(19, 51, 41, 0.35));
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border-radius: 18px;
-    border: 1px solid rgba(212, 188, 138, 0.35);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-radius: 18px; border: 1px solid rgba(212, 188, 138, 0.35);
     box-shadow: inset 0 0 40px rgba(182, 145, 94, 0.08), 0 8px 32px rgba(0, 0, 0, 0.4);
-    position: relative;
-    opacity: 0;
-    transform: translateY(12px);
+    position: relative; opacity: 0; transform: translateY(12px);
     animation: messageReveal 1.6s cubic-bezier(0.22, 1, 0.36, 1) 1.2s forwards;
   }
 
   .xmas-message::before {
-    content: '❄';
-    position: absolute;
-    top: -10px;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 14px;
-    color: #d4bc8a;
-    opacity: 0.7;
+    content: '❄'; position: absolute; top: -10px; left: 50%;
+    transform: translateX(-50%); font-size: 14px; color: var(--brass); opacity: 0.7;
   }
 
   .xmas-message .signature {
-    display: block;
-    margin-top: 8px;
-    font-size: 0.85rem;
-    font-style: italic;
-    color: #e8c97a;
-    opacity: 0.85;
+    display: block; margin-top: 8px; font-size: 0.85rem;
+    font-style: italic; color: var(--brass-bright); opacity: 0.85;
   }
 
-  @keyframes messageReveal {
-    to { opacity: 1; transform: translateY(0); }
+  @keyframes messageReveal { to { opacity: 1; transform: translateY(0); } }
+
+  .hairline {
+    height: 1px; background: linear-gradient(90deg, transparent, var(--brass), transparent);
+    margin: 30px 0 22px; opacity: 0.5;
+  }
+
+  .cta-slider {
+    position: relative; width: 100%; max-width: 370px; margin: 0 auto;
+    overflow: hidden; border-radius: 999px; border: 1px solid var(--frost-dim);
+    background: rgba(10, 22, 18, 0.6);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 16px 40px -20px rgba(0,0,0,0.9);
+  }
+
+  .cta-track { display: flex; transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+
+  .cta-slide {
+    flex: 0 0 100%; min-width: 100%; padding: 14px 22px;
+    text-align: center; font-weight: 500; font-size: 14.5px;
+    letter-spacing: 0.02em; text-decoration: none;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+
+  .btn-primary.cta-slide { color: var(--night); background: linear-gradient(135deg, #d4bc8a, var(--brass) 60%, #a07d4a); }
+  .btn-secondary.cta-slide { color: var(--champagne); background: transparent; }
+
+  .cta-dots { display: flex; justify-content: center; gap: 7px; margin-top: 14px; }
+
+  .cta-dot {
+    width: 5px; height: 5px; border-radius: 50%; background: var(--frost-dim);
+    border: none; padding: 0; cursor: pointer; transition: all 0.4s ease;
+  }
+  .cta-dot.active { width: 18px; border-radius: 3px; background: var(--garnet-bright); box-shadow: 0 0 10px rgba(184, 50, 58, 0.6); }
+
+  nav { margin: 8px auto 0; max-width: 900px; padding: 0 24px; }
+
+  nav ul {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 4px;
+    list-style: none; margin: 0; padding: 10px 0;
+    border-top: 1px solid var(--frost-dim); border-bottom: 1px solid var(--frost-dim);
+  }
+
+  nav ul li a {
+    display: inline-block; color: var(--warm-frost); text-decoration: none;
+    font-size: 13px; padding: 6px 13px; border-radius: 999px;
+    transition: color 0.35s ease, background 0.35s ease;
+  }
+
+  nav ul li a:hover { color: var(--brass-bright); background: rgba(182, 145, 94, 0.12); }
+
+  .dropdown { position: relative; }
+  .dropdown-content {
+    display: none; position: absolute; top: 100%; left: 50%;
+    transform: translateX(-50%) translateY(6px); min-width: 170px;
+    padding: 6px; background: rgba(10, 22, 18, 0.94);
+    backdrop-filter: blur(14px); border: 1px solid var(--frost-dim);
+    border-radius: 14px; z-index: 100;
+  }
+  .dropdown:hover .dropdown-content { display: block; }
+  .dropdown-content a {
+    display: block; padding: 8px 12px; font-size: 12.5px;
+    color: var(--warm-frost); text-decoration: none; border-radius: 8px;
+  }
+  .dropdown-content a:hover { background: rgba(182, 145, 94, 0.1); color: var(--brass-bright); }
+
+  main { max-width: 900px; margin: 0 auto; padding: 30px 24px 0; position: relative; z-index: 1; }
+
+  main > h1 {
+    font-family: 'Fraunces', Georgia, serif; font-weight: 300;
+    font-size: clamp(1.6rem, 3.4vw, 2.2rem); text-align: center;
+    color: var(--ecru); margin: 20px 0 26px; opacity: 0.95;
+    text-shadow: 0 0 30px rgba(182, 145, 94, 0.25);
+  }
+
+  fieldset {
+    border: 1px solid var(--frost-dim); border-radius: 20px;
+    margin: 26px 0; padding: 24px 28px 26px;
+    background: linear-gradient(180deg, rgba(19, 51, 41, 0.5), rgba(7, 16, 12, 0.45));
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); position: relative;
+  }
+  fieldset::before {
+    content: ''; position: absolute; top: -1px; left: 24px; right: 24px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--brass), transparent); opacity: 0.5;
+  }
+
+  legend { padding: 0 14px; margin-left: 8px; }
+  legend h2 {
+    font-family: 'Fraunces', Georgia, serif; font-weight: 400;
+    font-size: 1.35rem; color: var(--brass-light); margin: 0;
+    text-shadow: 0 1px 0 rgba(130, 30, 35, 0.4);
+  }
+
+  article p { color: var(--warm-frost); font-size: 0.94rem; margin: 0 0 12px; }
+  article b { color: var(--brass-bright); font-weight: 600; }
+
+  details {
+    margin-top: 14px; padding: 12px 16px; border-radius: 14px;
+    background: rgba(4, 10, 8, 0.5); border: 1px solid rgba(232, 221, 208, 0.06);
+  }
+  summary {
+    cursor: pointer; font-size: 0.86rem; font-weight: 500;
+    color: var(--brass-bright); list-style: none; padding: 4px 0;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: ' →'; opacity: 0.5; }
+  details[open] summary::after { content: ' ↓'; opacity: 0.5; }
+
+  table { width: 100%; border-collapse: collapse; margin: 16px 0 6px; font-size: 0.86rem; }
+  th {
+    text-align: left; font-weight: 500; font-size: 0.74rem;
+    text-transform: uppercase; color: var(--brass-bright); padding: 9px 12px;
+    border-bottom: 1px solid rgba(182, 145, 94, 0.35);
+  }
+  td { padding: 9px 12px; border-bottom: 1px solid rgba(232, 221, 208, 0.06); color: var(--warm-frost); }
+  tr:last-child td { border-bottom: none; }
+  td b { color: var(--champagne); font-weight: 500; }
+
+  code {
+    font-family: 'Space Mono', ui-monospace, monospace; font-size: 0.86em;
+    background: rgba(182, 145, 94, 0.12); color: var(--brass-bright);
+    padding: 1px 7px; border-radius: 6px;
+  }
+  pre {
+    background: rgba(2, 7, 5, 0.9); border-left: 2px solid var(--garnet-bright);
+    border-radius: 12px; padding: 16px 18px; overflow-x: auto;
+    font-size: 0.78rem; color: #c4d9cf;
+  }
+  pre code { background: none; color: inherit; padding: 0; }
+
+  .tip, .warn {
+    padding: 12px 16px; border-radius: 12px; margin: 14px 0;
+    font-size: 0.88rem; border-left: 2px solid;
+  }
+  .tip { background: rgba(30, 74, 58, 0.45); border-color: #4a9e7e; color: #d4e8dd; }
+  .warn { background: rgba(130, 30, 35, 0.22); border-color: var(--garnet-bright); color: #f0d0d3; }
+
+  .badge {
+    display: inline-block; padding: 3px 11px; border-radius: 999px;
+    font-size: 0.72rem; font-weight: 600;
+  }
+  .lv1 { background: rgba(100, 180, 150, 0.12); color: #a8dcc4; border: 1px solid rgba(100, 180, 150, 0.25); }
+  .lv2 { background: rgba(182, 145, 94, 0.12); color: var(--brass-light); border: 1px solid rgba(182, 145, 94, 0.28); }
+  .lv3 { background: rgba(200, 120, 80, 0.12); color: #e8b09a; border: 1px solid rgba(200, 120, 80, 0.28); }
+  .lv4 { background: rgba(130, 30, 35, 0.2); color: #e8a4a8; border: 1px solid rgba(184, 50, 58, 0.35); }
+
+  a { color: var(--brass-bright); text-decoration: none; }
+  a:hover { opacity: 0.8; text-decoration: underline; }
+
+  footer {
+    max-width: 900px; margin: 60px auto 0; padding: 30px 24px 40px;
+    display: flex; flex-wrap: wrap; justify-content: center;
+    gap: 10px 26px; font-size: 0.78rem;
+    color: rgba(232, 221, 208, 0.4); border-top: 1px solid var(--frost-dim);
+    position: relative; z-index: 1;
+  }
+  .footer-logo { display: flex; align-items: center; gap: 9px; color: var(--warm-frost); font-weight: 500; }
+  #fl { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; border: 1px solid var(--brass); }
+
+  #auth-container {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 10;
+  }
+
+  .btn-signin-ghost {
+    background: rgba(19, 51, 41, 0.65);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(212, 188, 138, 0.35);
+    color: var(--champagne);
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .btn-signin-ghost:hover {
+    border-color: var(--brass-bright);
+    color: var(--brass-bright);
+    background: rgba(30, 74, 58, 0.75);
+    box-shadow: 0 0 20px -6px rgba(232, 201, 122, 0.5);
+    transform: translateY(-1px);
+  }
+
+  #user-dropdown {
+    position: relative;
+  }
+
+  #dropdown-toggle {
+    background: conic-gradient(from 0deg, var(--brass), var(--garnet), var(--brass), var(--forest), var(--brass)) border-box !important;
+    border: 2px solid transparent !important;
+    border-radius: 50%;
+    padding: 2px !important;
+    position: relative;
+    cursor: pointer;
+    width: auto !important;
+    height: auto !important;
+    box-shadow:
+      0 0 12px rgba(232, 201, 122, 0.4),
+      0 0 24px rgba(184, 50, 58, 0.3),
+      0 0 36px rgba(19, 51, 41, 0.3);
+  }
+
+  #dropdown-toggle:hover {
+    box-shadow:
+      0 0 16px rgba(232, 201, 122, 0.6),
+      0 0 32px rgba(184, 50, 58, 0.5),
+      0 0 48px rgba(19, 51, 41, 0.4);
+  }
+
+  #dropdown-toggle #user-avatar {
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 50%;
+    width: 40px !important;
+    height: 40px !important;
+    object-fit: cover;
+    display: block;
+    background: var(--forest) !important;
+    border: 1px solid var(--brass) !important;
+  }
+
+  #dropdown-toggle #avatar-badge {
+    z-index: 999 !important;
+    position: absolute;
+    background: var(--garnet) !important;
+    border: 2px solid var(--night) !important;
+    box-shadow: 0 0 8px rgba(184, 50, 58, 0.6) !important;
+  }
+
+  #dropdown-menu {
+    position: absolute;
+    right: 0;
+    top: 130%;
+    z-index: 99999;
+    width: 220px;
+    background: rgba(10, 22, 18, 0.95);
+    border: 1px solid rgba(212, 188, 138, 0.4);
+    border-radius: 14px;
+    box-shadow: 0 20px 44px -22px rgba(0, 0, 0, 0.95), inset 0 0 20px rgba(182, 145, 94, 0.05);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    overflow: hidden;
+    text-align: left;
+    padding: 6px;
+  }
+
+  #dropdown-menu .dropdown-header {
+    padding: 10px 12px 12px;
+    border-bottom: 1px solid rgba(232, 221, 208, 0.1);
+    background: linear-gradient(180deg, rgba(19, 51, 41, 0.5), transparent);
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+  }
+
+  #dropdown-menu .dropdown-header p:first-child {
+    font-size: 9px;
+    color: rgba(232, 221, 208, 0.45);
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  #user-email-display {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--ecru);
+    margin: 3px 0 0 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .dropdown-item {
+    display: block;
+    padding: 8px 12px;
+    font-size: 12.5px;
+    color: var(--warm-frost);
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background 0.25s ease, color 0.25s ease;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .dropdown-item:hover {
+    background: rgba(182, 145, 94, 0.12);
+    color: var(--brass-bright);
+  }
+
+  .dropdown-badge {
+    display: none;
+    background: var(--garnet-bright);
+    color: white;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 9px;
+    line-height: 1.5;
+  }
+
+  #logout-btn {
+    color: #e8a4a8;
+    font-weight: 500;
+    background: none;
+    border: none;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+    border-top: 1px solid rgba(232, 221, 208, 0.1);
+    margin-top: 4px;
+    padding-top: 10px;
+  }
+
+  #logout-btn:hover {
+    background: rgba(184, 50, 58, 0.15);
+    color: #f0c9cf;
+  }
+
+  #user-banner {
+    position: fixed !important;
+    top: 14px !important;
+    left: 50% !important;
+    transform: translateX(-50%) translateY(-100px) !important;
+    z-index: 90 !important;
+
+    color: #F1EEE8 !important;
+    border: 2px solid transparent !important;
+    border-radius: 100px !important;
+    padding: 8px 22px !important;
+    font-size: 0.82rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.3px !important;
+    text-decoration: none !important;
+
+    display: none;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+
+    background:
+      linear-gradient(rgba(10, 22, 18, 0.92), rgba(10, 22, 18, 0.92)) padding-box,
+      conic-gradient(from 0deg,
+        var(--brass), var(--garnet), var(--brass),
+        var(--forest), var(--brass), var(--garnet), var(--brass)) border-box !important;
+
+    box-shadow:
+      0 0 10px rgba(232, 201, 122, 0.4),
+      0 0 20px rgba(184, 50, 58, 0.3),
+      0 0 30px rgba(19, 51, 41, 0.4) !important;
+
+    max-width: 90vw !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+
+    animation: bannerPulse 3s ease-in-out infinite !important;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+
+  #user-banner.visible {
+    display: inline-flex !important;
+    transform: translateX(-50%) translateY(0) !important;
+  }
+
+  #user-banner > span {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    position: relative !important;
+    z-index: 1 !important;
+  }
+
+  #user-banner strong {
+    color: var(--brass-bright) !important;
+    font-weight: 800 !important;
+    text-shadow: 0 0 8px rgba(232, 201, 122, 0.5) !important;
+  }
+
+  #user-banner .greeting-emoji {
+    display: inline-block !important;
+  }
+
+  #user-banner .greeting-emoji.emoji-sun {
+    animation: sunSpin 8s linear infinite !important;
+    transform-origin: center !important;
+  }
+
+  #user-banner .greeting-emoji.emoji-cloud {
+    animation: cloudFloat 3s ease-in-out infinite !important;
+  }
+
+  #user-banner .greeting-emoji.emoji-sunset {
+    animation: sunsetTilt 4s ease-in-out infinite !important;
+    transform-origin: center bottom !important;
+  }
+
+  #user-banner .greeting-emoji.emoji-moon {
+    animation: moonGlow 3s ease-in-out infinite !important;
+  }
+
+  @keyframes sunSpin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  @keyframes cloudFloat {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-2px); }
+  }
+
+  @keyframes sunsetTilt {
+    0%, 100% { transform: rotate(0deg); }
+    25%      { transform: rotate(-6deg); }
+    75%      { transform: rotate(6deg); }
+  }
+
+  @keyframes moonGlow {
+    0%, 100% {
+      filter: drop-shadow(0 0 3px rgba(232, 201, 122, 0.5));
+      transform: scale(1);
+    }
+    50% {
+      filter: drop-shadow(0 0 8px rgba(232, 201, 122, 0.9));
+      transform: scale(1.08);
+    }
+  }
+
+  @keyframes bannerPulse {
+    0%, 100% {
+      box-shadow:
+        0 0 10px rgba(232, 201, 122, 0.4),
+        0 0 20px rgba(184, 50, 58, 0.3),
+        0 0 30px rgba(19, 51, 41, 0.4);
+    }
+    50% {
+      box-shadow:
+        0 0 14px rgba(232, 201, 122, 0.65),
+        0 0 26px rgba(184, 50, 58, 0.5),
+        0 0 40px rgba(19, 51, 41, 0.6);
+    }
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  #universal-search-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(4, 9, 7, 0.85); backdrop-filter: blur(16px);
+    z-index: 1000; align-items: center; justify-content: center; padding: 20px;
+  }
+  #universal-search-overlay.active { display: flex; }
+  .search-modal-box {
+    width: 100%; max-width: 600px;
+    background: linear-gradient(180deg, rgba(19, 51, 41, 0.85), rgba(7, 16, 12, 0.9));
+    border: 1px solid var(--frost-dim); border-radius: 20px; padding: 8px 8px 8px 20px;
+  }
+  .search-modal-header { display: flex; align-items: center; gap: 10px; }
+  .search-modal-input {
+    flex: 1; background: transparent; border: none; outline: none;
+    color: var(--ecru); font-size: 15px; padding: 14px 0;
+  }
+  .search-modal-input::placeholder { color: rgba(232, 221, 208, 0.3); }
+  .search-modal-close {
+    background: transparent; border: 1px solid var(--frost-dim);
+    color: var(--warm-frost); font-size: 11px; padding: 7px 12px;
+    border-radius: 8px; cursor: pointer;
+  }
+  .search-modal-results {
+    margin-top: 14px; padding: 10px 12px 14px;
+    border-top: 1px solid rgba(232, 221, 208, 0.06);
+    color: var(--warm-frost); font-size: 13px;
   }
 
   .sound-hint {
-    position: fixed;
-    bottom: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 50;
-    padding: 10px 22px;
-    background: rgba(19, 51, 41, 0.85);
-    backdrop-filter: blur(10px);
-    border: 1px solid #e8c97a;
-    border-radius: 999px;
-    font-size: 12px;
-    letter-spacing: 0.04em;
-    color: #F1EEE8;
-    cursor: pointer;
-    opacity: 0;
-    animation: hintFade 0.8s ease 3s forwards;
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    z-index: 50; padding: 10px 22px;
+    background: rgba(19, 51, 41, 0.85); backdrop-filter: blur(10px);
+    border: 1px solid var(--brass-bright); border-radius: 999px;
+    font-size: 12px; letter-spacing: 0.04em; color: var(--ecru);
+    cursor: pointer; opacity: 0; animation: hintFade 0.8s ease 3s forwards;
     transition: opacity 0.4s ease, transform 0.4s ease;
   }
   .sound-hint:hover { transform: translateX(-50%) scale(1.04); }
@@ -186,57 +610,23 @@
   @keyframes hintFade { to { opacity: 1; } }
 
   @media (prefers-reduced-motion: reduce) {
-    #three-canvas { display: none; }
+    .logo-wrap::before { animation: none; }
     .xmas-message { opacity: 1; transform: none; animation: none; }
+    #three-canvas { display: none; }
+    .cta-track { transition: none; }
     .sound-hint { display: none; }
+    #user-banner { animation: none !important; }
+    #user-banner .greeting-emoji { animation: none !important; }
+    #user-banner.visible { transform: translateX(-50%) translateY(0) !important; }
+  }
+
+  @media (max-width: 620px) {
+    .shell { padding: 0 16px; }
+    fieldset { padding: 20px 18px 22px; }
+    nav ul li a { padding: 5px 9px; font-size: 12px; }
+    body.banner-visible header { padding-top: 96px; }
   }
 </style>
-
-<script src="head.js" defer></script>
-<script>
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js');
-}
-
-let deferredPrompt;
-
-window.addEventListener('beforeinstallprompt', (e) => {
-  e.preventDefault();
-  deferredPrompt = e;
-
-  const showButton = () => {
-    const installBtn = document.getElementById('installAppBtn');
-    if (installBtn) {
-      installBtn.style.display = 'inline-block';
-
-      installBtn.addEventListener('click', async () => {
-        if (!deferredPrompt) return;
-
-        installBtn.style.display = 'none';
-        deferredPrompt.prompt();
-
-        const { outcome } = await deferredPrompt.userChoice;
-        console.log(`User choice: ${outcome}`);
-        deferredPrompt = null;
-      });
-    }
-  };
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', showButton);
-  } else {
-    showButton();
-  }
-});
-
-window.addEventListener('appinstalled', () => {
-  const installBtn = document.getElementById('installAppBtn');
-  if (installBtn) {
-    installBtn.style.display = 'none';
-  }
-  deferredPrompt = null;
-});
-</script>
 </head>
 <body>
 
@@ -249,55 +639,51 @@ window.addEventListener('appinstalled', () => {
 <div class="page-content">
 
 <header>
-  <div id="auth-container" style="position: absolute; top: 20px; right: 20px; z-index: 10;">
+  <div id="auth-container">
     <div id="auth-buttons">
       <button class="btn-signin btn-signin-ghost" onclick="window.location.href='/signup'">🔐 Sign In / Register</button>
     </div>
 
     <div id="user-dropdown" style="display: none; position: relative;">
-      <button id="dropdown-toggle" style="background: none; border: none; cursor: pointer; display: flex; align-items: center; padding: 0; position: relative;">
-        <img id="user-avatar" src="img/logo.png" alt="Avatar" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid #3b82f6;" />
-        <span id="avatar-badge" style="position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; background: #ef4444; border-radius: 50%; border: 2px solid #0f172a; display: none; box-shadow: 0 0 8px rgba(239,68,68,0.5); align-items: center; justify-content: center; font-size: 10px; font-weight: 700; color: white; padding: 0 4px; box-sizing: border-box;"></span>
+      <button id="dropdown-toggle" type="button" aria-label="Open dashboard menu">
+        <img id="user-avatar" src="img/logo.png" alt="Avatar" />
+        <span id="avatar-badge" class="dropdown-badge">!</span>
       </button>
 
-      <div id="dropdown-menu" class="hidden" style="position: absolute; right: 0; top: 120%; width: 220px; background-color: #0f172a; border: 1px solid #1e293b; border-radius: 8px; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5); z-index: 100; text-align: left;">
-        <div style="padding: 12px 16px; border-bottom: 1px solid #1e293b; background: #020617; border-top-left-radius: 8px; border-top-right-radius: 8px;">
-          <p style="font-size: 10px; color: #94a3b8; margin: 0; text-transform: uppercase; letter-spacing: 0.5px;">Signed in as</p>
-          <p id="user-email-display" style="font-size: 13px; font-weight: 600; color: #f8fafc; margin: 2px 0 0 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"></p>
+      <div id="dropdown-menu" class="hidden">
+        <div class="dropdown-header">
+          <p>Signed in as</p>
+          <p id="user-email-display"></p>
         </div>
 
-        <div style="padding: 6px 0;">
+        <div style="padding: 4px 0;">
           <a href="/index.html" class="dropdown-item">Dashboard Home</a>
-          <a href="#" id="open-search-modal" class="dropdown-item" style="display: flex; align-items: center; gap: 8px;">
-            <span>Search Docs</span>
-          </a>
+          <a href="#" id="open-search-modal" class="dropdown-item">Search Docs</a>
           <a href="/my-games.html" class="dropdown-item">My Games</a>
           <a href="#" id="my-profile-link" class="dropdown-item" style="display: flex; justify-content: space-between; align-items: center;">
             <span>My Profile</span>
-            <span id="profile-badge" style="display: none; background: #ef4444; color: white; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 10px; line-height: 1.4;">!</span>
+            <span id="profile-badge" class="dropdown-badge">!</span>
           </a>
           <a href="/inbox.html" id="inbox-link" class="dropdown-item" style="display: flex; justify-content: space-between; align-items: center;">
             <span>Inbox</span>
-            <span id="inbox-badge" style="display: none; background: #ef4444; color: white; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 10px; line-height: 1.4;">!</span>
+            <span id="inbox-badge" class="dropdown-badge">!</span>
           </a>
           <a href="/settings.html" id="settings-link" class="dropdown-item" style="display: flex; justify-content: space-between; align-items: center;">
             <span>Settings</span>
-            <span id="settings-badge" style="display: none; background: #ef4444; color: white; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 10px; line-height: 1.4;">!</span>
+            <span id="settings-badge" class="dropdown-badge">!</span>
           </a>
         </div>
 
-        <div style="border-top: 1px solid #1e293b; margin: 4px 0;"></div>
-
-        <button id="logout-btn" class="dropdown-item" style="color: #ef4444; font-weight: 500; background: none; border: none; width: 100%; text-align: left; cursor: pointer;">Log Out</button>
+        <button id="logout-btn" class="dropdown-item">Log Out</button>
       </div>
     </div>
   </div>
 
   <div id="user-banner" style="display: none;"></div>
-  <img src="img/logo.png" id="logo" alt="Limn Engine">
+  <img src="img/logo.png" id="logo" alt="Limn Engine" onerror="this.style.display='none'">
   <div class="con">
     <h1>Limn Engine</h1>
-    <center><p class="hero-text" style="color:white;">A zero-config 2D game engine for the browser. One file. No npm. Just creativity.</p></center>
+    <p class="hero-text">A zero-config 2D game engine for the browser. One file. No npm. Just creativity.</p>
 
     <div class="xmas-message">
       The Limn team wishes you a Merry Christmas and a peaceful New Year.
@@ -307,47 +693,44 @@ window.addEventListener('appinstalled', () => {
 
     <div class="cta-slider" id="ctaSlider">
       <div class="cta-track" id="ctaTrack">
-        <a href="/arcade/" class="btn-primary cta-slide">🎮 Enter the Arcade</a>
-        <a href="editor/" class="btn-secondary cta-slide">🚀 Build a Game</a>
-        <a href="tutorial.html" class="btn-secondary cta-slide">📚 Learn the Engine →</a>
-        <a href="asset/epic.js" download class="btn-primary cta-slide">⬇ Download epic.js</a>
-        <a href="asset-store/index.html" class="btn-secondary cta-slide">Use limn Assets 🛒</a>
+        <a href="/arcade/" class="btn-primary cta-slide">Enter the Arcade</a>
+        <a href="editor/" class="btn-secondary cta-slide">Build a Game</a>
+        <a href="tutorial.html" class="btn-secondary cta-slide">Learn the Engine →</a>
+        <a href="asset/epic.js" download class="btn-primary cta-slide">Download epic.js</a>
       </div>
-      <div class="cta-dots" id="ctaDots" role="tablist" aria-label="Call to action"></div>
+      <div class="cta-dots" id="ctaDots"></div>
     </div>
-
-    <button id="installAppBtn" class="btn-secondary">📱 Install App</button>
   </div>
+  <div class="hairline"></div>
 </header>
 
 <nav>
   <ul>
-    <li><a href="index.html">🏠 Home</a></li>
-    <li><a href="tutorial.html">📚 Tutorial</a></li>
-    <li><a href="reference.html">🗒 Reference</a></li>
-    <li><a href="download.html">⬇ Download</a></li>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="tutorial.html">Tutorial</a></li>
+    <li><a href="reference.html">Reference</a></li>
+    <li><a href="download.html">Download</a></li>
     <li class="dropdown">
-      <a href="/arcade/" class="dropbtn">🎮 Arcade ▾</a>
+      <a href="/arcade/">Arcade ▾</a>
       <div class="dropdown-content">
         <a href="/arcade/">Browse Games</a>
         <a href="/arcade/leaderboard.html">Leaderboard</a>
         <a href="/editor/">Make a Game</a>
       </div>
     </li>
-    <li class="nav-spacer"></li>
   </ul>
 </nav>
 
 <main>
   <h1>Welcome to Limn Engine</h1>
+
   <fieldset>
     <legend><h2>What is Limn Engine?</h2></legend>
     <article>
       <p><b>Limn Engine</b> is the fourth generation of the TCJSGame project, built by Owolabi Kehinde. Starting as JGame in 2023, it evolved through TCGame and TCJSGame into a complete architectural upgrade.</p>
       <details>
-        <summary>see more...</summary>
+        <summary>see more</summary>
         <p>It stays true to its roots: no build tools, no complex setup. Just a single <code>epic.js</code> file and your creativity.</p>
-        <p>A powerful, beginner-friendly JavaScript 2D game engine built on HTML5 Canvas — with component-based architecture, physics, particles, tilemap support, and a dual-canvas rendering pipeline.</p>
         <div class="tip">💡 <b>Without an engine:</b> you'd manually draw pixels, handle keyboard events, manage the game loop, and write collision detection. Limn does all of that for you.</div>
         <table>
           <tr><th>Feature</th><th>What Limn gives you</th></tr>
@@ -356,51 +739,37 @@ window.addEventListener('appinstalled', () => {
           <tr><td><b>Camera</b></td><td>Follow, smooth follow, zoom, shake, rotation shake</td></tr>
           <tr><td><b>Particles</b></td><td>emit, burst, emitters, and 6 built-in presets</td></tr>
           <tr><td><b>TileMap</b></td><td>Grid-based levels with runtime tile editing</td></tr>
-          <tr><td><b>AnimatedSprite</b></td><td>Spritesheet animation with named clips</td></tr>
           <tr><td><b>SoundManager</b></td><td>SFX, music, volume control, mute</td></tr>
         </table>
       </details>
     </article>
   </fieldset>
+
   <fieldset>
     <legend><h2>Your First Game – Setup</h2></legend>
     <article>
       <p>Create an HTML file, include <code>epic.js</code>, and write the code below. You'll see a red square on a canvas in seconds.</p>
       <details>
-        <summary>see more...</summary>
-        <pre><code>&lt;!DOCTYPE html&gt;
-&lt;html&gt;
-&lt;head&gt;&lt;title&gt;My Limn Game&lt;/title&gt;&lt;/head&gt;
-&lt;body&gt;
-&lt;script src="epic.js"&gt;&lt;/script&gt;
+        <summary>see more</summary>
+        <pre><code>&lt;script src="epic.js"&gt;&lt;/script&gt;
 &lt;script&gt;
 const display = new Display();
 display.perform(); 
 display.start(800, 600);
 const player = new Component(50, 50, "red", 400, 300, "rect");          
 display.add(player);
-          
-function update(dt) {
-    if (display.keys[39]) player.speedX =  4;
-    if (display.keys[37]) player.speedX = -4;
-    else player.speedX = 0;
-}
-&lt;/script&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
-        <p>✅ <code>start()</code> creates an 800×600 canvas and starts the game loop. The red square appears because <code>display.add(player)</code> tells the engine to draw it every frame.</p>
-        <div class="warn">⚠️ Your <code>Display</code> instance <b>must</b> be assigned to a variable named <code>display</code> — the engine uses this name internally.</div>
+&lt;/script&gt;</code></pre>
+        <div class="warn">⚠️ Your <code>Display</code> instance <b>must</b> be assigned to a variable named <code>display</code>.</div>
       </details>
     </article>
   </fieldset>
+
   <fieldset>
     <legend><h2>Learn the Engine</h2></legend>
     <article>
       <p>Limn Engine is structured into four progressive skill levels. Pick yours and start building.</p>
       <details>
-        <summary>see more...</summary>
-        <p>Head to the <a href="tutorial.html">Tutorial page</a> to choose your level. If you already know TCJSGame v3 you only need to learn the new features.</p>
-        <p>For a full API reference, see the <a href="reference.html">Reference page</a>.</p>
+        <summary>see more</summary>
         <table>
           <tr><th>Level</th><th>Who it's for</th><th>Link</th></tr>
           <tr><td><span class="badge lv1">Level 1</span></td><td>First-time game devs — shapes, keys, collision</td><td><a href="beginner.html">Beginner →</a></td></tr>
@@ -411,36 +780,19 @@ function update(dt) {
       </details>
     </article>
   </fieldset>
-  <fieldset>
-    <legend><h2>Case Study: Space Shooter</h2></legend>
-    <article>
-      <p>Learn how to build a complete arcade space shooter using particles, camera shake, scenes, and deltaTime movement.</p>
-      <details>
-        <summary>see more...</summary>
-        <p>This walkthrough covers: linear gradient background, rocket exhaust particles, enemy spawning arrays, collision + explosions, invincibility frames, bullet limits, and game-over logic.</p>
-        <p><a href="alien.html">Read the full case study →</a> &nbsp;|&nbsp; <a href="test9.html" target="_blank">Play the live demo →</a></p>
-      </details>
-    </article>
-  </fieldset>
+
   <fieldset>
     <legend><h2>What's New in v4</h2></legend>
     <article>
       <details>
-        <summary>see more...</summary>
+        <summary>see more</summary>
         <table>
           <tr><th>Feature</th><th>Description</th></tr>
-          <tr><td><b>Dual-Canvas Renderer</b></td><td>perform() activates an offscreen buffer for static objects — massive performance gain</td></tr>
-          <tr><td><b>Particle System</b></td><td>emit, burst, emitters + 6 presets: explosion, smoke, sparkle, rain, blood, magic</td></tr>
-          <tr><td><b>Camera Shake</b></td><td>camera.shake(x,y) and camera.shakeRotation(angle) — both auto-reset</td></tr>
-          <tr><td><b>Circle Collision</b></td><td>enableCircleCollision() + crashWithCircle() for round objects</td></tr>
-          <tr><td><b>destroy()</b></td><td>Properly removes a Component from the engine's render loop</td></tr>
-          <tr><td><b>fixed()</b></td><td>Lock a Component to screen position regardless of camera movement</td></tr>
-          <tr><td><b>Tctxt</b></td><td>Rich text with background fill, padding, alignment, baseline</td></tr>
-          <tr><td><b>AnimatedSprite</b></td><td>Spritesheet animation with named clips</td></tr>
-          <tr><td><b>SoundManager</b></td><td>Named sounds, music, master/sfx/music volume, mute</td></tr>
+          <tr><td><b>Dual-Canvas Renderer</b></td><td>perform() activates an offscreen buffer for static objects</td></tr>
+          <tr><td><b>Particle System</b></td><td>emit, burst, emitters + 6 presets</td></tr>
+          <tr><td><b>Camera Shake</b></td><td>camera.shake(x,y) and camera.shakeRotation(angle)</td></tr>
+          <tr><td><b>Circle Collision</b></td><td>enableCircleCollision() + crashWithCircle()</td></tr>
           <tr><td><b>Scene system</b></td><td>display.scene — only Components in the active scene render</td></tr>
-          <tr><td><b>setImage / setColor</b></td><td>Swap a Component between image and rect at runtime</td></tr>
-          <tr><td><b>clearMargin</b></td><td>Control how much of the canvas is cleared per frame</td></tr>
         </table>
       </details>
     </article>
@@ -448,10 +800,9 @@ function update(dt) {
 </main>
 
 <footer>
-  <span class="footer-logo"><img id="fl" src="img/logo.png" alt="">Limn Engine</span>
+  <span class="footer-logo"><img id="fl" src="img/logo.png" alt="" onerror="this.style.display='none'">Limn Engine</span>
   <span>TCJSGame v4 · Created by Owolabi Kehinde</span>
   <span style="font-family:'Space Mono',monospace;font-size:11px;">v4.0 · 2026</span>
-  <span>| <a href="/privacy.html" style="color: inherit; text-decoration: underline;">Privacy Policy</a></span>
 </footer>
 
 </div>
@@ -459,12 +810,12 @@ function update(dt) {
 <div id="universal-search-overlay">
   <div class="search-modal-box">
     <div class="search-modal-header">
-      <span style="font-size: 18px; margin-right: 12px;">🔍</span>
-      <input type="text" id="overlay-search-input" class="search-modal-input" placeholder="Type to search documentation, tutorials, and updates...">
+      <span style="opacity: 0.5;">🔍</span>
+      <input type="text" id="overlay-search-input" class="search-modal-input" placeholder="Search documentation...">
       <button id="close-search-overlay" class="search-modal-close">ESC</button>
     </div>
     <div id="overlay-search-results" class="search-modal-results">
-      <div style="padding: 20px; text-align: center; color: #64748b; font-size: 14px;">Start typing to search across Limn Engine...</div>
+      <div style="padding: 16px 0; text-align: center; color: rgba(232,221,208,0.3); font-size: 13px;">Start typing to search...</div>
     </div>
   </div>
 </div>
@@ -1053,15 +1404,53 @@ async function initThreeScene() {
 })();
 
 document.addEventListener('DOMContentLoaded', function () {
+  const track = document.getElementById('ctaTrack');
+  const slides = document.querySelectorAll('.cta-slide');
+  const dotsContainer = document.getElementById('ctaDots');
+  if (!track || !slides.length || !dotsContainer) return;
+
+  let currentIndex = 0;
+  const total = slides.length;
+
+  for (let i = 0; i < total; i++) {
+    const dot = document.createElement('button');
+    dot.classList.add('cta-dot');
+    if (i === 0) dot.classList.add('active');
+    dot.addEventListener('click', function () { goToSlide(i); });
+    dotsContainer.appendChild(dot);
+  }
+
+  function goToSlide(index) {
+    if (index < 0) index = total - 1;
+    if (index >= total) index = 0;
+    currentIndex = index;
+    track.style.transform = 'translateX(-' + (currentIndex * 100) + '%)';
+    document.querySelectorAll('.cta-dot').forEach(function (dot, i) {
+      dot.classList.toggle('active', i === currentIndex);
+    });
+  }
+
+  let timer = setInterval(function () { goToSlide(currentIndex + 1); }, 6000);
+
+  const slider = document.getElementById('ctaSlider');
+  if (slider) {
+    slider.addEventListener('mouseenter', function () { clearInterval(timer); });
+    slider.addEventListener('mouseleave', function () {
+      timer = setInterval(function () { goToSlide(currentIndex + 1); }, 6000);
+    });
+  }
+});
+</script>
+
+<script>
+(function () {
   const toggle = document.getElementById('dropdown-toggle');
   const menu = document.getElementById('dropdown-menu');
-
   if (toggle && menu) {
     toggle.addEventListener('click', function (e) {
       e.stopPropagation();
       menu.classList.toggle('hidden');
     });
-
     document.addEventListener('click', function (e) {
       if (!menu.contains(e.target) && !toggle.contains(e.target)) {
         menu.classList.add('hidden');
@@ -1069,47 +1458,40 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  const track = document.getElementById('ctaTrack');
-  const slides = document.querySelectorAll('.cta-slide');
-  const dotsContainer = document.getElementById('ctaDots');
-
-  if (track && slides.length && dotsContainer) {
-    let currentIndex = 0;
-    const total = slides.length;
-
-    for (let i = 0; i < total; i++) {
-      const dot = document.createElement('button');
-      dot.classList.add('cta-dot');
-      if (i === 0) dot.classList.add('active');
-      dot.setAttribute('role', 'tab');
-      dot.setAttribute('aria-label', 'Slide ' + (i + 1));
-      dot.addEventListener('click', function () { goToSlide(i); });
-      dotsContainer.appendChild(dot);
-    }
-
-    function goToSlide(index) {
-      if (index < 0) index = total - 1;
-      if (index >= total) index = 0;
-      currentIndex = index;
-      track.style.transform = 'translateX(-' + (currentIndex * 100) + '%)';
-      document.querySelectorAll('.cta-dot').forEach(function (dot, i) {
-        dot.classList.toggle('active', i === currentIndex);
-      });
-    }
-
-    setInterval(function () {
-      goToSlide(currentIndex + 1);
-    }, 5000);
+  const searchLink = document.getElementById('open-search-modal');
+  const overlay = document.getElementById('universal-search-overlay');
+  const closeBtn = document.getElementById('close-search-overlay');
+  if (searchLink && overlay) {
+    searchLink.addEventListener('click', function (e) {
+      e.preventDefault();
+      overlay.classList.add('active');
+    });
   }
-});
+  if (closeBtn && overlay) {
+    closeBtn.addEventListener('click', function () {
+      overlay.classList.remove('active');
+    });
+  }
+})();
+
+(function () {
+  const banner = document.getElementById('user-banner');
+  if (!banner) return;
+  const observer = new MutationObserver(function () {
+    if (banner.classList.contains('visible') || banner.style.display === 'inline-flex' || banner.style.display === 'flex') {
+      document.body.classList.add('banner-visible');
+    } else {
+      document.body.classList.remove('banner-visible');
+    }
+  });
+  observer.observe(banner, { attributes: true, attributeFilter: ['class', 'style'] });
+})();
 </script>
 
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script type="module" src="signup/frontend/app.js"></script>
 <script src="/api/env.js"></script>
-<script src="bugTrackerSystem.js"></script>
-<script src="search.js"></script>
-<script type="module" src="script.js"></script>
+<script src="script.js"></script>
 
 </body>
 </html>
