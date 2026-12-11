@@ -1,57 +1,476 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Logging you in...</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Signing you in — Limn</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --garnet: #821E23;
+    --garnet-bright: #b8323a;
+    --forest: #133329;
+    --forest-light: #1e4a3a;
+    --brass: #B6915E;
+    --brass-light: #d4bc8a;
+    --brass-bright: #e8c97a;
+    --ecru: #F1EEE8;
+    --champagne: #e8ddd0;
+    --warm-frost: rgba(232, 221, 208, 0.72);
+    --warm-dim: rgba(232, 221, 208, 0.32);
+    --night: #060e0b;
+    --frost-dim: rgba(232, 221, 208, 0.18);
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: var(--night);
+    color: var(--champagne);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    overflow: hidden;
+  }
+
+  body::before, body::after {
+    content: "";
+    position: fixed;
+    pointer-events: none;
+    border-radius: 50%;
+    filter: blur(50px);
+    z-index: 0;
+  }
+  body::before {
+    top: -30vh; left: -15vw;
+    width: 70vw; height: 70vh;
+    background: radial-gradient(circle, rgba(184, 50, 58, 0.22), transparent 60%);
+    animation: drift1 18s ease-in-out infinite alternate;
+  }
+  body::after {
+    bottom: -30vh; right: -15vw;
+    width: 70vw; height: 70vh;
+    background: radial-gradient(circle, rgba(30, 74, 58, 0.55), transparent 60%);
+    animation: drift2 22s ease-in-out infinite alternate;
+  }
+  @keyframes drift1 {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(5vw, 5vh); }
+  }
+  @keyframes drift2 {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(-5vw, -5vh); }
+  }
+
+  .snow-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .snowflake {
+    position: absolute;
+    top: -10px;
+    border-radius: 50%;
+    background: var(--ecru);
+    opacity: var(--op);
+    width: var(--size);
+    height: var(--size);
+    left: var(--left);
+    animation: snow-fall var(--dur) linear infinite var(--delay),
+               snow-sway var(--sway-dur) ease-in-out infinite alternate var(--sway-delay);
+  }
+  @keyframes snow-fall {
+    to { transform: translateY(calc(100vh + 20px)); }
+  }
+  @keyframes snow-sway {
+    0% { margin-left: 0; }
+    100% { margin-left: var(--amp); }
+  }
+
+  .login-shell {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  .login-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 48px 36px 40px;
+    background: linear-gradient(180deg, rgba(19, 51, 41, 0.65), rgba(7, 16, 12, 0.65));
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(212, 188, 138, 0.3);
+    border-radius: 24px;
+    box-shadow:
+      inset 0 0 60px rgba(182, 145, 94, 0.08),
+      0 30px 80px -30px rgba(0, 0, 0, 0.95),
+      0 0 0 1px rgba(232, 201, 122, 0.05);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .login-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 24px;
+    right: 24px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--brass-bright), transparent);
+    opacity: 0.7;
+  }
+
+  .login-card::after {
+    content: '❄';
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 14px;
+    color: var(--brass-bright);
+    opacity: 0.7;
+    background: var(--night);
+    padding: 0 10px;
+  }
+
+  .logo-ring {
+    position: relative;
+    width: 84px;
+    height: 84px;
+    margin: 0 auto 26px;
+    border-radius: 50%;
+    padding: 3px;
+    background: conic-gradient(
+      from 0deg,
+      var(--brass),
+      var(--garnet-bright),
+      var(--brass),
+      var(--forest-light),
+      var(--brass)
+    );
+    animation: ringSpin 8s linear infinite;
+    box-shadow:
+      0 0 20px rgba(232, 201, 122, 0.35),
+      0 0 40px rgba(184, 50, 58, 0.2);
+  }
+
+  @keyframes ringSpin {
+    to { transform: rotate(360deg); }
+  }
+
+  .logo-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: var(--night);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--night);
+    animation: ringSpin 8s linear infinite reverse;
+  }
+
+  .logo-inner img {
+    width: 60%;
+    height: 60%;
+    object-fit: contain;
+    border-radius: 50%;
+  }
+
+  .logo-inner .spinner {
+    display: none;
+    width: 32px;
+    height: 32px;
+    border: 3px solid rgba(232, 201, 122, 0.2);
+    border-top-color: var(--brass-bright);
+    border-radius: 50%;
+    animation: spin 0.9s linear infinite;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  .login-title {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 300;
+    font-size: 1.75rem;
+    letter-spacing: -0.01em;
+    margin: 0 0 10px;
+    background: linear-gradient(180deg, var(--ecru) 10%, var(--brass-light) 55%, var(--garnet-bright) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    line-height: 1.2;
+  }
+
+  .login-sub {
+    font-size: 0.92rem;
+    color: var(--warm-frost);
+    margin: 0 0 28px;
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  .progress-track {
+    height: 3px;
+    background: rgba(232, 221, 208, 0.08);
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 0 0 22px;
+    position: relative;
+  }
+
+  .progress-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 40%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--garnet), var(--brass-bright), var(--brass));
+    box-shadow: 0 0 12px rgba(232, 201, 122, 0.6);
+    animation: progressSlide 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  @keyframes progressSlide {
+    0% { left: -40%; width: 40%; }
+    50% { left: 30%; width: 55%; }
+    100% { left: 100%; width: 40%; }
+  }
+
+  .status-line {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: var(--brass-bright);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    padding: 8px 16px;
+    background: rgba(182, 145, 94, 0.1);
+    border: 1px solid rgba(232, 201, 122, 0.25);
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+
+  .status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--brass-bright);
+    box-shadow: 0 0 8px var(--brass-bright);
+    animation: statusPulse 1.4s ease-in-out infinite;
+  }
+
+  @keyframes statusPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.7); }
+  }
+
+  .login-hint {
+    margin-top: 20px;
+    font-size: 0.78rem;
+    color: var(--warm-dim);
+    line-height: 1.5;
+  }
+
+  .login-hint a {
+    color: var(--brass);
+    text-decoration: none;
+    border-bottom: 1px dotted var(--brass);
+  }
+
+  .login-hint a:hover {
+    color: var(--brass-bright);
+    border-bottom-color: var(--brass-bright);
+  }
+
+  .error-state .login-title {
+    background: linear-gradient(180deg, #f0c9cf 10%, var(--garnet-bright) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+
+  .error-state .progress-bar {
+    background: linear-gradient(90deg, var(--garnet), var(--garnet-bright));
+    animation: none;
+    left: 0;
+    width: 100%;
+    opacity: 0.6;
+  }
+
+  .error-state .status-line {
+    color: #f0c9cf;
+    background: rgba(184, 50, 58, 0.15);
+    border-color: rgba(184, 50, 58, 0.4);
+  }
+
+  .error-state .status-dot {
+    background: var(--garnet-bright);
+    box-shadow: 0 0 8px var(--garnet-bright);
+    animation: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .snowflake { animation: none; opacity: 0.15; }
+    .logo-ring, .logo-inner { animation: none; }
+    .progress-bar { animation: none; left: 30%; }
+    .status-dot { animation: none; }
+    body::before, body::after { animation: none; }
+  }
+
+  @media (max-width: 480px) {
+    .login-card {
+      padding: 36px 24px 32px;
+    }
+    .login-title { font-size: 1.5rem; }
+    .logo-ring { width: 72px; height: 72px; }
+  }
+</style>
 </head>
 <body>
-    <h2>⏳ Logging you in...</h2>
-    <p>Please wait, you will be redirected shortly.</p>
 
-    <script type="module">
-        import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
+<div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
 
-        const SUPABASE_URL = 'https://pjtpesdhjfvcidfkxord.supabase.co';
-        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBqdHBlc2RoamZ2Y2lkZmt4b3JkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODgxNDUyNDUsImV4cCI6MjEwMzcyMTI0NX0.110aDXEqJ4PxjKWNv1Z2YNR8frklg3WW1u0HePDoN38';
+<div class="login-shell">
+  <div class="login-card" id="loginCard">
+    <div class="logo-ring">
+      <div class="logo-inner">
+        <img src="/editor/logo.png" alt="Limn" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <div class="spinner"></div>
+      </div>
+    </div>
 
-        const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-        const redirectTarget = window.location.origin + '/index.html';
+    <h1 class="login-title" id="loginTitle">Welcome back</h1>
+    <p class="login-sub" id="loginSub">We're signing you in and getting everything ready. This will only take a moment.</p>
 
-        async function handleLogin() {
-            const urlParams = new URLSearchParams(window.location.search);
-            const code = urlParams.get('code');
+    <div class="progress-track">
+      <div class="progress-bar"></div>
+    </div>
 
-            // 1. If there's a PKCE code from Google, explicitly trade it for a session
-            if (code) {
-                const { error } = await supabase.auth.exchangeCodeForSession(code);
-                if (error) {
-                    console.error("Exchange error:", error.message);
-                    window.location.href = redirectTarget + '?error=' + encodeURIComponent(error.message);
-                    return;
-                }
-            }
+    <div class="status-line" id="statusLine">
+      <span class="status-dot"></span>
+      <span id="statusText">Verifying your session</span>
+    </div>
 
-            // 2. Listen for auth state changes as a backup
-            supabase.auth.onAuthStateChange((event, session) => {
-                if (event === 'SIGNED_IN' && session) {
-                    window.location.href = redirectTarget;
-                }
-            });
+    <p class="login-hint" id="loginHint">
+      Taking too long? <a href="/index.html">Go to the homepage →</a>
+    </p>
+  </div>
+</div>
 
-            // 3. Check if session already exists
-            const { data: { session } } = await supabase.auth.getSession();
-            if (session) {
-                window.location.href = redirectTarget;
-                return;
-            }
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
 
-            // 4. Fallback timeout if something stalls
-            setTimeout(() => {
-                window.location.href = redirectTarget + '?error=login_timeout';
-            }, 5000);
-        }
+const SUPABASE_URL = 'https://pjtpesdhjfvcidfkxord.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBqdHBlc2RoamZ2Y2lkZmt4b3JkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODgxNDUyNDUsImV4cCI6MjEwMzcyMTI0NX0.110aDXEqJ4PxjKWNv1Z2YNR8frklg3WW1u0HePDoN38';
 
-        handleLogin();
-    </script>
+const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const redirectTarget = window.location.origin + '/index.html';
+
+const statusText = document.getElementById('statusText');
+const loginCard = document.getElementById('loginCard');
+const loginTitle = document.getElementById('loginTitle');
+const loginSub = document.getElementById('loginSub');
+const loginHint = document.getElementById('loginHint');
+
+function setStatus(msg) {
+  if (statusText) statusText.textContent = msg;
+}
+
+function showError(message) {
+  if (loginCard) loginCard.classList.add('error-state');
+  if (loginTitle) loginTitle.textContent = 'Something went wrong';
+  if (loginSub) loginSub.textContent = message;
+  if (loginHint) {
+    loginHint.innerHTML = '<a href="/signup">Try signing in again →</a> &nbsp;·&nbsp; <a href="/index.html">Go to homepage →</a>';
+  }
+}
+
+async function handleLogin() {
+  const urlParams = new URLSearchParams(window.location.search);
+  const code = urlParams.get('code');
+  const urlError = urlParams.get('error');
+
+  if (urlError) {
+    showError(urlError === 'login_timeout'
+      ? 'The sign-in took too long. Please try again.'
+      : decodeURIComponent(urlError));
+    return;
+  }
+
+  if (code) {
+    setStatus('Trading login code for session');
+    const { error } = await supabase.auth.exchangeCodeForSession(code);
+    if (error) {
+      console.error('Exchange error:', error.message);
+      window.location.href = redirectTarget + '?error=' + encodeURIComponent(error.message);
+      return;
+    }
+    setStatus('Session established, redirecting');
+  }
+
+  supabase.auth.onAuthStateChange((event, session) => {
+    if (event === 'SIGNED_IN' && session) {
+      setStatus('Signed in, taking you home');
+      window.location.href = redirectTarget;
+    }
+  });
+
+  setStatus('Checking for existing session');
+  const { data: { session } } = await supabase.auth.getSession();
+  if (session) {
+    setStatus('Welcome back, redirecting');
+    window.location.href = redirectTarget;
+    return;
+  }
+
+  setStatus('Finalising your sign-in');
+  setTimeout(() => {
+    window.location.href = redirectTarget + '?error=login_timeout';
+  }, 5000);
+}
+
+handleLogin();
+</script>
+
+<script>
+(function () {
+  const layer = document.getElementById('snowLayer');
+  if (!layer) return;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) return;
+
+  const COUNT = 28;
+  function rand(min, max) { return Math.random() * (max - min) + min; }
+
+  for (let i = 0; i < COUNT; i++) {
+    const flake = document.createElement('div');
+    flake.className = 'snowflake';
+    const size = rand(1.5, 3.4);
+    flake.style.setProperty('--size', size.toFixed(1) + 'px');
+    flake.style.setProperty('--left', rand(0, 100).toFixed(1) + '%');
+    flake.style.setProperty('--op', rand(0.25, 0.65).toFixed(2));
+    flake.style.setProperty('--dur', rand(14, 24).toFixed(1) + 's');
+    flake.style.setProperty('--delay', rand(-20, 0).toFixed(1) + 's');
+    flake.style.setProperty('--amp', rand(-25, 25).toFixed(0) + 'px');
+    flake.style.setProperty('--sway-dur', rand(3, 6).toFixed(1) + 's');
+    flake.style.setProperty('--sway-delay', rand(0, 3).toFixed(1) + 's');
+    layer.appendChild(flake);
+  }
+})();
+</script>
+
 </body>
 </html>
