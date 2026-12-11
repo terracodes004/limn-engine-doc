@@ -5,13 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Limn Engine — Christmas Edition 🎄</title>
 
-  <!-- Google Fonts for festive feel -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 
   <style>
-    /* ===== CHRISTMAS THEME ===== */
     * {
       margin: 0;
       padding: 0;
@@ -19,7 +17,7 @@
     }
 
     body {
-      background: #0b1b2b; /* deep winter night */
+      background: #0b1b2b;
       background-image: 
         radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.08) 0%, transparent 25%),
         radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.06) 0%, transparent 30%),
@@ -33,7 +31,6 @@
       overflow-x: hidden;
     }
 
-    /* snow overlay */
     body::before {
       content: '';
       position: fixed;
@@ -59,12 +56,10 @@
       100% { background-position: 0 200px, 100px 300px, -50px 250px, 150px 350px, -100px 400px; }
     }
 
-    /* Christmas accents */
     .xmas-glow {
       text-shadow: 0 0 10px rgba(255, 215, 0, 0.5), 0 0 20px rgba(255, 0, 0, 0.3);
     }
 
-    /* ---- HEADER & NAV ---- */
     header {
       position: relative;
       text-align: center;
@@ -107,7 +102,6 @@
       margin: 10px 0 15px;
     }
 
-    /* ---- CTA Slider (Christmas style) ---- */
     .cta-slider {
       position: relative;
       width: 100%;
@@ -182,7 +176,6 @@
       box-shadow: 0 0 12px #c41e3a;
     }
 
-    /* install button */
     #installAppBtn {
       display: none;
       margin: 14px auto 0;
@@ -198,9 +191,8 @@
     }
     #installAppBtn:hover { background: #2e7d4a; transform: scale(1.03); }
 
-    /* ---- Navigation (Christmas) ---- */
     nav {
-      background: #0d2b1e; /* deep pine */
+      background: #0d2b1e;
       border-radius: 50px;
       padding: 8px 20px;
       margin: 10px 0 20px;
@@ -259,7 +251,6 @@
     }
     .dropdown-content a:hover { background: #c41e3a; }
 
-    /* ---- MAIN CONTENT (Christmas cards) ---- */
     main {
       max-width: 1100px;
       margin: 0 auto;
@@ -390,7 +381,6 @@
     a { color: #ffd966; text-decoration: underline; }
     a:hover { color: #ff8c8c; }
 
-    /* ---- FOOTER ---- */
     footer {
       margin-top: 50px;
       padding: 25px 15px;
@@ -415,7 +405,6 @@
     }
     #fl { width: 32px; height: 32px; border-radius: 50%; border: 2px solid #d4af37; }
 
-    /* ---- AUTH / DROPDOWN (keep functionality) ---- */
     #auth-container {
       position: absolute; top: 20px; right: 20px; z-index: 10;
     }
@@ -431,7 +420,6 @@
     }
     .btn-signin-ghost:hover { background: #c41e3a; box-shadow: 0 0 15px #c41e3a; }
 
-    /* dropdown items */
     .dropdown-item {
       display: block;
       padding: 8px 16px;
@@ -442,7 +430,6 @@
     }
     .dropdown-item:hover { background: #c41e3a; }
 
-    /* modal search overlay - christmas */
     #universal-search-overlay {
       display: none;
       position: fixed;
@@ -490,7 +477,6 @@
     }
     .search-modal-results { margin-top: 20px; color: #cbd5e1; }
 
-    /* responsive */
     @media (max-width: 700px) {
       .con h1 { font-size: 2.5rem; }
       nav ul { gap: 5px; }
@@ -504,7 +490,6 @@
     }
   </style>
 
-  <!-- service worker etc. (preserved) -->
   <script>
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js');
@@ -539,7 +524,6 @@
       deferredPrompt = null;
     });
 
-    // cta slider init (same logic)
     document.addEventListener('DOMContentLoaded', function() {
       const track = document.getElementById('ctaTrack');
       const slides = document.querySelectorAll('.cta-slide');
@@ -569,7 +553,6 @@
         });
       }
 
-      // auto advance
       setInterval(() => {
         goToSlide(currentIndex + 1);
       }, 5000);
@@ -578,13 +561,11 @@
 </head>
 <body>
 
-  <!-- ===== HEADER (preserving auth container etc.) ===== -->
   <header>
     <div id="auth-container">
       <div id="auth-buttons">
         <button class="btn-signin btn-signin-ghost" onclick="window.location.href='/signup'">🔐 Sign In / Register</button>
       </div>
-      <!-- user dropdown preserved (visual only, functionality kept minimal) -->
       <div id="user-dropdown" style="display: none; position: relative;">
         <button id="dropdown-toggle" style="background: none; border: none; cursor: pointer; display: flex; align-items: center; padding: 0; position: relative;">
           <img id="user-avatar" src="img/logo.png" alt="Avatar" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid #d4af37;" />
@@ -615,7 +596,6 @@
       <h1 class="xmas-glow">Limn Engine</h1>
       <center><p class="hero-text" style="color:white;">A zero-config 2D game engine for the browser. One file. No npm. Just creativity.</p></center>
 
-      <!-- Christmas CTA slider -->
       <div class="cta-slider" id="ctaSlider">
         <div class="cta-track" id="ctaTrack">
           <a href="/arcade/" class="btn-primary cta-slide">🎮 Enter the Arcade</a>
@@ -649,7 +629,6 @@
     </ul>
   </nav>
 
-  <!-- ===== MAIN CONTENT ===== -->
   <main>
     <h1>Welcome to Limn Engine</h1>
     <fieldset>
@@ -747,4 +726,44 @@ function update(dt) {
             <tr><td><b>Circle Collision</b></td><td>enableCircleCollision() + crashWithCircle() for round objects</td></tr>
             <tr><td><b>destroy()</b></td><td>Properly removes a Component from the engine's render loop</td></tr>
             <tr><td><b>fixed()</b></td><td>Lock a Component to screen position regardless of camera movement</td></tr>
-            <tr><td><
+            <tr><td><b>Tctxt</b></td><td>Rich text with background fill, padding, alignment, baseline</td></tr>
+            <tr><td><b>AnimatedSprite</b></td><td>Spritesheet animation with named clips</td></tr>
+            <tr><td><b>SoundManager</b></td><td>Named sounds, music, master/sfx/music volume, mute</td></tr>
+            <tr><td><b>Scene system</b></td><td>display.scene — only Components in the active scene render</td></tr>
+            <tr><td><b>setImage / setColor</b></td><td>Swap a Component between image and rect at runtime</td></tr>
+            <tr><td><b>clearMargin</b></td><td>Control how much of the canvas is cleared per frame</td></tr>
+          </table>
+        </details>
+      </article>
+    </fieldset>
+  </main>
+
+  <footer>
+    <span class="footer-logo"><img id="fl" src="img/logo.png" alt="">Limn Engine</span>
+    <span>TCJSGame v4 · Created by Owolabi Kehinde</span>
+    <span style="font-family:'Space Mono',monospace;font-size:11px;">v4.0 · 2026</span>
+    <span>| <a href="/privacy.html" style="color: inherit; text-decoration: underline;">Privacy Policy</a></span>
+  </footer>
+
+  <div id="universal-search-overlay">
+    <div class="search-modal-box">
+      <div class="search-modal-header">
+        <span style="font-size: 18px; margin-right: 12px;">🔍</span>
+        <input type="text" id="overlay-search-input" class="search-modal-input" placeholder="Type to search documentation, tutorials, and updates...">
+        <button id="close-search-overlay" class="search-modal-close">ESC</button>
+      </div>
+      <div id="overlay-search-results" class="search-modal-results">
+        <div style="padding: 20px; text-align: center; color: #64748b; font-size: 14px;">Start typing to search across Limn Engine...</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script type="module" src="signup/frontend/app.js"></script>
+  <script src="/api/env.js"></script>
+  <script src="bugTrackerSystem.js"></script>
+  <script src="search.js"></script>
+  <script type="module" src="script.js"></script>
+
+</body>
+</html>
