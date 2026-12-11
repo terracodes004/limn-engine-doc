@@ -54,54 +54,34 @@
   }
   #arcade-canvas.ready { opacity: 1; }
   .app { position: relative; z-index: 1; }
-  @keyframes sweep {
-    0%   { background-position: -200% 50%; }
-    100% { background-position: 200% 50%; }
-  }
+  @keyframes sweep { 0% { background-position: -200% 50%; } 100% { background-position: 200% 50%; } }
   @keyframes ringSpin { to { transform: rotate(360deg); } }
-  @keyframes logoBob {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-3px); }
-  }
-  @keyframes cardIn {
-    from { opacity: 0; transform: translateY(12px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
+  @keyframes logoBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+  @keyframes cardIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
   @keyframes winnerPulse {
     0%, 100% { box-shadow: 0 4px 14px rgba(232, 201, 122, 0.45), 0 0 24px rgba(232, 201, 122, 0.25); }
     50% { box-shadow: 0 4px 20px rgba(232, 201, 122, 0.75), 0 0 40px rgba(232, 201, 122, 0.45); }
   }
   header {
-    position: sticky;
-    top: 0;
-    z-index: 50;
+    position: sticky; top: 0; z-index: 50;
     padding: 16px 24px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-    flex-wrap: wrap;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 16px; flex-wrap: wrap;
     background: rgba(6, 14, 11, 0.82);
     backdrop-filter: blur(22px) saturate(140%);
     -webkit-backdrop-filter: blur(22px) saturate(140%);
     border-bottom: 1px solid var(--frost-dim);
   }
   header::after {
-    content: "";
-    position: absolute;
-    left: 0; right: 0; bottom: -1px;
-    height: 1px;
+    content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px;
     background: linear-gradient(90deg, transparent 0%, rgba(212,188,138,0.55) 20%, rgba(184,50,58,0.7) 50%, rgba(212,188,138,0.55) 80%, transparent 100%);
     background-size: 200% 100%;
     animation: sweep 8s linear infinite;
-    opacity: 0.85;
-    pointer-events: none;
+    opacity: 0.85; pointer-events: none;
   }
   .brand-block { display: flex; align-items: center; gap: 14px; min-width: 0; }
   .brand-logo {
-    width: 46px; height: 46px;
-    border-radius: 50%;
-    padding: 2px;
+    width: 46px; height: 46px; border-radius: 50%; padding: 2px;
     background: conic-gradient(from 0deg, var(--brass), var(--garnet-bright), var(--brass), var(--forest-light), var(--brass));
     animation: ringSpin 10s linear infinite;
     display: flex; align-items: center; justify-content: center;
@@ -109,8 +89,7 @@
     box-shadow: 0 0 14px rgba(232,201,122,0.35), 0 0 28px rgba(184,50,58,0.2);
   }
   .brand-logo-inner {
-    width: 100%; height: 100%;
-    border-radius: 50%;
+    width: 100%; height: 100%; border-radius: 50%;
     background: var(--night);
     display: flex; align-items: center; justify-content: center;
     animation: ringSpin 10s linear infinite reverse;
@@ -123,87 +102,50 @@
     font-size: 17px; font-weight: 500; letter-spacing: 1.2px;
     background: linear-gradient(120deg, #F1EEE8 0%, #F1EEE8 40%, #d4bc8a 50%, #b8323a 60%, #F1EEE8 70%, #F1EEE8 100%);
     background-size: 200% 100%;
-    -webkit-background-clip: text;
-    background-clip: text;
+    -webkit-background-clip: text; background-clip: text;
     -webkit-text-fill-color: transparent;
     animation: sweep 9s linear infinite;
   }
   .brand-sub { font-size: 9.5px; font-weight: 600; letter-spacing: 2.4px; color: var(--warm-dim); margin-top: 3px; }
   .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
   .nav-links a {
-    color: var(--champagne);
-    text-decoration: none;
-    font-weight: 500;
-    padding: 8px 15px;
-    border-radius: 999px;
+    color: var(--champagne); text-decoration: none; font-weight: 500;
+    padding: 8px 15px; border-radius: 999px;
     background: rgba(30, 74, 58, 0.4);
     border: 1px solid var(--frost-dim);
-    font-size: 13px;
-    white-space: nowrap;
+    font-size: 13px; white-space: nowrap;
     transition: all 0.25s ease;
-    position: relative;
-    overflow: hidden;
-  }
-  .nav-links a::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, rgba(212,188,138,0.18), rgba(184,50,58,0.15));
-    opacity: 0;
-    transition: opacity 0.25s ease;
   }
   .nav-links a:hover { border-color: var(--brass-bright); color: var(--brass-bright); transform: translateY(-1px); }
-  .nav-links a:hover::before { opacity: 1; }
-  .nav-links a > * { position: relative; z-index: 1; }
   .search-bar { padding: 24px 20px 0; max-width: 900px; margin: 0 auto; position: relative; }
   .search-bar input {
-    width: 100%;
-    padding: 14px 16px 14px 46px;
+    width: 100%; padding: 14px 16px 14px 46px;
     background: var(--surface);
     border: 1px solid var(--frost-dim);
     border-radius: 999px;
-    color: var(--champagne);
-    font-size: 14px;
-    font-family: inherit;
+    color: var(--champagne); font-size: 14px; font-family: inherit;
     transition: all 0.25s ease;
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   }
   .search-bar::before {
-    content: "🔍";
-    position: absolute;
-    left: 36px;
-    top: 50%;
-    transform: translateY(-22%);
-    font-size: 15px;
-    opacity: 0.55;
-    pointer-events: none;
+    content: "🔍"; position: absolute; left: 36px; top: 50%;
+    transform: translateY(-22%); font-size: 15px; opacity: 0.55; pointer-events: none;
   }
   .search-bar input:focus { outline: none; border-color: rgba(232,201,122,0.6); box-shadow: 0 0 0 4px rgba(232,201,122,0.12); }
   .search-bar input::placeholder { color: var(--warm-dim); }
   .view-toggle { padding: 14px 20px 0; max-width: 900px; margin: 0 auto; }
   .view-toggle-inner {
-    display: flex;
-    gap: 4px;
-    width: 100%;
-    padding: 4px;
+    display: flex; gap: 4px; width: 100%; padding: 4px;
     border-radius: 999px;
     background: rgba(10, 22, 18, 0.6);
     border: 1px solid var(--frost-dim);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   }
   .view-toggle button {
-    flex: 1;
-    padding: 10px 14px;
-    background: transparent;
-    border: none;
-    border-radius: 999px;
-    color: var(--warm-dim);
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    font-family: inherit;
+    flex: 1; padding: 10px 14px;
+    background: transparent; border: none; border-radius: 999px;
+    color: var(--warm-dim); font-size: 13px; font-weight: 600;
+    cursor: pointer; font-family: inherit;
     transition: all 0.25s ease;
   }
   .view-toggle button:hover { color: var(--warm-frost); }
@@ -213,43 +155,30 @@
     box-shadow: 0 4px 14px rgba(232,201,122,0.35);
   }
   .view-toggle button .badge {
-    display: inline-block;
-    margin-left: 6px;
-    padding: 1px 7px;
+    display: inline-block; margin-left: 6px; padding: 1px 7px;
     background: rgba(6, 14, 11, 0.3);
     border: 1px solid rgba(6, 14, 11, 0.4);
     border-radius: 10px;
-    font-size: 10.5px;
-    font-weight: 800;
-    color: var(--brass-bright);
+    font-size: 10.5px; font-weight: 800; color: var(--brass-bright);
     vertical-align: middle;
   }
   .view-toggle button.active .badge { background: rgba(6, 14, 11, 0.25); color: var(--night); }
   .hero-banner { max-width: 900px; margin: 22px auto 0; padding: 0 20px; }
   .hero-banner-inner {
-    border-radius: 24px;
-    position: relative;
-    overflow: hidden;
+    border-radius: 24px; position: relative; overflow: hidden;
     background: linear-gradient(180deg, rgba(19,51,41,0.6), rgba(7,16,12,0.55));
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
     border: 1px solid var(--frost-dim);
     box-shadow: 0 20px 50px -30px rgba(0,0,0,0.9), inset 0 1px 0 rgba(232,201,122,0.08);
-    padding: 26px 24px 22px;
-    text-align: center;
+    padding: 26px 24px 22px; text-align: center;
   }
   .hero-banner-inner::before {
-    content: "";
-    position: absolute;
-    top: 0; left: 28px; right: 28px;
-    height: 1px;
+    content: ""; position: absolute; top: 0; left: 28px; right: 28px; height: 1px;
     background: linear-gradient(90deg, transparent, var(--brass), transparent);
     opacity: 0.6;
   }
   .hero-logo {
-    width: 56px; height: 56px;
-    border-radius: 50%;
-    padding: 2px;
+    width: 56px; height: 56px; border-radius: 50%; padding: 2px;
     background: conic-gradient(from 0deg, var(--brass), var(--garnet-bright), var(--brass), var(--forest-light), var(--brass));
     animation: ringSpin 12s linear infinite;
     display: flex; align-items: center; justify-content: center;
@@ -257,62 +186,38 @@
     box-shadow: 0 0 16px rgba(232,201,122,0.35), 0 0 32px rgba(184,50,58,0.2);
   }
   .hero-logo-inner {
-    width: 100%; height: 100%;
-    border-radius: 50%;
-    background: var(--night);
-    border: 2px solid var(--night);
+    width: 100%; height: 100%; border-radius: 50%;
+    background: var(--night); border: 2px solid var(--night);
     display: flex; align-items: center; justify-content: center;
     animation: ringSpin 12s linear infinite reverse;
   }
   .hero-logo img { width: 62%; height: 62%; object-fit: contain; border-radius: 50%; }
   .hero-text h2 {
     font-family: 'Fraunces', Georgia, serif;
-    margin: 0 0 6px;
-    font-size: 28px;
-    font-weight: 300;
-    letter-spacing: -0.02em;
-    line-height: 1.15;
+    margin: 0 0 6px; font-size: 28px; font-weight: 300;
+    letter-spacing: -0.02em; line-height: 1.15;
     background: linear-gradient(180deg, var(--ecru) 10%, var(--brass-light) 45%, var(--garnet-bright) 90%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
   }
   .hero-text p {
-    margin: 0;
-    color: var(--warm-frost);
-    font-size: 13.5px;
-    line-height: 1.55;
-    max-width: 420px;
-    margin-left: auto;
-    margin-right: auto;
+    margin: 0; color: var(--warm-frost); font-size: 13.5px; line-height: 1.55;
+    max-width: 420px; margin-left: auto; margin-right: auto;
   }
   .hero-winners {
-    border-top: 1px solid var(--frost-dim);
-    margin-top: 20px;
-    padding-top: 16px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-    justify-content: center;
+    border-top: 1px solid var(--frost-dim); margin-top: 20px; padding-top: 16px;
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center;
   }
   .hero-winners.no-winners { display: none; }
   .winner-slot {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+    display: flex; align-items: center; gap: 10px;
     padding: 8px 14px;
     background: rgba(10, 22, 18, 0.55);
     border: 1px solid rgba(232,201,122,0.25);
     border-radius: 14px;
-    text-decoration: none;
-    color: inherit;
-    cursor: pointer;
+    text-decoration: none; color: inherit; cursor: pointer;
     transition: all 0.2s ease;
     backdrop-filter: blur(6px);
-    min-width: 0;
-    flex: 1 1 220px;
-    max-width: 320px;
+    min-width: 0; flex: 1 1 220px; max-width: 320px;
   }
   .winner-slot:hover {
     background: rgba(30, 74, 58, 0.65);
@@ -326,56 +231,35 @@
   .winner-slot-title { font-size: 13px; font-weight: 600; color: var(--ecru); line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .winner-slot-meta { font-size: 10.5px; color: var(--warm-frost); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .winners-hero-link {
-    font-size: 11.5px;
-    font-weight: 600;
-    color: var(--brass-bright);
-    text-decoration: none;
-    padding: 9px 16px;
+    font-size: 11.5px; font-weight: 600; color: var(--brass-bright);
+    text-decoration: none; padding: 9px 16px;
     background: rgba(182,145,94,0.1);
     border: 1px solid rgba(232,201,122,0.3);
     border-radius: 999px;
     transition: all 0.2s ease;
     white-space: nowrap;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
   }
-  .winners-hero-link:hover {
-    background: rgba(182,145,94,0.2);
-    border-color: var(--brass-bright);
-    transform: translateY(-1px);
-  }
+  .winners-hero-link:hover { background: rgba(182,145,94,0.2); border-color: var(--brass-bright); transform: translateY(-1px); }
   main { padding: 22px 20px 60px; max-width: 900px; margin: 0 auto; position: relative; z-index: 1; }
   .section-title {
     font-family: 'Fraunces', Georgia, serif;
-    font-size: 13px;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    opacity: 0.6;
-    margin: 22px 0 14px;
-    font-weight: 400;
-    color: var(--brass-bright);
-    text-align: center;
+    font-size: 13px; text-transform: uppercase; letter-spacing: 2px;
+    opacity: 0.6; margin: 22px 0 14px; font-weight: 400;
+    color: var(--brass-bright); text-align: center;
   }
   .section-title:first-child { margin-top: 0; }
   .creator-card {
     background: linear-gradient(180deg, rgba(19,51,41,0.55), rgba(7,16,12,0.5));
-    border: 1px solid var(--frost-dim);
-    border-radius: 20px;
-    margin-bottom: 12px;
-    overflow: hidden;
+    border: 1px solid var(--frost-dim); border-radius: 20px;
+    margin-bottom: 12px; overflow: hidden;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     position: relative;
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
     animation: cardIn 0.4s cubic-bezier(0.4, 0, 0.2, 1) both;
   }
   .creator-card::before {
-    content: "";
-    position: absolute;
-    top: 0; left: 24px; right: 24px;
-    height: 1px;
+    content: ""; position: absolute; top: 0; left: 24px; right: 24px; height: 1px;
     background: linear-gradient(90deg, transparent, var(--brass), transparent);
     opacity: 0.5;
   }
@@ -387,11 +271,8 @@
   .creator-card.expanded { border-color: rgba(232,201,122,0.6); }
   .creator-head { display: flex; align-items: center; gap: 14px; padding: 16px 20px; cursor: pointer; position: relative; z-index: 1; }
   .creator-avatar {
-    width: 48px; height: 48px;
-    border-radius: 50%;
-    object-fit: cover;
-    background: #1e4a3a;
-    flex-shrink: 0;
+    width: 48px; height: 48px; border-radius: 50%;
+    object-fit: cover; background: #1e4a3a; flex-shrink: 0;
     box-shadow: 0 0 0 2px rgba(232,201,122,0.4), 0 0 20px rgba(232,201,122,0.25);
     cursor: pointer;
   }
@@ -411,13 +292,11 @@
     border-radius: 999px;
     font-size: 11.5px; font-weight: 600;
     cursor: pointer; font-family: inherit;
-    white-space: nowrap;
-    transition: all 0.2s;
+    white-space: nowrap; transition: all 0.2s;
   }
   .see-more-btn:hover { background: rgba(232,201,122,0.2); transform: scale(1.04); }
   .creator-games {
-    display: none;
-    padding: 14px 20px 20px;
+    display: none; padding: 14px 20px 20px;
     border-top: 1px solid rgba(232,221,208,0.08);
     grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
     gap: 12px;
@@ -428,14 +307,10 @@
   .game-tile {
     background: rgba(10, 22, 18, 0.7);
     border: 1px solid rgba(232,221,208,0.08);
-    border-radius: 14px;
-    overflow: hidden;
-    text-decoration: none;
-    color: inherit;
-    display: block;
+    border-radius: 14px; overflow: hidden;
+    text-decoration: none; color: inherit; display: block;
     transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-    position: relative;
-    cursor: pointer;
+    position: relative; cursor: pointer;
   }
   .game-tile:hover {
     transform: translateY(-4px) scale(1.02);
@@ -451,33 +326,23 @@
   .projects-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 16px;
-    margin-top: 12px;
+    gap: 16px; margin-top: 12px;
   }
   .project-card {
     background: linear-gradient(180deg, rgba(19,51,41,0.55), rgba(7,16,12,0.5));
-    border: 1px solid var(--frost-dim);
-    border-radius: 18px;
-    overflow: hidden;
-    text-decoration: none;
-    color: inherit;
-    display: flex;
-    flex-direction: column;
+    border: 1px solid var(--frost-dim); border-radius: 18px;
+    overflow: hidden; text-decoration: none; color: inherit;
+    display: flex; flex-direction: column;
     transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
     position: relative;
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
     cursor: pointer;
     animation: cardIn 0.5s cubic-bezier(0.4, 0, 0.2, 1) both;
   }
   .project-card::before {
-    content: "";
-    position: absolute;
-    top: 0; left: 20px; right: 20px;
-    height: 1px;
+    content: ""; position: absolute; top: 0; left: 20px; right: 20px; height: 1px;
     background: linear-gradient(90deg, transparent, var(--brass), transparent);
-    opacity: 0.5;
-    z-index: 1;
+    opacity: 0.5; z-index: 1;
   }
   .project-card:hover {
     transform: translateY(-5px);
@@ -494,82 +359,48 @@
   .project-card .p-info h3 { margin: 0 0 4px; font-size: 14px; font-weight: 600; line-height: 1.25; color: var(--ecru); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .project-card .p-info p { margin: 0; font-size: 11.5px; color: var(--brass-bright); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .project-card .p-info .p-desc {
-    margin-top: 6px;
-    font-size: 11.5px;
-    color: var(--warm-dim);
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    white-space: normal;
-    line-height: 1.4;
-    max-height: 2.8em;
+    margin-top: 6px; font-size: 11.5px; color: var(--warm-dim);
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    overflow: hidden; white-space: normal; line-height: 1.4; max-height: 2.8em;
   }
   .offline-chip {
-    position: absolute;
-    top: 10px; left: 10px;
-    padding: 4px 10px;
+    position: absolute; top: 10px; left: 10px; padding: 4px 10px;
     background: rgba(74,222,128,0.2);
     border: 1px solid rgba(74,222,128,0.55);
-    color: #4ade80;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.6px;
-    border-radius: 999px;
+    color: #4ade80; font-size: 10px; font-weight: 700;
+    letter-spacing: 0.6px; border-radius: 999px;
     text-transform: uppercase;
-    backdrop-filter: blur(6px);
-    z-index: 2;
-    pointer-events: none;
+    backdrop-filter: blur(6px); z-index: 2; pointer-events: none;
   }
   .winner-chip {
-    position: absolute;
-    top: 10px; left: 10px;
-    padding: 4px 12px;
+    position: absolute; top: 10px; left: 10px; padding: 4px 12px;
     background: linear-gradient(135deg, #e8c97a, #B6915E);
     border: 1px solid rgba(255,245,230,0.65);
-    color: #3a1a05;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 0.6px;
-    border-radius: 999px;
+    color: #3a1a05; font-size: 10px; font-weight: 800;
+    letter-spacing: 0.6px; border-radius: 999px;
     text-transform: uppercase;
     box-shadow: 0 4px 14px rgba(232,201,122,0.55), 0 0 24px rgba(232,201,122,0.35);
-    z-index: 3;
-    pointer-events: none;
-    display: flex;
-    align-items: center;
-    gap: 4px;
+    z-index: 3; pointer-events: none;
+    display: flex; align-items: center; gap: 4px;
     animation: winnerPulse 2.4s ease-in-out infinite;
   }
   .winner-chip.offline-shift { top: auto; bottom: 10px; left: 10px; }
   .offline-remove {
-    position: absolute;
-    top: 10px; right: 10px;
-    width: 28px; height: 28px;
-    border-radius: 50%;
+    position: absolute; top: 10px; right: 10px;
+    width: 28px; height: 28px; border-radius: 50%;
     background: rgba(0,0,0,0.7);
     border: 1px solid rgba(248,113,113,0.55);
-    color: #f87171;
-    font-size: 14px;
-    font-weight: 700;
-    line-height: 1;
-    cursor: pointer;
-    z-index: 3;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.18s;
-    font-family: inherit;
-    padding: 0;
+    color: #f87171; font-size: 14px; font-weight: 700;
+    line-height: 1; cursor: pointer; z-index: 3;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.18s; font-family: inherit; padding: 0;
   }
   .offline-remove:hover { background: rgba(248,113,113,0.25); border-color: #f87171; transform: scale(1.1); }
   .load-more-wrap { display: flex; justify-content: center; padding: 28px 0 16px; }
   .load-more-btn {
     padding: 13px 30px;
     background: linear-gradient(135deg, #d4bc8a, var(--brass) 60%, #a07d4a);
-    color: var(--night);
-    border: none;
-    border-radius: 999px;
+    color: var(--night); border: none; border-radius: 999px;
     font-size: 13px; font-weight: 600;
     cursor: pointer; font-family: inherit;
     box-shadow: 0 8px 24px rgba(232,201,122,0.3);
@@ -608,31 +439,19 @@
   }
   .sheet-backdrop.open { opacity: 1; pointer-events: auto; }
   .sheet {
-    position: fixed;
-    bottom: 0; left: 0; right: 0;
-    max-width: 640px;
-    margin: 0 auto;
+    position: fixed; bottom: 0; left: 0; right: 0; max-width: 640px; margin: 0 auto;
     background: linear-gradient(180deg, rgba(19,51,41,0.98), rgba(7,16,12,0.98));
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border-top-left-radius: 24px;
-    border-top-right-radius: 24px;
-    border: 1px solid var(--frost-dim);
-    border-bottom: 0;
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border-top-left-radius: 24px; border-top-right-radius: 24px;
+    border: 1px solid var(--frost-dim); border-bottom: 0;
     box-shadow: 0 -20px 60px rgba(0,0,0,0.8);
     transform: translateY(100%);
     transition: transform 0.32s cubic-bezier(0.4, 0, 0.2, 1);
-    z-index: 1001;
-    max-height: 88vh;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
+    z-index: 1001; max-height: 88vh; overflow: hidden;
+    display: flex; flex-direction: column;
   }
   .sheet::before {
-    content: "";
-    position: absolute;
-    top: 0; left: 24px; right: 24px;
-    height: 1px;
+    content: ""; position: absolute; top: 0; left: 24px; right: 24px; height: 1px;
     background: linear-gradient(90deg, transparent, var(--brass), transparent);
     opacity: 0.7;
   }
@@ -653,24 +472,15 @@
   .stat-pill strong { color: var(--ecru); font-weight: 600; }
   .sheet-actions { display: flex; gap: 10px; position: sticky; bottom: 0; background: linear-gradient(180deg, transparent, rgba(7,16,12,0.98) 30%); padding-top: 14px; }
   .sheet-play {
-    flex: 1;
-    padding: 16px;
+    flex: 1; padding: 16px;
     background: linear-gradient(135deg, #d4bc8a, var(--brass) 60%, #a07d4a);
-    color: var(--night);
-    border: none;
-    border-radius: 999px;
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
+    color: var(--night); border: none; border-radius: 999px;
+    font-size: 15px; font-weight: 600; cursor: pointer;
     font-family: inherit;
     box-shadow: 0 8px 24px rgba(232,201,122,0.35);
     transition: all 0.2s;
-    text-decoration: none;
-    text-align: center;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
+    text-decoration: none; text-align: center;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
   }
   .sheet-play:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(232,201,122,0.5); }
   .sheet-close { padding: 16px 22px; background: rgba(232,221,208,0.06); color: var(--warm-frost); border: 1px solid var(--frost-dim); border-radius: 999px; font-size: 14px; font-weight: 500; cursor: pointer; font-family: inherit; transition: all 0.2s; }
@@ -688,34 +498,20 @@
     .search-bar input { padding: 12px 14px 12px 44px; font-size: 13px; }
     .view-toggle { padding: 12px 16px 0; }
     .view-toggle button { padding: 9px 10px; font-size: 11.5px; }
-    .view-toggle button .badge { font-size: 10px; padding: 1px 5px; margin-left: 4px; }
     .hero-banner { padding: 0 16px; margin-top: 18px; }
     .hero-banner-inner { padding: 22px 18px 20px; border-radius: 20px; }
     .hero-logo { width: 48px; height: 48px; }
     .hero-text h2 { font-size: 24px; }
-    .hero-text p { font-size: 12.5px; }
     .hero-winners { gap: 8px; padding-top: 14px; }
     .winner-slot { flex: 1 1 100%; max-width: none; padding: 8px 12px; }
-    .winner-slot-icon { font-size: 16px; }
-    .winner-slot-tag { font-size: 8.5px; }
-    .winner-slot-title { font-size: 12.5px; }
-    .winner-slot-meta { font-size: 10px; }
     .winners-hero-link { padding: 8px 14px; font-size: 11px; width: 100%; }
     main { padding: 18px 16px 40px; }
     .creator-head { padding: 14px 16px; gap: 12px; }
     .creator-avatar { width: 42px; height: 42px; }
-    .creator-info h3 { font-size: 14px; }
-    .see-more-btn { padding: 6px 12px; font-size: 11px; }
     .creator-games { grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 12px 16px 16px; }
     .projects-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    .project-card .p-info { padding: 10px 12px; }
-    .project-card .p-info h3 { font-size: 12.5px; }
-    .project-card .p-info p { font-size: 11px; }
-    .project-card .p-info .p-desc { font-size: 10.5px; }
     .sheet-title { font-size: 20px; }
     .sheet-body { padding: 18px 20px 24px; }
-    .offline-remove { width: 26px; height: 26px; font-size: 13px; }
-    .winner-chip { font-size: 9px; padding: 3px 9px; }
   }
   @media (prefers-reduced-motion: reduce) {
     #arcade-canvas { display: none; }
@@ -796,7 +592,6 @@
     </div>
   </div>
 </div>
-
 <script type="importmap">
 {
   "imports": {
@@ -883,7 +678,6 @@ async function initArcadeScene() {
     const velocities = new Float32Array(count);
     const phases = new Float32Array(count);
     const sizes = new Float32Array(count);
-
     for (let i = 0; i < count; i++) {
       positions[i * 3] = (Math.random() - 0.5) * spreadX;
       positions[i * 3 + 1] = (Math.random() - 0.5) * spreadY;
@@ -892,12 +686,10 @@ async function initArcadeScene() {
       phases[i] = Math.random() * Math.PI * 2;
       sizes[i] = minSize + Math.random() * (maxSize - minSize);
     }
-
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
     geo.setAttribute('aPhase', new THREE.BufferAttribute(phases, 1));
     geo.setAttribute('aSize', new THREE.BufferAttribute(sizes, 1));
-
     const mat = new THREE.ShaderMaterial({
       uniforms: { uColor: { value: new THREE.Color(0xf1eee8) } },
       vertexShader: `
@@ -926,7 +718,6 @@ async function initArcadeScene() {
       depthWrite: false,
       blending: THREE.AdditiveBlending
     });
-
     const points = new THREE.Points(geo, mat);
     scene.add(points);
     return { points, velocities, count, spreadX, spreadZ, geo };
@@ -950,7 +741,6 @@ async function initArcadeScene() {
     new THREE.Color(0x4ade80),
     new THREE.Color(0xd4bc8a)
   ];
-
   for (let i = 0; i < orbCount; i++) {
     orbPositions[i * 3] = (Math.random() - 0.5) * view.w * 1.4;
     orbPositions[i * 3 + 1] = (Math.random() - 0.5) * view.h * 1.1;
@@ -962,13 +752,11 @@ async function initArcadeScene() {
     orbSizes[i] = 0.7 + Math.random() * 1.6;
     orbPhases[i] = Math.random() * Math.PI * 2;
   }
-
   const orbGeometry = new THREE.BufferGeometry();
   orbGeometry.setAttribute('position', new THREE.BufferAttribute(orbPositions, 3));
   orbGeometry.setAttribute('aColor', new THREE.BufferAttribute(orbColors, 3));
   orbGeometry.setAttribute('aSize', new THREE.BufferAttribute(orbSizes, 1));
   orbGeometry.setAttribute('aPhase', new THREE.BufferAttribute(orbPhases, 1));
-
   const orbMaterial = new THREE.ShaderMaterial({
     uniforms: { uTime: { value: 0 } },
     vertexShader: `
@@ -1004,23 +792,17 @@ async function initArcadeScene() {
     depthWrite: false,
     blending: THREE.AdditiveBlending
   });
-
   const orbs = new THREE.Points(orbGeometry, orbMaterial);
   scene.add(orbs);
 
   const shootingStarCount = 6;
   const shootingStars = [];
-
   for (let i = 0; i < shootingStarCount; i++) {
     const geo = new THREE.BufferGeometry();
     const pos = new Float32Array(2 * 3);
     const alpha = new Float32Array(2);
-    pos[0] = 0; pos[1] = 0; pos[2] = 0;
-    pos[3] = 0; pos[4] = 0; pos[5] = 0;
-    alpha[0] = 1; alpha[1] = 0;
     geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     geo.setAttribute('aAlpha', new THREE.BufferAttribute(alpha, 1));
-
     const mat = new THREE.ShaderMaterial({
       uniforms: { uColor: { value: new THREE.Color(0xe8c97a) } },
       vertexShader: `
@@ -1043,21 +825,10 @@ async function initArcadeScene() {
       blending: THREE.AdditiveBlending,
       linewidth: 2
     });
-
     const line = new THREE.Line(geo, mat);
     line.visible = false;
     scene.add(line);
-
-    shootingStars.push({
-      line, geo, mat,
-      active: false,
-      timer: Math.random() * 8,
-      start: new THREE.Vector3(),
-      dir: new THREE.Vector3(),
-      length: 0,
-      life: 0,
-      maxLife: 0
-    });
+    shootingStars.push({ line, geo, mat, active: false, timer: Math.random() * 8, start: new THREE.Vector3(), dir: new THREE.Vector3(), length: 0, life: 0, maxLife: 0 });
   }
 
   function launchShootingStar(star) {
@@ -1066,7 +837,6 @@ async function initArcadeScene() {
     const angle = (Math.random() - 0.5) * 0.6 + Math.PI * 0.75;
     const speed = 6 + Math.random() * 6;
     const life = 0.8 + Math.random() * 0.6;
-
     star.start.set(startX, startY, -5);
     star.dir.set(Math.cos(angle), Math.sin(angle), 0).normalize().multiplyScalar(speed);
     star.length = 2.5 + Math.random() * 3.5;
@@ -1085,7 +855,6 @@ async function initArcadeScene() {
     if (!isVisible) return;
     const elapsed = clock.getElapsedTime();
     const delta = Math.min(clock.getDelta(), 0.05);
-
     auroraMat.uniforms.uTime.value = elapsed;
     orbMaterial.uniforms.uTime.value = elapsed;
 
@@ -1115,13 +884,11 @@ async function initArcadeScene() {
           star.timer = 4 + Math.random() * 8;
         } else {
           const positions = star.geo.attributes.position.array;
-          const tailX = star.start.x - star.dir.x * star.length * 0.15;
-          const tailY = star.start.y - star.dir.y * star.length * 0.15;
           positions[0] = star.start.x;
           positions[1] = star.start.y;
           positions[2] = star.start.z;
-          positions[3] = tailX;
-          positions[4] = tailY;
+          positions[3] = star.start.x - star.dir.x * star.length * 0.15;
+          positions[4] = star.start.y - star.dir.y * star.length * 0.15;
           positions[5] = star.start.z;
           star.geo.attributes.position.needsUpdate = true;
           const alpha = star.geo.attributes.aAlpha.array;
@@ -1131,9 +898,7 @@ async function initArcadeScene() {
         }
       } else {
         star.timer -= delta;
-        if (star.timer <= 0) {
-          launchShootingStar(star);
-        }
+        if (star.timer <= 0) launchShootingStar(star);
       }
     }
 
@@ -1219,32 +984,22 @@ async function boot() {
     .select('id, slug, title, description, author_id, author_name, config, created_at')
     .order('created_at', { ascending: false })
     .limit(500);
-
   if (error) {
     document.getElementById('grid').innerHTML = '<div class="empty"><h2>Failed to load.</h2></div>';
     return;
   }
-
   allGames = data || [];
   const userIds = [...new Set(allGames.map(g => g.author_id).filter(Boolean))];
-
   const profileMap = {};
   if (userIds.length > 0) {
-    const { data: profiles } = await supabase
-      .from('profiles')
-      .select('user_id, username, display_name, avatar_url')
-      .in('user_id', userIds);
+    const { data: profiles } = await supabase.from('profiles').select('user_id, username, display_name, avatar_url').in('user_id', userIds);
     for (const p of profiles || []) profileMap[p.user_id] = p;
   }
   profileMapGlobal = profileMap;
-
   const likeCountMap = {};
   const gameIds = allGames.map(g => g.id);
   if (gameIds.length > 0) {
-    const { data: likes } = await supabase
-      .from('likes')
-      .select('game_id')
-      .in('game_id', gameIds);
+    const { data: likes } = await supabase.from('likes').select('game_id').in('game_id', gameIds);
     for (const l of likes || []) likeCountMap[l.game_id] = (likeCountMap[l.game_id] || 0) + 1;
   }
   likeCountMapGlobal = likeCountMap;
@@ -1260,18 +1015,11 @@ async function boot() {
       profile = { username: nameKey, display_name: nameKey, avatar_url: null };
     }
     if (!creatorMap[key]) {
-      creatorMap[key] = {
-        user_id: g.author_id || null,
-        username: profile.username || null,
-        display_name: profile.display_name || null,
-        avatar_url: profile.avatar_url || null,
-        games: [], totalLikes: 0
-      };
+      creatorMap[key] = { user_id: g.author_id || null, username: profile.username || null, display_name: profile.display_name || null, avatar_url: profile.avatar_url || null, games: [], totalLikes: 0 };
     }
     creatorMap[key].games.push(g);
     creatorMap[key].totalLikes += likeCountMap[g.id] || 0;
   }
-
   creators = Object.values(creatorMap).filter(c => c.games.length > 0).sort((a, b) => b.games.length - a.games.length);
 
   try { await loadWinners(); } catch (e) { console.error('Winners load failed:', e && e.message); }
@@ -1305,13 +1053,11 @@ function renderProjects(grid) {
     const creatorName = profile && profile.username ? profile.username.toLowerCase() : (g.author_name || '').toLowerCase();
     return (g.title || '').toLowerCase().includes(q) || creatorName.includes(q) || (g.description || '').toLowerCase().includes(q);
   });
-
   if (list.length === 0) {
     const msg = currentFilter ? 'No projects match your search.' : 'No games yet.';
     grid.innerHTML = '<div class="empty"><h2>' + msg + '</h2>' + (currentFilter ? '' : '<a href="/editor/">Make the first one →</a>') + '</div>';
     return;
   }
-
   const wrap = document.createElement('div');
   wrap.className = 'projects-grid';
   list.forEach((g, i) => {
@@ -1335,13 +1081,11 @@ function renderOffline(grid) {
   const list = Object.values(offlineMap).sort((a, b) => (b.cached_at || 0) - (a.cached_at || 0));
   const q = currentFilter.toLowerCase();
   const filtered = list.filter(g => !q || (g.title || '').toLowerCase().includes(q) || (g.author_name || '').toLowerCase().includes(q) || (g.description || '').toLowerCase().includes(q));
-
   if (filtered.length === 0) {
     const msg = currentFilter ? 'No saved games match your search.' : 'No offline games saved yet.';
     grid.innerHTML = '<div class="empty offline-empty"><h2>' + msg + '</h2>' + (currentFilter ? '' : '<p style="opacity:0.7;font-size:13px;margin:0 0 8px;max-width:340px;line-height:1.5">Open any game and tap <strong>📥 Make Offline</strong> to save it here.</p>') + '</div>';
     return;
   }
-
   const wrap = document.createElement('div');
   wrap.className = 'projects-grid';
   filtered.forEach((g, i) => {
@@ -1395,7 +1139,6 @@ function renderCreatorCard(c, idx) {
   const gameCount = c.games.length;
   const stat = gameCount + ' game' + (gameCount === 1 ? '' : 's') + ' · ♥ ' + c.totalLikes;
   const profileUrl = c.username ? '/u/?u=' + encodeURIComponent(c.username) : '#';
-
   let avatarHtml;
   if (c.avatar_url) {
     avatarHtml = '<img class="creator-avatar" src="' + escapeHtml(c.avatar_url) + '" alt="" onclick="window.location.href=\'' + profileUrl + '\'">';
@@ -1403,14 +1146,12 @@ function renderCreatorCard(c, idx) {
     const initial = (displayName || '?').trim().charAt(0).toUpperCase() || '?';
     avatarHtml = '<div class="creator-avatar fallback" onclick="window.location.href=\'' + profileUrl + '\'">' + escapeHtml(initial) + '</div>';
   }
-
   let html = '<div class="creator-card" data-user="' + (c.user_id || '') + '" style="animation-delay:' + (idx * 0.04) + 's">';
   html += '<div class="creator-head">';
   html += avatarHtml;
   html += '<div class="creator-info" onclick="window.location.href=\'' + profileUrl + '\'"><h3>' + escapeHtml(displayName) + '</h3><p>' + escapeHtml(username) + ' · ' + stat + '</p></div>';
   if (gameCount > 1) html += '<button class="see-more-btn" data-action="toggle">See More ▾</button>';
   html += '</div>';
-
   const openClass = gameCount > 1 ? 'creator-games' : 'creator-games always-open';
   let gamesHtml = '';
   for (const g of c.games) {
@@ -1449,7 +1190,6 @@ function bindCardEvents() {
 function updateViewButtons() {
   document.querySelectorAll('.view-toggle button').forEach(b => b.classList.toggle('active', b.dataset.view === viewMode));
 }
-
 function updateSearchPlaceholder() {
   const ph = viewMode === 'creators' ? 'Search creators...' : viewMode === 'offline' ? 'Search saved games...' : 'Search games or creators...';
   document.getElementById('search').placeholder = ph;
@@ -1478,7 +1218,6 @@ async function loadWinners() {
   const lookbackStart = new Date(thisWeekStart.getTime() - WINNERS_LOOKBACK_WEEKS * 7 * 86400000);
   const { data: likes, error } = await supabase.from('likes').select('game_id, created_at').gte('created_at', lookbackStart.toISOString());
   if (error || !likes || likes.length === 0) return;
-
   const buckets = {};
   for (const l of likes) {
     if (!l.created_at) continue;
@@ -1486,7 +1225,6 @@ async function loadWinners() {
     if (!buckets[key]) buckets[key] = {};
     buckets[key][l.game_id] = (buckets[key][l.game_id] || 0) + 1;
   }
-
   const thisWeekKey = getWeekKey(now);
   const weeks = Object.keys(buckets).sort().reverse();
   weeklyWinners = [];
@@ -1515,20 +1253,14 @@ function renderWinnersStrip() {
   const lastWeek = past[0];
   if (!current && !lastWeek) { strip.classList.add('no-winners'); strip.innerHTML = ''; return; }
   strip.classList.remove('no-winners');
-
   function creatorLabel(game) {
     const profile = game.author_id ? profileMapGlobal[game.author_id] : null;
     if (profile && profile.username) return '@' + profile.username;
     return '@' + (game.author_name || 'anonymous').split('@')[0];
   }
-
   let html = '';
-  if (current) {
-    html += '<div class="winner-slot" data-game-id="' + escapeHtml(current.game.id) + '"><div class="winner-slot-icon">🏆</div><div class="winner-slot-info"><div class="winner-slot-tag">This Week</div><div class="winner-slot-title">' + escapeHtml(current.game.title) + '</div><div class="winner-slot-meta">by ' + escapeHtml(creatorLabel(current.game)) + ' · ♥ ' + current.likes + '</div></div></div>';
-  }
-  if (lastWeek) {
-    html += '<div class="winner-slot" data-game-id="' + escapeHtml(lastWeek.game.id) + '"><div class="winner-slot-icon">🥇</div><div class="winner-slot-info"><div class="winner-slot-tag">Last Week</div><div class="winner-slot-title">' + escapeHtml(lastWeek.game.title) + '</div><div class="winner-slot-meta">by ' + escapeHtml(creatorLabel(lastWeek.game)) + ' · ♥ ' + lastWeek.likes + '</div></div></div>';
-  }
+  if (current) html += '<div class="winner-slot" data-game-id="' + escapeHtml(current.game.id) + '"><div class="winner-slot-icon">🏆</div><div class="winner-slot-info"><div class="winner-slot-tag">This Week</div><div class="winner-slot-title">' + escapeHtml(current.game.title) + '</div><div class="winner-slot-meta">by ' + escapeHtml(creatorLabel(current.game)) + ' · ♥ ' + current.likes + '</div></div></div>';
+  if (lastWeek) html += '<div class="winner-slot" data-game-id="' + escapeHtml(lastWeek.game.id) + '"><div class="winner-slot-icon">🥇</div><div class="winner-slot-info"><div class="winner-slot-tag">Last Week</div><div class="winner-slot-title">' + escapeHtml(lastWeek.game.title) + '</div><div class="winner-slot-meta">by ' + escapeHtml(creatorLabel(lastWeek.game)) + ' · ♥ ' + lastWeek.likes + '</div></div></div>';
   html += '<a class="winners-hero-link" href="/arcade/leaderboard.html">All winners →</a>';
   strip.innerHTML = html;
   strip.querySelectorAll('.winner-slot').forEach(slot => {
@@ -1591,348 +1323,289 @@ function thumbSVG(game, small) {
   const bg = world.bg || '#0a1a14';
   const type = detectTemplate(game);
   const palettes = {
-    platformer: ['#4ade80', '#e8c97a', '#B6915E'],
-    runner: ['#B6915E', '#b8323a', '#333'],
-    shooter: ['#050510', '#B6915E', '#e8c97a'],
-    breakout: ['#0a1a14', '#B6915E', '#F1EEE8'],
-    snake: ['#0a1a14', '#4ade80', '#7fffb2'],
-    sniper: ['#0a1420', '#4ade80', '#e8c97a'],
-    ball: ['#0a1a0a', '#e8c97a', '#F1EEE8'],
-    puzzle: ['#1a0a2a', '#B6915E', '#e8c97a'],
-    tower: ['#0d1a2a', '#B6915E', '#e8c97a'],
-    racing: ['#1a1a1a', '#e8c97a', '#b8323a'],
-    fighting: ['#1a0a0a', '#b8323a', '#e8c97a'],
-    rpg: ['#0a0a1a', '#B6915E', '#e8c97a'],
-    fishing: ['#0a1a2a', '#B6915E', '#a5d6ff'],
-    farm: ['#1a200a', '#4ade80', '#e8c97a'],
-    card: ['#0a0a1a', '#F1EEE8', '#b8323a'],
-    dressup: ['#0a1a14', '#B6915E', '#e8c97a'],
-    flappy: ['#e8c97a', '#4ade80', '#B6915E'],
-    catch: ['#0a1a14', '#B6915E', '#4ade80'],
-    tank: ['#0a1a14', '#B6915E', '#b8323a'],
-    soccer: ['#0a3d0a', '#B6915E', '#b8323a'],
-    clicker: ['#0a1a14', '#B6915E', '#e8c97a'],
-    custom: ['#B6915E', '#821E23', '#b8323a']
+    platformer: ['#4ade80', '#e8c97a', '#B6915E'], runner: ['#B6915E', '#b8323a', '#333'],
+    shooter: ['#050510', '#B6915E', '#e8c97a'], breakout: ['#0a1a14', '#B6915E', '#F1EEE8'],
+    snake: ['#0a1a14', '#4ade80', '#7fffb2'], sniper: ['#0a1420', '#4ade80', '#e8c97a'],
+    ball: ['#0a1a0a', '#e8c97a', '#F1EEE8'], puzzle: ['#1a0a2a', '#B6915E', '#e8c97a'],
+    tower: ['#0d1a2a', '#B6915E', '#e8c97a'], racing: ['#1a1a1a', '#e8c97a', '#b8323a'],
+    fighting: ['#1a0a0a', '#b8323a', '#e8c97a'], rpg: ['#0a0a1a', '#B6915E', '#e8c97a'],
+    fishing: ['#0a1a2a', '#B6915E', '#a5d6ff'], farm: ['#1a200a', '#4ade80', '#e8c97a'],
+    card: ['#0a0a1a', '#F1EEE8', '#b8323a'], dressup: ['#0a1a14', '#B6915E', '#e8c97a'],
+    flappy: ['#e8c97a', '#4ade80', '#B6915E'], catch: ['#0a1a14', '#B6915E', '#4ade80'],
+    tank: ['#0a1a14', '#B6915E', '#b8323a'], soccer: ['#0a3d0a', '#B6915E', '#b8323a'],
+    clicker: ['#0a1a14', '#B6915E', '#e8c97a'], custom: ['#B6915E', '#821E23', '#b8323a']
   };
   const p = palettes[type] || palettes.custom;
   const uid = 'g' + hash.toString(36);
   const cls = small ? 'tile-thumb' : 'thumb';
 
   return '<svg class="' + cls + '" viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">' +
-    '<defs><linearGradient id="sky' + uid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="' + p[0] + '" stop-opacity="0.9"/><stop offset="100%" stop-color="' + bg + '"/></linearGradient>' +
-    '<radialGradient id="glow' + uid + '" cx="50%" cy="50%" r="70%"><stop offset="0%" stop-color="' + p[1] + '" stop-opacity="0.5"/><stop offset="100%" stop-color="' + p[1] + '" stop-opacity="0"/></radialGradient></defs>' +
+    '<defs>' +
+      '<linearGradient id="sky' + uid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="' + p[0] + '" stop-opacity="0.95"/><stop offset="55%" stop-color="' + p[1] + '" stop-opacity="0.4"/><stop offset="100%" stop-color="' + bg + '"/></linearGradient>' +
+      '<radialGradient id="glow' + uid + '" cx="50%" cy="50%" r="70%"><stop offset="0%" stop-color="' + p[1] + '" stop-opacity="0.55"/><stop offset="100%" stop-color="' + p[1] + '" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="light' + uid + '" cx="28%" cy="20%" r="65%"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.28"/><stop offset="55%" stop-color="#ffffff" stop-opacity="0.04"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></radialGradient>' +
+      '<linearGradient id="floor' + uid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="' + p[2] + '" stop-opacity="0.35"/><stop offset="100%" stop-color="' + bg + '" stop-opacity="0.95"/></linearGradient>' +
+      '<radialGradient id="vig' + uid + '" cx="50%" cy="50%" r="72%"><stop offset="55%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity="0.55"/></radialGradient>' +
+      '<filter id="sh' + uid + '" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="4"/><feOffset dx="0" dy="4" result="o"/><feComponentTransfer><feFuncA type="linear" slope="0.55"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
+      '<filter id="bl' + uid + '" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.5"/></filter>' +
+    '</defs>' +
     '<rect width="' + w + '" height="' + h + '" fill="url(#sky' + uid + ')"/>' +
     '<rect width="' + w + '" height="' + h + '" fill="url(#glow' + uid + ')"/>' +
-    renderScene(type, w, h, p, hash) +
+    '<rect width="' + w + '" height="' + h + '" fill="url(#light' + uid + ')"/>' +
+    '<rect x="0" y="' + (h * 0.72) + '" width="' + w + '" height="' + (h * 0.28) + '" fill="url(#floor' + uid + ')"/>' +
+    renderScene(type, w, h, p, hash, uid) +
+    '<rect width="' + w + '" height="' + h + '" fill="url(#vig' + uid + ')"/>' +
     '</svg>';
 }
 
-function renderScene(type, w, h, p, hash) {
+function renderScene(type, w, h, p, hash, uid) {
   const c1 = p[1], c2 = p[2], c3 = p[3] || p[2];
-  let art = '';
+  const sh = 'filter="url(#sh' + uid + ')"';
+  const bl = 'filter="url(#bl' + uid + ')"';
+  let a = '';
 
   if (type === 'sniper') {
     const cx = w * 0.5, cy = h * 0.48;
-    art += '<rect x="0" y="' + (h * 0.75) + '" width="' + w + '" height="' + (h * 0.25) + '" fill="#0f0a05"/>';
-    art += '<polygon points="0,' + (h * 0.78) + ' ' + (w * 0.35) + ',' + (h * 0.6) + ' ' + (w * 0.6) + ',' + (h * 0.72) + ' 0,' + (h * 0.9) + '" fill="#1a1a0f"/>';
-    art += '<polygon points="' + w + ',' + (h * 0.78) + ' ' + (w * 0.65) + ',' + (h * 0.55) + ' ' + (w * 0.4) + ',' + (h * 0.72) + ' ' + w + ',' + (h * 0.9) + '" fill="#1a1a0f"/>';
-    art += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (h * 0.32) + '" fill="#000" opacity="0.35"/>';
-    art += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (h * 0.32) + '" fill="none" stroke="#4ade80" stroke-width="2.5" opacity="0.9"/>';
-    art += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (h * 0.24) + '" fill="none" stroke="#4ade80" stroke-width="0.8" opacity="0.5"/>';
-    art += '<line x1="' + (cx - h * 0.36) + '" y1="' + cy + '" x2="' + (cx - h * 0.06) + '" y2="' + cy + '" stroke="#4ade80" stroke-width="2" opacity="0.9"/>';
-    art += '<line x1="' + (cx + h * 0.06) + '" y1="' + cy + '" x2="' + (cx + h * 0.36) + '" y2="' + cy + '" stroke="#4ade80" stroke-width="2" opacity="0.9"/>';
-    art += '<line x1="' + cx + '" y1="' + (cy - h * 0.36) + '" x2="' + cx + '" y2="' + (cy - h * 0.06) + '" stroke="#4ade80" stroke-width="2" opacity="0.9"/>';
-    art += '<line x1="' + cx + '" y1="' + (cy + h * 0.06) + '" x2="' + cx + '" y2="' + (cy + h * 0.36) + '" stroke="#4ade80" stroke-width="2" opacity="0.9"/>';
-    art += '<circle cx="' + cx + '" cy="' + cy + '" r="3" fill="#b8323a"/>';
-    art += '<circle cx="' + (w * 0.32) + '" cy="' + (h * 0.55) + '" r="6" fill="#0d0d0d"/>';
-    art += '<circle cx="' + (w * 0.32) + '" cy="' + (h * 0.55) + '" r="8" fill="none" stroke="#e8c97a" stroke-width="1.2" opacity="0.7"/>';
-    for (let i = 0; i < 4; i++) {
-      const ang = (i / 4) * Math.PI * 2 + 0.4;
-      art += '<line x1="' + (cx + Math.cos(ang) * h * 0.32) + '" y1="' + (cy + Math.sin(ang) * h * 0.32) + '" x2="' + (cx + Math.cos(ang) * h * 0.4) + '" y2="' + (cy + Math.sin(ang) * h * 0.4) + '" stroke="#4ade80" stroke-width="1.5"/>';
-    }
+    a += '<rect x="0" y="' + (h * 0.75) + '" width="' + w + '" height="' + (h * 0.25) + '" fill="#0f0a05"/>';
+    a += '<polygon points="0,' + (h * 0.78) + ' ' + (w * 0.35) + ',' + (h * 0.6) + ' ' + (w * 0.6) + ',' + (h * 0.72) + ' 0,' + (h * 0.9) + '" fill="#1a1a0f"/>';
+    a += '<polygon points="' + w + ',' + (h * 0.78) + ' ' + (w * 0.65) + ',' + (h * 0.55) + ' ' + (w * 0.4) + ',' + (h * 0.72) + ' ' + w + ',' + (h * 0.9) + '" fill="#1a1a0f"/>';
+    a += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (h * 0.32) + '" fill="#000" opacity="0.4"/>';
+    a += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (h * 0.32) + '" fill="none" stroke="#4ade80" stroke-width="2.5" opacity="0.95" ' + bl + '/>';
+    a += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (h * 0.24) + '" fill="none" stroke="#4ade80" stroke-width="0.8" opacity="0.55"/>';
+    a += '<line x1="' + (cx - h * 0.36) + '" y1="' + cy + '" x2="' + (cx - h * 0.06) + '" y2="' + cy + '" stroke="#4ade80" stroke-width="2" opacity="0.9"/>';
+    a += '<line x1="' + (cx + h * 0.06) + '" y1="' + cy + '" x2="' + (cx + h * 0.36) + '" y2="' + cy + '" stroke="#4ade80" stroke-width="2" opacity="0.9"/>';
+    a += '<line x1="' + cx + '" y1="' + (cy - h * 0.36) + '" x2="' + cx + '" y2="' + (cy - h * 0.06) + '" stroke="#4ade80" stroke-width="2" opacity="0.9"/>';
+    a += '<line x1="' + cx + '" y1="' + (cy + h * 0.06) + '" x2="' + cx + '" y2="' + (cy + h * 0.36) + '" stroke="#4ade80" stroke-width="2" opacity="0.9"/>';
+    a += '<circle cx="' + cx + '" cy="' + cy + '" r="4" fill="#b8323a" ' + bl + '/>';
+    a += '<circle cx="' + (w * 0.32) + '" cy="' + (h * 0.55) + '" r="6" fill="#0d0d0d"/>';
+    a += '<circle cx="' + (w * 0.32) + '" cy="' + (h * 0.55) + '" r="9" fill="none" stroke="#e8c97a" stroke-width="1.4" opacity="0.8"/>';
+    a += '<path d="M 0 ' + (h * 0.9) + ' Q ' + (w * 0.1) + ' ' + (h * 0.85) + ' ' + (w * 0.15) + ' ' + (h * 0.95) + ' L 0 ' + h + ' Z" fill="#000" opacity="0.55"/>';
+    a += '<path d="M ' + w + ' ' + (h * 0.88) + ' Q ' + (w * 0.85) + ' ' + (h * 0.82) + ' ' + (w * 0.8) + ' ' + (h * 0.95) + ' L ' + w + ' ' + h + ' Z" fill="#000" opacity="0.55"/>';
   } else if (type === 'ball') {
     const bx = w * 0.55, by = h * 0.62, r = h * 0.18;
-    art += '<rect x="0" y="' + (h * 0.85) + '" width="' + w + '" height="' + (h * 0.15) + '" fill="#052e0a"/>';
-    art += '<line x1="' + (w * 0.85) + '" y1="' + (h * 0.15) + '" x2="' + (w * 0.9) + '" y2="' + (h * 0.55) + '" stroke="#ffffff" stroke-width="3" opacity="0.85"/>';
-    art += '<path d="M ' + (w * 0.92) + ' ' + (h * 0.05) + ' L ' + (w * 0.78) + ' ' + (h * 0.05) + ' L ' + (w * 0.78) + ' ' + (h * 0.25) + ' L ' + (w * 0.98) + ' ' + (h * 0.25) + ' L ' + (w * 0.98) + ' ' + (h * 0.05) + ' Z" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.9"/>';
-    for (let i = 0; i < 5; i++) {
-      art += '<line x1="' + (w * 0.98 - i * 3) + '" y1="' + (h * 0.05 + i * 5) + '" x2="' + (w * 0.78 + i * 3) + '" y2="' + (h * 0.05 + i * 5) + '" stroke="#ffffff" stroke-width="1" opacity="0.6"/>';
-      art += '<line x1="' + (w * 0.98 - i * 3) + '" y1="' + (h * 0.25 - i * 5) + '" x2="' + (w * 0.78 + i * 3) + '" y2="' + (h * 0.25 - i * 5) + '" stroke="#ffffff" stroke-width="1" opacity="0.6"/>';
-    }
-    art += '<circle cx="' + bx + '" cy="' + by + '" r="' + r + '" fill="' + c2 + '"/>';
-    art += '<path d="M ' + (bx - r) + ' ' + by + ' Q ' + bx + ' ' + (by - r * 0.6) + ' ' + (bx + r) + ' ' + by + ' Q ' + bx + ' ' + (by + r * 0.6) + ' ' + (bx - r) + ' ' + by + '" fill="none" stroke="#1a1a1a" stroke-width="2"/>';
-    art += '<line x1="' + bx + '" y1="' + (by - r) + '" x2="' + bx + '" y2="' + (by + r) + '" stroke="#1a1a1a" stroke-width="2"/>';
-    art += '<line x1="' + (bx - r * 0.85) + '" y1="' + (by - r * 0.5) + '" x2="' + (bx + r * 0.85) + '" y2="' + (by + r * 0.5) + '" stroke="#1a1a1a" stroke-width="1.5" opacity="0.7"/>';
-    art += '<line x1="' + (bx - r * 0.85) + '" y1="' + (by + r * 0.5) + '" x2="' + (bx + r * 0.85) + '" y2="' + (by - r * 0.5) + '" stroke="#1a1a1a" stroke-width="1.5" opacity="0.7"/>';
-    art += '<path d="M ' + (bx - r * 1.4) + ' ' + by + ' Q ' + (bx - r * 1.6) + ' ' + (by - r * 0.4) + ' ' + (bx - r * 1.2) + ' ' + (by - r * 0.6) + '" fill="none" stroke="#ffffff" stroke-width="1.5" opacity="0.5"/>';
+    a += '<rect x="0" y="' + (h * 0.85) + '" width="' + w + '" height="' + (h * 0.15) + '" fill="#052e0a"/>';
+    a += '<ellipse cx="' + bx + '" cy="' + (by + r * 1.05) + '" rx="' + (r * 0.9) + '" ry="' + (r * 0.18) + '" fill="#000" opacity="0.5"/>';
+    a += '<line x1="' + (w * 0.85) + '" y1="' + (h * 0.15) + '" x2="' + (w * 0.9) + '" y2="' + (h * 0.55) + '" stroke="#ffffff" stroke-width="3" opacity="0.85"/>';
+    a += '<path d="M ' + (w * 0.92) + ' ' + (h * 0.05) + ' L ' + (w * 0.78) + ' ' + (h * 0.05) + ' L ' + (w * 0.78) + ' ' + (h * 0.25) + ' L ' + (w * 0.98) + ' ' + (h * 0.25) + ' L ' + (w * 0.98) + ' ' + (h * 0.05) + ' Z" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.9"/>';
+    a += '<circle cx="' + bx + '" cy="' + by + '" r="' + r + '" fill="' + c2 + '" ' + sh + '/>';
+    a += '<path d="M ' + (bx - r) + ' ' + by + ' Q ' + bx + ' ' + (by - r * 0.6) + ' ' + (bx + r) + ' ' + by + ' Q ' + bx + ' ' + (by + r * 0.6) + ' ' + (bx - r) + ' ' + by + '" fill="none" stroke="#1a1a1a" stroke-width="2"/>';
+    a += '<line x1="' + bx + '" y1="' + (by - r) + '" x2="' + bx + '" y2="' + (by + r) + '" stroke="#1a1a1a" stroke-width="2"/>';
+    a += '<line x1="' + (bx - r * 0.85) + '" y1="' + (by - r * 0.5) + '" x2="' + (bx + r * 0.85) + '" y2="' + (by + r * 0.5) + '" stroke="#1a1a1a" stroke-width="1.5" opacity="0.7"/>';
+    a += '<line x1="' + (bx - r * 0.85) + '" y1="' + (by + r * 0.5) + '" x2="' + (bx + r * 0.85) + '" y2="' + (by - r * 0.5) + '" stroke="#1a1a1a" stroke-width="1.5" opacity="0.7"/>';
+    a += '<ellipse cx="' + (bx - r * 0.35) + '" cy="' + (by - r * 0.5) + '" rx="' + (r * 0.25) + '" ry="' + (r * 0.15) + '" fill="#ffffff" opacity="0.35"/>';
   } else if (type === 'puzzle') {
-    const cols = 4, rows = 3;
-    const gw = w * 0.7, gh = h * 0.55;
-    const gx = (w - gw) / 2, gy = (h - gh) / 2;
-    const cw = gw / cols, ch = gh / rows;
+    const cols = 4, rows = 3, gw = w * 0.7, gh = h * 0.55;
+    const gx = (w - gw) / 2, gy = (h - gh) / 2, cw = gw / cols, ch = gh / rows;
     for (let r = 0; r < rows; r++) {
       for (let c = 0; c < cols; c++) {
         if (r === 1 && c === 1) continue;
         const colors = [c1, c2, c3, '#B6915E'];
         const color = colors[(r * cols + c) % colors.length];
-        art += '<rect x="' + (gx + c * cw + 1) + '" y="' + (gy + r * ch + 1) + '" width="' + (cw - 2) + '" height="' + (ch - 2) + '" fill="' + color + '" rx="3" opacity="0.9"/>';
-        art += '<rect x="' + (gx + c * cw + 1) + '" y="' + (gy + r * ch + 1) + '" width="' + (cw - 2) + '" height="' + (ch - 2) + '" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.3" rx="3"/>';
+        a += '<rect x="' + (gx + c * cw + 1) + '" y="' + (gy + r * ch + 1) + '" width="' + (cw - 2) + '" height="' + (ch - 2) + '" fill="' + color + '" rx="3" opacity="0.92" ' + sh + '/>';
+        a += '<rect x="' + (gx + c * cw + 1) + '" y="' + (gy + r * ch + 1) + '" width="' + (cw - 2) + '" height="' + ((ch - 2) * 0.5) + '" fill="#ffffff" opacity="0.12" rx="3"/>';
       }
     }
-    art += '<rect x="' + (gx + cw + 1) + '" y="' + (gy + ch + 1) + '" width="' + (cw - 2) + '" height="' + (ch - 2) + '" fill="#1a1a2a" stroke="#ffffff" stroke-width="2" stroke-dasharray="3 3" rx="3"/>';
-    art += '<text x="' + (gx + cw * 1.5) + '" y="' + (gy + ch * 1.5 + 5) + '" text-anchor="middle" font-size="16" fill="#6e7589" font-family="monospace">?</text>';
-    art += '<circle cx="' + (w * 0.85) + '" cy="' + (h * 0.25) + '" r="' + (h * 0.06) + '" fill="#e8c97a" opacity="0.9"/>';
-    art += '<text x="' + (w * 0.85) + '" y="' + (h * 0.25 + 5) + '" text-anchor="middle" font-size="14" fill="#3a1a05" font-weight="900">★</text>';
+    a += '<rect x="' + (gx + cw + 1) + '" y="' + (gy + ch + 1) + '" width="' + (cw - 2) + '" height="' + (ch - 2) + '" fill="#1a1a2a" stroke="#ffffff" stroke-width="2" stroke-dasharray="3 3" rx="3"/>';
+    a += '<circle cx="' + (w * 0.85) + '" cy="' + (h * 0.25) + '" r="' + (h * 0.06) + '" fill="#e8c97a" ' + bl + '/>';
+    a += '<circle cx="' + (w * 0.85) + '" cy="' + (h * 0.25) + '" r="' + (h * 0.06) + '" fill="#e8c97a"/>';
   } else if (type === 'tower') {
-    const baseY = h * 0.9;
-    const bw = w * 0.35, bh = h * 0.08;
-    const bx = (w - bw) / 2;
-    art += '<rect x="' + (bx - 10) + '" y="' + (baseY - 4) + '" width="' + (bw + 20) + '" height="6" fill="#1a1a2a"/>';
+    const baseY = h * 0.9, bw = w * 0.35, bh = h * 0.08, bx = (w - bw) / 2;
+    a += '<rect x="' + (bx - 10) + '" y="' + (baseY - 4) + '" width="' + (bw + 20) + '" height="6" fill="#1a1a2a"/>';
     for (let i = 0; i < 6; i++) {
       const c = [c1, c2, c3][i % 3];
-      const shift = (hashString('t' + i + hash) % 30) - 15;
-      art += '<rect x="' + (bx + shift) + '" y="' + (baseY - (i + 1) * bh - 4) + '" width="' + bw + '" height="' + (bh - 2) + '" fill="' + c + '" rx="2"/>';
-      art += '<rect x="' + (bx + shift) + '" y="' + (baseY - (i + 1) * bh - 4) + '" width="' + bw + '" height="' + (bh - 2) + '" fill="none" stroke="#ffffff" stroke-width="0.8" opacity="0.3" rx="2"/>';
+      const s = (hashString('t' + i + hash) % 30) - 15;
+      a += '<rect x="' + (bx + s) + '" y="' + (baseY - (i + 1) * bh - 4) + '" width="' + bw + '" height="' + (bh - 2) + '" fill="' + c + '" rx="2" ' + sh + '/>';
+      a += '<rect x="' + (bx + s) + '" y="' + (baseY - (i + 1) * bh - 4) + '" width="' + bw + '" height="' + ((bh - 2) * 0.35) + '" fill="#ffffff" opacity="0.18" rx="2"/>';
     }
-    art += '<rect x="' + (bx + 40) + '" y="' + (baseY - 7 * bh - 10) + '" width="' + bw + '" height="' + (bh - 2) + '" fill="#e8c97a" rx="2" transform="rotate(-12 ' + (bx + 40 + bw / 2) + ' ' + (baseY - 7 * bh - 10 + bh / 2) + ')"/>';
-    art += '<line x1="' + (bx + 40) + '" y1="' + (baseY - 7 * bh - 10) + '" x2="' + (bx + 20) + '" y2="' + (baseY - 7 * bh - 40) + '" stroke="#ffffff" stroke-width="1" stroke-dasharray="3 2" opacity="0.5"/>';
-    art += '<line x1="' + (bx + 40 + bw) + '" y1="' + (baseY - 7 * bh - 10) + '" x2="' + (bx + 60 + bw) + '" y2="' + (baseY - 7 * bh - 40) + '" stroke="#ffffff" stroke-width="1" stroke-dasharray="3 2" opacity="0.5"/>';
+    a += '<rect x="' + (bx + 40) + '" y="' + (baseY - 7 * bh - 10) + '" width="' + bw + '" height="' + (bh - 2) + '" fill="#e8c97a" rx="2" transform="rotate(-12 ' + (bx + 40 + bw / 2) + ' ' + (baseY - 7 * bh - 10 + bh / 2) + ')" ' + sh + '/>';
   } else if (type === 'racing') {
-    art += '<rect x="0" y="0" width="' + w + '" height="' + h + '" fill="#2a2a2a"/>';
-    const roadX = w * 0.15, roadW = w * 0.7;
-    art += '<rect x="' + roadX + '" y="0" width="' + roadW + '" height="' + h + '" fill="#3a3a3a"/>';
-    art += '<rect x="' + (roadX - 6) + '" y="0" width="6" height="' + h + '" fill="#1a1a1a"/>';
-    art += '<rect x="' + (roadX + roadW) + '" y="0" width="6" height="' + h + '" fill="#1a1a1a"/>';
+    a += '<rect x="0" y="0" width="' + w + '" height="' + h + '" fill="#2a2a2a"/>';
+    const rx = w * 0.15, rw = w * 0.7;
+    a += '<polygon points="' + (rx + 10) + ',0 ' + (rx + rw - 10) + ',0 ' + (rx + rw + 30) + ',' + h + ' ' + (rx - 30) + ',' + h + '" fill="#3a3a3a"/>';
+    a += '<polygon points="' + (rx + 10) + ',0 ' + (rx + rw - 10) + ',0 ' + (rx + rw + 30) + ',' + h + ' ' + (rx - 30) + ',' + h + '" fill="none" stroke="#1a1a1a" stroke-width="4"/>';
     for (let i = 0; i < 8; i++) {
-      const y = (i / 8) * h;
-      art += '<rect x="' + (w / 2 - 3) + '" y="' + y + '" width="6" height="' + (h * 0.08) + '" fill="#e8c97a"/>';
+      const y = (i / 8) * h, yw = 6 + (y / h) * 10;
+      a += '<rect x="' + (w / 2 - yw / 2) + '" y="' + y + '" width="' + yw + '" height="' + (h * 0.08) + '" fill="#e8c97a" opacity="0.9"/>';
     }
-    const cx1 = w * 0.35, cy1 = h * 0.7;
-    art += '<rect x="' + (cx1 - 24) + '" y="' + (cy1 - 40) + '" width="48" height="80" fill="' + c3 + '" rx="8"/>';
-    art += '<rect x="' + (cx1 - 18) + '" y="' + (cy1 - 30) + '" width="36" height="30" fill="#1a1a1a" rx="4"/>';
-    art += '<rect x="' + (cx1 - 22) + '" y="' + (cy1 + 15) + '" width="44" height="20" fill="#1a1a1a" rx="4"/>';
-    art += '<rect x="' + (cx1 - 22) + '" y="' + (cy1 - 40) + '" width="44" height="6" fill="#e8c97a"/>';
-    const cx2 = w * 0.65, cy2 = h * 0.35;
-    art += '<rect x="' + (cx2 - 24) + '" y="' + (cy2 - 40) + '" width="48" height="80" fill="#4ade80" rx="8"/>';
-    art += '<rect x="' + (cx2 - 18) + '" y="' + (cy2 - 30) + '" width="36" height="30" fill="#1a1a1a" rx="4"/>';
-    art += '<rect x="' + (cx2 - 22) + '" y="' + (cy2 + 15) + '" width="44" height="20" fill="#1a1a1a" rx="4"/>';
-    for (let i = 0; i < 5; i++) {
-      art += '<line x1="' + (cx1 - 30 - i * 4) + '" y1="' + (cy1 + 20 + i * 5) + '" x2="' + (cx1 - 60 - i * 8) + '" y2="' + (cy1 + 20 + i * 5) + '" stroke="#ffffff" stroke-width="1.5" opacity="' + (0.6 - i * 0.1) + '"/>';
-    }
+    const x1 = w * 0.35, y1 = h * 0.7;
+    a += '<rect x="' + (x1 - 24) + '" y="' + (y1 - 40) + '" width="48" height="80" fill="' + c3 + '" rx="8" ' + sh + '/>';
+    a += '<rect x="' + (x1 - 18) + '" y="' + (y1 - 30) + '" width="36" height="30" fill="#1a1a1a" rx="4"/>';
+    a += '<rect x="' + (x1 - 22) + '" y="' + (y1 + 15) + '" width="44" height="20" fill="#1a1a1a" rx="4"/>';
+    a += '<rect x="' + (x1 - 22) + '" y="' + (y1 - 40) + '" width="44" height="6" fill="#e8c97a"/>';
+    a += '<rect x="' + (x1 - 12) + '" y="' + (y1 - 26) + '" width="10" height="8" fill="#ffffff" opacity="0.3" rx="1"/>';
+    const x2 = w * 0.65, y2 = h * 0.35;
+    a += '<rect x="' + (x2 - 24) + '" y="' + (y2 - 40) + '" width="48" height="80" fill="#4ade80" rx="8" ' + sh + '/>';
+    a += '<rect x="' + (x2 - 18) + '" y="' + (y2 - 30) + '" width="36" height="30" fill="#1a1a1a" rx="4"/>';
+    a += '<rect x="' + (x2 - 22) + '" y="' + (y2 + 15) + '" width="44" height="20" fill="#1a1a1a" rx="4"/>';
   } else if (type === 'fighting') {
-    const groundY = h * 0.82;
-    art += '<rect x="0" y="' + groundY + '" width="' + w + '" height="' + (h - groundY) + '" fill="#2a1010"/>';
-    const p1x = w * 0.28;
-    art += '<circle cx="' + p1x + '" cy="' + (groundY - 60) + '" r="12" fill="' + c1 + '"/>';
-    art += '<rect x="' + (p1x - 10) + '" y="' + (groundY - 48) + '" width="20" height="34" fill="' + c1 + '" rx="3"/>';
-    art += '<rect x="' + (p1x - 8) + '" y="' + (groundY - 14) + '" width="6" height="16" fill="' + c1 + '"/>';
-    art += '<rect x="' + (p1x + 2) + '" y="' + (groundY - 14) + '" width="6" height="16" fill="' + c1 + '"/>';
-    art += '<rect x="' + (p1x + 10) + '" y="' + (groundY - 44) + '" width="18" height="6" fill="' + c1 + '" rx="2"/>';
-    const p2x = w * 0.72;
-    art += '<circle cx="' + p2x + '" cy="' + (groundY - 60) + '" r="12" fill="' + c3 + '"/>';
-    art += '<rect x="' + (p2x - 10) + '" y="' + (groundY - 48) + '" width="20" height="34" fill="' + c3 + '" rx="3"/>';
-    art += '<rect x="' + (p2x - 8) + '" y="' + (groundY - 14) + '" width="6" height="16" fill="' + c3 + '"/>';
-    art += '<rect x="' + (p2x + 2) + '" y="' + (groundY - 14) + '" width="6" height="16" fill="' + c3 + '"/>';
-    art += '<rect x="' + (p2x - 28) + '" y="' + (groundY - 44) + '" width="18" height="6" fill="' + c3 + '" rx="2"/>';
-    const mx = w * 0.5, my = groundY - 55;
+    const gy = h * 0.82;
+    a += '<rect x="0" y="' + gy + '" width="' + w + '" height="' + (h - gy) + '" fill="#2a1010"/>';
+    const x1 = w * 0.28;
+    a += '<ellipse cx="' + x1 + '" cy="' + (gy - 2) + '" rx="22" ry="4" fill="#000" opacity="0.55"/>';
+    a += '<circle cx="' + x1 + '" cy="' + (gy - 60) + '" r="12" fill="' + c1 + '" ' + sh + '/>';
+    a += '<rect x="' + (x1 - 10) + '" y="' + (gy - 48) + '" width="20" height="34" fill="' + c1 + '" rx="3"/>';
+    a += '<rect x="' + (x1 - 8) + '" y="' + (gy - 14) + '" width="6" height="16" fill="' + c1 + '"/>';
+    a += '<rect x="' + (x1 + 2) + '" y="' + (gy - 14) + '" width="6" height="16" fill="' + c1 + '"/>';
+    const x2 = w * 0.72;
+    a += '<ellipse cx="' + x2 + '" cy="' + (gy - 2) + '" rx="22" ry="4" fill="#000" opacity="0.55"/>';
+    a += '<circle cx="' + x2 + '" cy="' + (gy - 60) + '" r="12" fill="' + c3 + '" ' + sh + '/>';
+    a += '<rect x="' + (x2 - 10) + '" y="' + (gy - 48) + '" width="20" height="34" fill="' + c3 + '" rx="3"/>';
+    const mx = w * 0.5, my = gy - 55;
     for (let i = 0; i < 8; i++) {
-      const ang = (i / 8) * Math.PI * 2;
-      art += '<line x1="' + (mx + Math.cos(ang) * 8) + '" y1="' + (my + Math.sin(ang) * 8) + '" x2="' + (mx + Math.cos(ang) * 22) + '" y2="' + (my + Math.sin(ang) * 22) + '" stroke="#e8c97a" stroke-width="2.5" stroke-linecap="round"/>';
+      const an = (i / 8) * Math.PI * 2;
+      a += '<line x1="' + (mx + Math.cos(an) * 8) + '" y1="' + (my + Math.sin(an) * 8) + '" x2="' + (mx + Math.cos(an) * 22) + '" y2="' + (my + Math.sin(an) * 22) + '" stroke="#e8c97a" stroke-width="2.5" stroke-linecap="round" ' + bl + '/>';
     }
-    art += '<circle cx="' + mx + '" cy="' + my + '" r="6" fill="#e8c97a"/>';
-    art += '<text x="' + mx + '" y="' + (my + 4) + '" text-anchor="middle" font-size="10" fill="#3a1a05" font-weight="900">!</text>';
+    a += '<circle cx="' + mx + '" cy="' + my + '" r="7" fill="#e8c97a" ' + bl + '/>';
+    a += '<text x="' + mx + '" y="' + (my + 4) + '" text-anchor="middle" font-size="10" fill="#3a1a05" font-weight="900">!</text>';
   } else if (type === 'rpg') {
-    art += '<rect x="0" y="0" width="' + w + '" height="' + h + '" fill="#0a0a1a"/>';
-    for (let i = 0; i < 30; i++) {
-      const sx = hashString('r' + i + hash) % w;
-      const sy = hashString('s' + i + hash) % (h * 0.5);
-      art += '<circle cx="' + sx + '" cy="' + sy + '" r="0.8" fill="#a5d6ff" opacity="0.5"/>';
-    }
-    art += '<rect x="0" y="' + (h * 0.85) + '" width="' + w + '" height="' + (h * 0.15) + '" fill="#1a1a0f"/>';
+    a += '<rect x="0" y="0" width="' + w + '" height="' + h + '" fill="#0a0a1a"/>';
+    for (let i = 0; i < 25; i++) a += '<circle cx="' + (hashString('r' + i + hash) % w) + '" cy="' + (hashString('s' + i + hash) % (h * 0.5)) + '" r="0.9" fill="#a5d6ff" opacity="0.5"/>';
+    a += '<rect x="0" y="' + (h * 0.85) + '" width="' + w + '" height="' + (h * 0.15) + '" fill="#1a1a0f"/>';
     const hx = w * 0.35, hy = h * 0.55;
-    art += '<circle cx="' + hx + '" cy="' + (hy - 50) + '" r="14" fill="#e8c97a"/>';
-    art += '<rect x="' + (hx - 12) + '" y="' + (hy - 36) + '" width="24" height="40" fill="#B6915E" rx="3"/>';
-    art += '<rect x="' + (hx - 10) + '" y="' + (hy + 4) + '" width="8" height="22" fill="#821E23"/>';
-    art += '<rect x="' + (hx + 2) + '" y="' + (hy + 4) + '" width="8" height="22" fill="#821E23"/>';
-    art += '<rect x="' + (hx + 14) + '" y="' + (hy - 30) + '" width="4" height="50" fill="#e5e7eb" rx="1"/>';
-    art += '<rect x="' + (hx + 10) + '" y="' + (hy - 36) + '" width="12" height="10" fill="#e8c97a" rx="1"/>';
-    art += '<rect x="' + (hx + 12) + '" y="' + (hy - 4) + '" width="8" height="4" fill="#4a2a10"/>';
+    a += '<ellipse cx="' + hx + '" cy="' + (hy + 26) + '" rx="14" ry="3" fill="#000" opacity="0.6"/>';
+    a += '<circle cx="' + hx + '" cy="' + (hy - 50) + '" r="14" fill="#e8c97a" ' + sh + '/>';
+    a += '<rect x="' + (hx - 12) + '" y="' + (hy - 36) + '" width="24" height="40" fill="#B6915E" rx="3"/>';
+    a += '<rect x="' + (hx - 10) + '" y="' + (hy + 4) + '" width="8" height="22" fill="#821E23"/>';
+    a += '<rect x="' + (hx + 2) + '" y="' + (hy + 4) + '" width="8" height="22" fill="#821E23"/>';
+    a += '<rect x="' + (hx + 14) + '" y="' + (hy - 30) + '" width="4" height="50" fill="#e5e7eb"/>';
+    a += '<rect x="' + (hx + 10) + '" y="' + (hy - 36) + '" width="12" height="10" fill="#e8c97a"/>';
     const ex = w * 0.72, ey = h * 0.62;
-    art += '<circle cx="' + ex + '" cy="' + (ey - 40) + '" r="12" fill="#1a0a0a"/>';
-    art += '<circle cx="' + (ex - 4) + '" cy="' + (ey - 42) + '" r="2" fill="#b8323a"/>';
-    art += '<circle cx="' + (ex + 4) + '" cy="' + (ey - 42) + '" r="2" fill="#b8323a"/>';
-    art += '<rect x="' + (ex - 14) + '" y="' + (ey - 28) + '" width="28" height="36" fill="#2a1010" rx="3"/>';
-    art += '<rect x="' + (ex - 10) + '" y="' + (ey + 8) + '" width="8" height="18" fill="#1a0a0a"/>';
-    art += '<rect x="' + (ex + 2) + '" y="' + (ey + 8) + '" width="8" height="18" fill="#1a0a0a"/>';
-    art += '<rect x="' + (w * 0.15) + '" y="' + (h * 0.15) + '" width="' + (w * 0.2) + '" height="8" fill="#1a1a2a" rx="2"/>';
-    art += '<rect x="' + (w * 0.15) + '" y="' + (h * 0.15) + '" width="' + (w * 0.16) + '" height="8" fill="#4ade80" rx="2"/>';
-    art += '<rect x="' + (w * 0.15) + '" y="' + (h * 0.15 + 12) + '" width="' + (w * 0.2) + '" height="6" fill="#1a1a2a" rx="2"/>';
-    art += '<rect x="' + (w * 0.15) + '" y="' + (h * 0.15 + 12) + '" width="' + (w * 0.12) + '" height="6" fill="#B6915E" rx="2"/>';
-    art += '<rect x="' + (w * 0.65) + '" y="' + (h * 0.15) + '" width="' + (w * 0.2) + '" height="8" fill="#1a1a2a" rx="2"/>';
-    art += '<rect x="' + (w * 0.65) + '" y="' + (h * 0.15) + '" width="' + (w * 0.14) + '" height="8" fill="#b8323a" rx="2"/>';
+    a += '<ellipse cx="' + ex + '" cy="' + (ey + 8) + '" rx="16" ry="3" fill="#000" opacity="0.6"/>';
+    a += '<circle cx="' + ex + '" cy="' + (ey - 40) + '" r="12" fill="#1a0a0a" ' + sh + '/>';
+    a += '<circle cx="' + (ex - 4) + '" cy="' + (ey - 42) + '" r="2" fill="#b8323a"/>';
+    a += '<circle cx="' + (ex + 4) + '" cy="' + (ey - 42) + '" r="2" fill="#b8323a"/>';
+    a += '<rect x="' + (ex - 14) + '" y="' + (ey - 28) + '" width="28" height="36" fill="#2a1010" rx="3"/>';
+    a += '<rect x="' + (w * 0.15) + '" y="' + (h * 0.15) + '" width="' + (w * 0.2) + '" height="8" fill="#1a1a2a"/>';
+    a += '<rect x="' + (w * 0.15) + '" y="' + (h * 0.15) + '" width="' + (w * 0.16) + '" height="8" fill="#4ade80"/>';
+    a += '<rect x="' + (w * 0.15) + '" y="' + (h * 0.15 + 12) + '" width="' + (w * 0.2) + '" height="6" fill="#1a1a2a"/>';
+    a += '<rect x="' + (w * 0.15) + '" y="' + (h * 0.15 + 12) + '" width="' + (w * 0.12) + '" height="6" fill="#B6915E"/>';
+    a += '<rect x="' + (w * 0.65) + '" y="' + (h * 0.15) + '" width="' + (w * 0.2) + '" height="8" fill="#1a1a2a"/>';
+    a += '<rect x="' + (w * 0.65) + '" y="' + (h * 0.15) + '" width="' + (w * 0.14) + '" height="8" fill="#b8323a"/>';
   } else if (type === 'fishing') {
-    const surfY = h * 0.4;
-    art += '<rect x="0" y="0" width="' + w + '" height="' + surfY + '" fill="#0a1a2a"/>';
-    art += '<rect x="0" y="' + surfY + '" width="' + w + '" height="' + (h - surfY) + '" fill="#062a3a"/>';
-    for (let i = 0; i < 6; i++) {
-      const wy = surfY + i * 8;
-      art += '<path d="M 0 ' + wy + ' Q ' + (w * 0.25) + ' ' + (wy - 4) + ' ' + (w * 0.5) + ' ' + wy + ' T ' + w + ' ' + wy + '" fill="none" stroke="#B6915E" stroke-width="1" opacity="' + (0.5 - i * 0.06) + '"/>';
+    const sy = h * 0.4;
+    a += '<rect x="0" y="0" width="' + w + '" height="' + sy + '" fill="#0a1a2a"/>';
+    a += '<rect x="0" y="' + sy + '" width="' + w + '" height="' + (h - sy) + '" fill="#062a3a"/>';
+    for (let i = 0; i < 5; i++) {
+      const wy = sy + i * 8;
+      a += '<path d="M 0 ' + wy + ' Q ' + (w * 0.25) + ' ' + (wy - 4) + ' ' + (w * 0.5) + ' ' + wy + ' T ' + w + ' ' + wy + '" fill="none" stroke="#B6915E" stroke-width="1" opacity="' + (0.5 - i * 0.08) + '"/>';
     }
-    art += '<line x1="' + (w * 0.75) + '" y1="0" x2="' + (w * 0.75) + '" y2="' + (h * 0.55) + '" stroke="#ffffff" stroke-width="1" opacity="0.5"/>';
-    art += '<path d="M ' + (w * 0.75) + ' ' + (h * 0.55) + ' q 0 12 -4 18" fill="none" stroke="#ffffff" stroke-width="1.2" opacity="0.7"/>';
-    art += '<circle cx="' + (w * 0.73) + '" cy="' + (h * 0.72) + '" r="4" fill="none" stroke="#a5d6ff" stroke-width="1.5"/>';
+    a += '<line x1="' + (w * 0.75) + '" y1="0" x2="' + (w * 0.75) + '" y2="' + (h * 0.55) + '" stroke="#fff" stroke-width="1" opacity="0.5"/>';
     const fx = w * 0.3, fy = h * 0.68;
-    art += '<ellipse cx="' + fx + '" cy="' + fy + '" rx="34" ry="14" fill="#a5d6ff" opacity="0.85"/>';
-    art += '<polygon points="' + (fx + 34) + ',' + fy + ' ' + (fx + 52) + ',' + (fy - 10) + ' ' + (fx + 52) + ',' + (fy + 10) + '" fill="#a5d6ff" opacity="0.85"/>';
-    art += '<circle cx="' + (fx + 14) + '" cy="' + (fy - 3) + '" r="2.5" fill="#0a1a2a"/>';
-    art += '<path d="M ' + (fx + 8) + ' ' + (fy + 6) + ' q 4 -3 8 0" fill="none" stroke="#0a1a2a" stroke-width="1"/>';
-    art += '<circle cx="' + (fx - 8) + '" cy="' + (fy - 6) + '" r="5" fill="none" stroke="#a5d6ff" stroke-width="1.5"/>';
+    a += '<ellipse cx="' + fx + '" cy="' + fy + '" rx="34" ry="14" fill="#a5d6ff" opacity="0.85" ' + sh + '/>';
+    a += '<polygon points="' + (fx + 34) + ',' + fy + ' ' + (fx + 52) + ',' + (fy - 10) + ' ' + (fx + 52) + ',' + (fy + 10) + '" fill="#a5d6ff" opacity="0.85"/>';
+    a += '<circle cx="' + (fx + 14) + '" cy="' + (fy - 3) + '" r="2.5" fill="#0a1a2a"/>';
     const fx2 = w * 0.55, fy2 = h * 0.62;
-    art += '<ellipse cx="' + fx2 + '" cy="' + fy2 + '" rx="20" ry="9" fill="#4ade80" opacity="0.75"/>';
-    art += '<polygon points="' + (fx2 + 20) + ',' + fy2 + ' ' + (fx2 + 32) + ',' + (fy2 - 6) + ' ' + (fx2 + 32) + ',' + (fy2 + 6) + '" fill="#4ade80" opacity="0.75"/>';
-    art += '<circle cx="' + (fx2 + 8) + '" cy="' + (fy2 - 2) + '" r="1.6" fill="#0a1a2a"/>';
-    art += '<circle cx="' + (w * 0.85) + '" cy="' + (h * 0.2) + '" r="' + (h * 0.06) + '" fill="#e8c97a" opacity="0.9"/>';
-    art += '<line x1="' + (w * 0.85 - 8) + '" y1="' + (h * 0.18) + '" x2="' + (w * 0.85 + 8) + '" y2="' + (h * 0.18) + '" stroke="#3a1a05" stroke-width="2"/>';
-    art += '<line x1="' + (w * 0.85) + '" y1="' + (h * 0.16) + '" x2="' + (w * 0.85) + '" y2="' + (h * 0.24) + '" stroke="#3a1a05" stroke-width="2"/>';
+    a += '<ellipse cx="' + fx2 + '" cy="' + fy2 + '" rx="20" ry="9" fill="#4ade80" opacity="0.75"/>';
+    a += '<circle cx="' + (fx2 + 8) + '" cy="' + (fy2 - 2) + '" r="1.6" fill="#0a1a2a"/>';
+    a += '<circle cx="' + (w * 0.85) + '" cy="' + (h * 0.2) + '" r="' + (h * 0.06) + '" fill="#e8c97a" opacity="0.9"/>';
+    a += '<line x1="' + (w * 0.85 - 8) + '" y1="' + (h * 0.18) + '" x2="' + (w * 0.85 + 8) + '" y2="' + (h * 0.18) + '" stroke="#3a1a05" stroke-width="2"/>';
+    a += '<line x1="' + (w * 0.85) + '" y1="' + (h * 0.16) + '" x2="' + (w * 0.85) + '" y2="' + (h * 0.24) + '" stroke="#3a1a05" stroke-width="2"/>';
   } else if (type === 'farm') {
-    art += '<rect x="0" y="0" width="' + w + '" height="' + (h * 0.4) + '" fill="#B6915E" opacity="0.5"/>';
-    art += '<rect x="0" y="' + (h * 0.4) + '" width="' + w + '" height="' + (h * 0.6) + '" fill="#5a3a1a"/>';
-    const rowCount = 5;
-    for (let i = 0; i < rowCount; i++) {
-      const y = h * 0.45 + i * ((h * 0.5) / rowCount);
-      art += '<rect x="0" y="' + y + '" width="' + w + '" height="4" fill="#3a2a10"/>';
+    a += '<rect x="0" y="0" width="' + w + '" height="' + (h * 0.4) + '" fill="#B6915E" opacity="0.5"/>';
+    a += '<rect x="0" y="' + (h * 0.4) + '" width="' + w + '" height="' + (h * 0.6) + '" fill="#5a3a1a"/>';
+    for (let i = 0; i < 5; i++) {
+      const y = h * 0.45 + i * ((h * 0.5) / 5);
+      a += '<rect x="0" y="' + y + '" width="' + w + '" height="4" fill="#3a2a10"/>';
       for (let j = 0; j < 6; j++) {
         const px = w * 0.08 + j * (w * 0.16);
-        const plantColors = ['#4ade80', '#22c55e', '#a3e635'];
-        art += '<line x1="' + px + '" y1="' + (y + 2) + '" x2="' + px + '" y2="' + (y - 12) + '" stroke="#2a5a1a" stroke-width="2"/>';
-        art += '<ellipse cx="' + px + '" cy="' + (y - 14) + '" rx="7" ry="5" fill="' + plantColors[j % 3] + '"/>';
+        const pc = ['#4ade80', '#22c55e', '#a3e635'][j % 3];
+        a += '<line x1="' + px + '" y1="' + (y + 2) + '" x2="' + px + '" y2="' + (y - 12) + '" stroke="#2a5a1a" stroke-width="2"/>';
+        a += '<ellipse cx="' + px + '" cy="' + (y - 14) + '" rx="7" ry="5" fill="' + pc + '"/>';
       }
     }
     const bx = w * 0.78, by = h * 0.25;
-    art += '<rect x="' + (bx - 30) + '" y="' + by + '" width="60" height="40" fill="#8b3a1a"/>';
-    art += '<polygon points="' + (bx - 36) + ',' + by + ' ' + (bx + 36) + ',' + by + ' ' + bx + ',' + (by - 22) + '" fill="#a52a1a"/>';
-    art += '<rect x="' + (bx - 8) + '" y="' + (by + 16) + '" width="16" height="24" fill="#3a1a0a"/>';
-    art += '<line x1="' + (bx - 20) + '" y1="' + (by + 10) + '" x2="' + (bx - 8) + '" y2="' + (by + 10) + '" stroke="#ffffff" stroke-width="1.5"/>';
-    art += '<line x1="' + (bx - 20) + '" y1="' + (by + 10) + '" x2="' + (bx - 14) + '" y2="' + (by + 4) + '" stroke="#ffffff" stroke-width="1.5"/>';
-    art += '<line x1="' + (bx - 20) + '" y1="' + (by + 10) + '" x2="' + (bx - 14) + '" y2="' + (by + 16) + '" stroke="#ffffff" stroke-width="1.5"/>';
+    a += '<rect x="' + (bx - 30) + '" y="' + by + '" width="60" height="40" fill="#8b3a1a" ' + sh + '/>';
+    a += '<polygon points="' + (bx - 36) + ',' + by + ' ' + (bx + 36) + ',' + by + ' ' + bx + ',' + (by - 22) + '" fill="#a52a1a"/>';
+    a += '<rect x="' + (bx - 8) + '" y="' + (by + 16) + '" width="16" height="24" fill="#3a1a0a"/>';
   } else if (type === 'card') {
     const cx = w * 0.5, cy = h * 0.55;
-    const cw = 60, ch = 84;
     const suits = ['♠', '♥', '♦', '♣'];
-    const offsets = [
-      { x: -30, y: -10, rot: -12, color: '#1a1a2a', symbol: '#4ade80' },
-      { x: 0, y: 0, rot: 0, color: '#ffffff', symbol: '#b8323a' },
-      { x: 30, y: -10, rot: 12, color: '#1a1a2a', symbol: '#b8323a' }
+    const offs = [
+      { x: -30, y: -10, rot: -12, color: '#1a1a2a', sym: '#4ade80' },
+      { x: 0, y: 0, rot: 0, color: '#ffffff', sym: '#b8323a' },
+      { x: 30, y: -10, rot: 12, color: '#1a1a2a', sym: '#b8323a' }
     ];
-    offsets.forEach((o, i) => {
-      art += '<g transform="translate(' + (cx + o.x) + ' ' + (cy + o.y) + ') rotate(' + o.rot + ')">';
-      art += '<rect x="' + (-cw / 2) + '" y="' + (-ch / 2) + '" width="' + cw + '" height="' + ch + '" rx="6" fill="' + o.color + '" stroke="#0a0a1a" stroke-width="1.5"/>';
-      if (o.color === '#ffffff') art += '<rect x="' + (-cw / 2 + 3) + '" y="' + (-ch / 2 + 3) + '" width="' + (cw - 6) + '" height="' + (ch - 6) + '" rx="4" fill="none" stroke="#e5e7eb" stroke-width="1"/>';
-      art += '<text x="' + (-cw / 2 + 8) + '" y="' + (-ch / 2 + 18) + '" font-size="14" font-weight="900" fill="' + o.symbol + '">A</text>';
-      art += '<text x="' + (-cw / 2 + 8) + '" y="' + (-ch / 2 + 32) + '" font-size="12" fill="' + o.symbol + '">' + suits[i % 4] + '</text>';
-      art += '<text x="' + (cw / 2 - 8) + '" y="' + (ch / 2 - 8) + '" text-anchor="end" font-size="12" fill="' + o.symbol + '">' + suits[i % 4] + '</text>';
-      art += '<text x="0" y="6" text-anchor="middle" font-size="26" fill="' + o.symbol + '">' + suits[i % 4] + '</text>';
-      art += '</g>';
+    offs.forEach((o, i) => {
+      a += '<g transform="translate(' + (cx + o.x) + ' ' + (cy + o.y) + ') rotate(' + o.rot + ')">';
+      a += '<rect x="-30" y="-42" width="60" height="84" rx="6" fill="' + o.color + '" stroke="#0a0a1a" stroke-width="1.5" ' + sh + '/>';
+      a += '<text x="-22" y="-24" font-size="14" font-weight="900" fill="' + o.sym + '">A</text>';
+      a += '<text x="0" y="6" text-anchor="middle" font-size="26" fill="' + o.sym + '">' + suits[i % 4] + '</text>';
+      a += '</g>';
     });
-    art += '<circle cx="' + (w * 0.15) + '" cy="' + (h * 0.2) + '" r="' + (h * 0.07) + '" fill="#e8c97a" opacity="0.9"/>';
-    art += '<text x="' + (w * 0.15) + '" y="' + (h * 0.2 + 5) + '" text-anchor="middle" font-size="14" fill="#3a1a05" font-weight="900">★</text>';
+    a += '<circle cx="' + (w * 0.15) + '" cy="' + (h * 0.2) + '" r="' + (h * 0.07) + '" fill="#e8c97a" ' + bl + '/>';
+    a += '<circle cx="' + (w * 0.15) + '" cy="' + (h * 0.2) + '" r="' + (h * 0.07) + '" fill="#e8c97a"/>';
   } else if (type === 'platformer') {
-    const groundY = h * 0.8;
-    art += '<rect x="0" y="' + groundY + '" width="' + w + '" height="' + (h - groundY) + '" fill="' + c3 + '"/>';
-    art += '<rect x="' + (w * 0.55) + '" y="' + (groundY - 30) + '" width="60" height="12" fill="' + c3 + '"/>';
-    art += '<rect x="' + (w * 0.15) + '" y="' + (groundY - 60) + '" width="50" height="12" fill="' + c3 + '"/>';
+    const gy = h * 0.8;
+    a += '<rect x="0" y="' + gy + '" width="' + w + '" height="' + (h - gy) + '" fill="' + c3 + '"/>';
+    a += '<rect x="' + (w * 0.55) + '" y="' + (gy - 30) + '" width="60" height="12" fill="' + c3 + '"/>';
+    a += '<rect x="' + (w * 0.15) + '" y="' + (gy - 60) + '" width="50" height="12" fill="' + c3 + '"/>';
     const px = w * 0.3 + (hashString('p' + hash) % 40);
-    art += '<rect x="' + px + '" y="' + (groundY - 26) + '" width="18" height="22" fill="' + c1 + '" rx="2"/>';
-    art += '<rect x="' + (px + 5) + '" y="' + (groundY - 32) + '" width="8" height="8" fill="#fdd" rx="1"/>';
-    const coins = [[0.6, 0.35], [0.72, 0.28], [0.85, 0.35]];
-    for (const [cx, cy] of coins) {
-      art += '<circle cx="' + (w * cx) + '" cy="' + (h * cy) + '" r="6" fill="' + c2 + '"/>';
-      art += '<circle cx="' + (w * cx) + '" cy="' + (h * cy) + '" r="3" fill="#fff" opacity="0.6"/>';
-    }
+    a += '<ellipse cx="' + (px + 9) + '" cy="' + (gy - 2) + '" rx="12" ry="3" fill="#000" opacity="0.55"/>';
+    a += '<rect x="' + px + '" y="' + (gy - 26) + '" width="18" height="22" fill="' + c1 + '" rx="2" ' + sh + '/>';
+    a += '<rect x="' + (px + 5) + '" y="' + (gy - 32) + '" width="8" height="8" fill="#fdd"/>';
+    [[0.6, 0.35], [0.72, 0.28], [0.85, 0.35]].forEach(([cx, cy]) => {
+      a += '<circle cx="' + (w * cx) + '" cy="' + (h * cy) + '" r="10" fill="' + c2 + '" opacity="0.3" ' + bl + '/>';
+      a += '<circle cx="' + (w * cx) + '" cy="' + (h * cy) + '" r="6" fill="' + c2 + '"/>';
+    });
   } else if (type === 'runner') {
-    art += '<rect x="0" y="' + (h * 0.85) + '" width="' + w + '" height="' + (h * 0.15) + '" fill="' + c2 + '"/>';
-    for (let i = 0; i < 6; i++) {
-      art += '<rect x="' + (i * 55) + '" y="' + (h * 0.5) + '" width="40" height="20" fill="' + c1 + '" opacity="' + (0.3 + i * 0.1) + '"/>';
-    }
-    art += '<rect x="' + (w * 0.25) + '" y="' + (h * 0.72) + '" width="20" height="24" fill="' + c1 + '" rx="2"/>';
-    art += '<rect x="' + (w * 0.7) + '" y="' + (h * 0.68) + '" width="24" height="32" fill="' + c2 + '" rx="2"/>';
+    a += '<rect x="0" y="' + (h * 0.85) + '" width="' + w + '" height="' + (h * 0.15) + '" fill="' + c2 + '"/>';
+    for (let i = 0; i < 6; i++) a += '<rect x="' + (i * 55) + '" y="' + (h * 0.5) + '" width="40" height="20" fill="' + c1 + '" opacity="' + (0.3 + i * 0.1) + '"/>';
+    a += '<rect x="' + (w * 0.25) + '" y="' + (h * 0.72) + '" width="20" height="24" fill="' + c1 + '" rx="2" ' + sh + '/>';
+    a += '<rect x="' + (w * 0.7) + '" y="' + (h * 0.68) + '" width="24" height="32" fill="' + c2 + '" rx="2" ' + sh + '/>';
   } else if (type === 'shooter') {
-    for (let i = 0; i < 30; i++) {
-      const sx = (hashString('s' + i + hash) % w);
-      const sy = (hashString('y' + i + hash) % h);
-      const sr = 1 + (hashString('r' + i) % 2);
-      art += '<circle cx="' + sx + '" cy="' + sy + '" r="' + sr + '" fill="#fff" opacity="0.7"/>';
-    }
-    art += '<rect x="' + (w * 0.45) + '" y="' + (h * 0.75) + '" width="30" height="30" fill="' + c1 + '" rx="3"/>';
-    art += '<rect x="' + (w * 0.5) + '" y="' + (h * 0.55) + '" width="6" height="18" fill="' + c2 + '"/>';
-    art += '<rect x="' + (w * 0.25) + '" y="' + (h * 0.25) + '" width="26" height="26" fill="' + c3 + '" rx="3"/>';
-    art += '<rect x="' + (w * 0.7) + '" y="' + (h * 0.2) + '" width="26" height="26" fill="' + c3 + '" rx="3"/>';
+    for (let i = 0; i < 30; i++) a += '<circle cx="' + (hashString('s' + i + hash) % w) + '" cy="' + (hashString('y' + i + hash) % h) + '" r="' + (1 + (hashString('r' + i) % 2)) + '" fill="#fff" opacity="0.7"/>';
+    a += '<rect x="' + (w * 0.45) + '" y="' + (h * 0.75) + '" width="30" height="30" fill="' + c1 + '" rx="3" ' + sh + '/>';
+    a += '<rect x="' + (w * 0.5) + '" y="' + (h * 0.55) + '" width="6" height="18" fill="' + c2 + '"/>';
+    a += '<rect x="' + (w * 0.25) + '" y="' + (h * 0.25) + '" width="26" height="26" fill="' + c3 + '" rx="3" ' + sh + '/>';
+    a += '<rect x="' + (w * 0.7) + '" y="' + (h * 0.2) + '" width="26" height="26" fill="' + c3 + '" rx="3" ' + sh + '/>';
   } else if (type === 'snake') {
     const cell = 24;
-    for (let i = 0; i < w / cell; i++) {
-      for (let j = 0; j < h / cell; j++) {
-        art += '<rect x="' + (i * cell) + '" y="' + (j * cell) + '" width="' + (cell - 1) + '" height="' + (cell - 1) + '" fill="#0a1a14" opacity="0.3"/>';
-      }
-    }
-    const path = [[3, 8], [4, 8], [5, 8], [5, 7], [5, 6], [6, 6], [7, 6], [7, 5]];
-    path.forEach((seg, i) => {
-      art += '<rect x="' + (seg[0] * cell + 1) + '" y="' + (seg[1] * cell + 1) + '" width="' + (cell - 2) + '" height="' + (cell - 2) + '" fill="' + (i === 0 ? c2 : c1) + '" rx="3"/>';
+    for (let i = 0; i < w / cell; i++) for (let j = 0; j < h / cell; j++) a += '<rect x="' + (i * cell) + '" y="' + (j * cell) + '" width="' + (cell - 1) + '" height="' + (cell - 1) + '" fill="#0a1a14" opacity="0.3"/>';
+    [[3, 8], [4, 8], [5, 8], [5, 7], [5, 6], [6, 6], [7, 6], [7, 5]].forEach((seg, i) => {
+      a += '<rect x="' + (seg[0] * cell + 1) + '" y="' + (seg[1] * cell + 1) + '" width="' + (cell - 2) + '" height="' + (cell - 2) + '" fill="' + (i === 0 ? c2 : c1) + '" rx="3" ' + sh + '/>';
     });
-    art += '<circle cx="' + (10 * cell + cell / 2) + '" cy="' + (6 * cell + cell / 2) + '" r="6" fill="' + c3 + '"/>';
+    a += '<circle cx="' + (10 * cell + cell / 2) + '" cy="' + (6 * cell + cell / 2) + '" r="6" fill="' + c3 + '" ' + bl + '/>';
   } else if (type === 'breakout') {
     const bw = 30, bh = 10, rows = 4, cols = Math.floor(w / bw) - 1;
-    for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < cols; c++) {
-        const color = r < 2 ? c3 : c1;
-        art += '<rect x="' + (15 + c * bw) + '" y="' + (30 + r * (bh + 4)) + '" width="' + (bw - 4) + '" height="' + bh + '" fill="' + color + '" rx="2"/>';
-      }
-    }
-    art += '<rect x="' + (w * 0.4) + '" y="' + (h - 30) + '" width="60" height="10" fill="' + c1 + '" rx="5"/>';
-    art += '<circle cx="' + (w * 0.5) + '" cy="' + (h - 55) + '" r="7" fill="#fff"/>';
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) a += '<rect x="' + (15 + c * bw) + '" y="' + (30 + r * (bh + 4)) + '" width="' + (bw - 4) + '" height="' + bh + '" fill="' + (r < 2 ? c3 : c1) + '" rx="2" ' + sh + '/>';
+    a += '<rect x="' + (w * 0.4) + '" y="' + (h - 30) + '" width="60" height="10" fill="' + c1 + '" rx="5" ' + sh + '/>';
+    a += '<circle cx="' + (w * 0.5) + '" cy="' + (h - 55) + '" r="7" fill="#fff" ' + bl + '/>';
   } else if (type === 'flappy') {
-    art += '<rect x="' + (w * 0.4) + '" y="0" width="40" height="' + (h * 0.35) + '" fill="' + c2 + '" rx="4"/>';
-    art += '<rect x="' + (w * 0.4) + '" y="' + (h * 0.6) + '" width="40" height="' + (h * 0.4) + '" fill="' + c2 + '" rx="4"/>';
-    art += '<circle cx="' + (w * 0.25) + '" cy="' + (h * 0.45) + '" r="14" fill="' + c1 + '"/>';
-    art += '<circle cx="' + (w * 0.22) + '" cy="' + (h * 0.42) + '" r="4" fill="#fff"/>';
-    art += '<circle cx="' + (w * 0.22) + '" cy="' + (h * 0.42) + '" r="2" fill="#000"/>';
+    a += '<rect x="' + (w * 0.4) + '" y="0" width="40" height="' + (h * 0.35) + '" fill="' + c2 + '" rx="4" ' + sh + '/>';
+    a += '<rect x="' + (w * 0.4) + '" y="' + (h * 0.6) + '" width="40" height="' + (h * 0.4) + '" fill="' + c2 + '" rx="4" ' + sh + '/>';
+    a += '<circle cx="' + (w * 0.25) + '" cy="' + (h * 0.45) + '" r="14" fill="' + c1 + '" ' + sh + '/>';
+    a += '<circle cx="' + (w * 0.22) + '" cy="' + (h * 0.42) + '" r="4" fill="#fff"/>';
+    a += '<circle cx="' + (w * 0.22) + '" cy="' + (h * 0.42) + '" r="2" fill="#000"/>';
   } else if (type === 'catch') {
-    art += '<rect x="' + (w * 0.35) + '" y="' + (h - 40) + '" width="80" height="20" fill="' + c1 + '" rx="4"/>';
-    const fruits = [[0.3, 0.2], [0.5, 0.35], [0.7, 0.25], [0.4, 0.5]];
-    for (const [fx, fy] of fruits) {
-      art += '<circle cx="' + (w * fx) + '" cy="' + (h * fy) + '" r="10" fill="' + c2 + '"/>';
-    }
-    art += '<circle cx="' + (w * 0.65) + '" cy="' + (h * 0.55) + '" r="8" fill="' + c3 + '"/>';
+    a += '<rect x="' + (w * 0.35) + '" y="' + (h - 40) + '" width="80" height="20" fill="' + c1 + '" rx="4" ' + sh + '/>';
+    [[0.3, 0.2], [0.5, 0.35], [0.7, 0.25], [0.4, 0.5]].forEach(([fx, fy]) => {
+      a += '<circle cx="' + (w * fx) + '" cy="' + (h * fy) + '" r="10" fill="' + c2 + '" ' + sh + '/>';
+    });
   } else if (type === 'tank') {
-    art += '<rect x="0" y="' + (h * 0.85) + '" width="' + w + '" height="' + (h * 0.15) + '" fill="#3a2a1a"/>';
-    art += '<rect x="' + (w * 0.2) + '" y="' + (h * 0.7) + '" width="60" height="30" fill="' + c1 + '" rx="4"/>';
-    art += '<rect x="' + (w * 0.22) + '" y="' + (h * 0.64) + '" width="30" height="10" fill="' + c1 + '" rx="2"/>';
-    art += '<rect x="' + (w * 0.38) + '" y="' + (h * 0.65) + '" width="30" height="6" fill="' + c2 + '"/>';
-    art += '<rect x="' + (w * 0.68) + '" y="' + (h * 0.72) + '" width="50" height="25" fill="' + c3 + '" rx="4"/>';
-    art += '<circle cx="' + (w * 0.3) + '" cy="' + (h * 0.88) + '" r="6" fill="#1a1a1a"/>';
-    art += '<circle cx="' + (w * 0.45) + '" cy="' + (h * 0.88) + '" r="6" fill="#1a1a1a"/>';
+    a += '<rect x="0" y="' + (h * 0.85) + '" width="' + w + '" height="' + (h * 0.15) + '" fill="#3a2a1a"/>';
+    a += '<rect x="' + (w * 0.2) + '" y="' + (h * 0.7) + '" width="60" height="30" fill="' + c1 + '" rx="4" ' + sh + '/>';
+    a += '<rect x="' + (w * 0.22) + '" y="' + (h * 0.64) + '" width="30" height="10" fill="' + c1 + '" rx="2"/>';
+    a += '<rect x="' + (w * 0.38) + '" y="' + (h * 0.65) + '" width="30" height="6" fill="' + c2 + '"/>';
+    a += '<rect x="' + (w * 0.68) + '" y="' + (h * 0.72) + '" width="50" height="25" fill="' + c3 + '" rx="4" ' + sh + '/>';
   } else if (type === 'soccer') {
-    art += '<rect x="0" y="0" width="' + w + '" height="' + h + '" fill="#0a3d0a"/>';
-    art += '<line x1="0" y1="' + (h / 2) + '" x2="' + w + '" y2="' + (h / 2) + '" stroke="#ffffff" stroke-width="2" opacity="0.4"/>';
-    art += '<circle cx="' + (w / 2) + '" cy="' + (h / 2) + '" r="40" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.4"/>';
-    art += '<rect x="0" y="' + (h * 0.35) + '" width="30" height="' + (h * 0.3) + '" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.4"/>';
-    art += '<rect x="' + (w - 30) + '" y="' + (h * 0.35) + '" width="30" height="' + (h * 0.3) + '" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.4"/>';
-    art += '<circle cx="' + (w * 0.45) + '" cy="' + (h * 0.6) + '" r="10" fill="#ffffff"/>';
-    art += '<circle cx="' + (w * 0.6) + '" cy="' + (h * 0.4) + '" r="8" fill="' + c3 + '"/>';
+    a += '<rect x="0" y="0" width="' + w + '" height="' + h + '" fill="#0a3d0a"/>';
+    a += '<line x1="0" y1="' + (h / 2) + '" x2="' + w + '" y2="' + (h / 2) + '" stroke="#ffffff" stroke-width="2" opacity="0.4"/>';
+    a += '<circle cx="' + (w / 2) + '" cy="' + (h / 2) + '" r="40" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.4"/>';
+    a += '<circle cx="' + (w * 0.45) + '" cy="' + (h * 0.6) + '" r="10" fill="#ffffff" ' + sh + '/>';
+    a += '<circle cx="' + (w * 0.6) + '" cy="' + (h * 0.4) + '" r="8" fill="' + c3 + '" ' + sh + '/>';
   } else if (type === 'clicker') {
-    art += '<circle cx="' + (w * 0.5) + '" cy="' + (h * 0.5) + '" r="' + (h * 0.25) + '" fill="' + c1 + '" opacity="0.9"/>';
-    art += '<circle cx="' + (w * 0.5) + '" cy="' + (h * 0.5) + '" r="' + (h * 0.25) + '" fill="none" stroke="' + c2 + '" stroke-width="3"/>';
-    art += '<text x="' + (w * 0.5) + '" y="' + (h * 0.55) + '" text-anchor="middle" font-size="28" fill="#3a1a05" font-weight="900">+1</text>';
+    a += '<circle cx="' + (w * 0.5) + '" cy="' + (h * 0.5) + '" r="' + (h * 0.25) + '" fill="' + c1 + '" opacity="0.9" ' + sh + '/>';
+    a += '<circle cx="' + (w * 0.5) + '" cy="' + (h * 0.5) + '" r="' + (h * 0.25) + '" fill="none" stroke="' + c2 + '" stroke-width="3"/>';
+    a += '<text x="' + (w * 0.5) + '" y="' + (h * 0.55) + '" text-anchor="middle" font-size="28" fill="#3a1a05" font-weight="900">+1</text>';
     for (let i = 0; i < 8; i++) {
-      const ang = (i / 8) * Math.PI * 2;
-      const r = h * 0.32;
-      art += '<circle cx="' + (w * 0.5 + Math.cos(ang) * r) + '" cy="' + (h * 0.5 + Math.sin(ang) * r) + '" r="4" fill="' + c3 + '" opacity="0.7"/>';
+      const an = (i / 8) * Math.PI * 2, r = h * 0.32;
+      a += '<circle cx="' + (w * 0.5 + Math.cos(an) * r) + '" cy="' + (h * 0.5 + Math.sin(an) * r) + '" r="4" fill="' + c3 + '" opacity="0.7"/>';
     }
   } else {
-    art += '<rect x="' + (w * 0.1) + '" y="' + (h * 0.7) + '" width="' + (w * 0.8) + '" height="' + (h * 0.2) + '" fill="' + c1 + '" rx="4"/>';
-    art += '<circle cx="' + (w * 0.5) + '" cy="' + (h * 0.35) + '" r="' + (h * 0.12) + '" fill="' + c2 + '"/>';
-    art += '<text x="' + (w * 0.5) + '" y="' + (h * 0.4) + '" text-anchor="middle" font-size="18" fill="' + c3 + '">🎮</text>';
+    a += '<rect x="' + (w * 0.1) + '" y="' + (h * 0.7) + '" width="' + (w * 0.8) + '" height="' + (h * 0.2) + '" fill="' + c1 + '" rx="4" ' + sh + '/>';
+    a += '<circle cx="' + (w * 0.5) + '" cy="' + (h * 0.35) + '" r="' + (h * 0.12) + '" fill="' + c2 + '" ' + sh + '/>';
   }
-  return art;
+  return a;
 }
 
 function escapeHtml(s) {
@@ -1959,28 +1632,22 @@ function openSheet(game, isOffline) {
   currentSheetIsOffline = !!isOffline;
   sheetHero.innerHTML = thumbSVG(game, false);
   sheetTitle.textContent = game.title || 'Untitled';
-
   const profile = game.author_id ? profileMapGlobal[game.author_id] : null;
   const creator = profile && profile.username ? '@' + profile.username : '@' + (game.author_name || 'anonymous').split('@')[0];
   const creatorUrl = profile && profile.username ? '/u/?u=' + encodeURIComponent(profile.username) : '#';
   const isWinner = game.id === weeklyWinnerId;
-
   sheetMeta.innerHTML = '<a href="' + creatorUrl + '" class="creator">' + escapeHtml(creator) + '</a>' + (isWinner ? '<span class="dot"></span><span style="color:#e8c97a;font-weight:600">🏆 Game of the Week</span>' : '');
-
   const desc = (game.description || '').trim();
   sheetDesc.textContent = desc || 'No description provided.';
   sheetDesc.classList.toggle('empty', !desc);
-
   const likes = likeCountMapGlobal[game.id] || 0;
   sheetStats.innerHTML = '<div class="stat-pill">♥ <strong>' + likes + '</strong> likes</div><div class="stat-pill">🎮 <strong>' + (game.slug ? 'Playable' : 'Preview') + '</strong></div>';
   sheetPlay.href = game.slug ? ('/arcade/game.html?slug=' + encodeURIComponent(game.slug)) : '#';
-
   sheetRemove.style.display = currentSheetIsOffline ? 'block' : 'none';
   sheetRemove.onclick = () => {
     if (!currentSheetIsOffline || !game.slug) return;
     if (confirm('Remove this game from offline storage?')) { removeOfflineGame(game.slug); closeSheet(); render(); }
   };
-
   sheetBackdrop.classList.add('open');
   sheet.classList.add('open');
   document.body.style.overflow = 'hidden';
