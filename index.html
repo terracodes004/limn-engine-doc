@@ -10,12 +10,18 @@
 <style>
   :root {
     --garnet: #821E23;
+    --garnet-bright: #b8323a;
     --forest: #133329;
+    --forest-light: #1e4a3a;
     --brass: #B6915E;
+    --brass-light: #d4bc8a;
+    --brass-bright: #e8c97a;
     --ecru: #F1EEE8;
+    --champagne: #e8ddd0;
+    --warm-frost: rgba(232, 221, 208, 0.72);
+    --warm-dim: rgba(232, 221, 208, 0.32);
     --night: #060e0b;
-    --frost: rgba(241, 238, 232, 0.55);
-    --frost-dim: rgba(241, 238, 232, 0.18);
+    --frost-dim: rgba(232, 221, 208, 0.18);
   }
 
   * { box-sizing: border-box; }
@@ -24,7 +30,7 @@
   body {
     margin: 0;
     font-family: 'Inter', system-ui, sans-serif;
-    color: var(--ecru);
+    color: var(--champagne);
     background: var(--night);
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
@@ -36,6 +42,8 @@
   #three-canvas {
     position: fixed;
     inset: 0;
+    width: 100vw;
+    height: 100vh;
     z-index: 0;
     pointer-events: none;
     opacity: 0;
@@ -70,22 +78,23 @@
     font-family: 'Fraunces', Georgia, serif; font-weight: 300;
     font-size: clamp(2.4rem, 5.5vw, 3.6rem); letter-spacing: 0.01em;
     margin: 16px 0 6px;
-    background: linear-gradient(180deg, var(--ecru) 15%, #d4cbb8 55%, var(--brass) 100%);
+    background: linear-gradient(180deg, var(--ecru) 10%, var(--brass-light) 45%, var(--garnet-bright) 90%);
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
 
   .hero-text {
-    color: var(--frost) !important; font-weight: 300; font-size: 1rem;
+    color: var(--warm-frost) !important; font-weight: 300; font-size: 1rem;
     max-width: 520px; margin: 0 auto 6px;
   }
 
   .xmas-message {
     max-width: 520px; margin: 18px auto 4px; padding: 16px 24px;
     text-align: center; font-family: 'Fraunces', Georgia, serif;
-    font-weight: 300; font-size: 1.05rem; line-height: 1.7; color: var(--ecru);
-    background: rgba(19, 51, 41, 0.35);
+    font-weight: 300; font-size: 1.05rem; line-height: 1.7; color: var(--champagne);
+    background: linear-gradient(180deg, rgba(30, 74, 58, 0.45), rgba(19, 51, 41, 0.35));
     backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-    border-radius: 18px; border: 1px solid rgba(182, 145, 94, 0.25);
+    border-radius: 18px; border: 1px solid rgba(212, 188, 138, 0.35);
+    box-shadow: inset 0 0 40px rgba(182, 145, 94, 0.08), 0 8px 32px rgba(0, 0, 0, 0.4);
     position: relative; opacity: 0; transform: translateY(12px);
     animation: messageReveal 1.6s cubic-bezier(0.22, 1, 0.36, 1) 1.2s forwards;
   }
@@ -97,7 +106,7 @@
 
   .xmas-message .signature {
     display: block; margin-top: 8px; font-size: 0.85rem;
-    font-style: italic; color: var(--brass); opacity: 0.85;
+    font-style: italic; color: var(--brass-bright); opacity: 0.85;
   }
 
   @keyframes messageReveal { to { opacity: 1; transform: translateY(0); } }
@@ -125,7 +134,7 @@
   }
 
   .btn-primary.cta-slide { color: var(--night); background: linear-gradient(135deg, #d4bc8a, var(--brass) 60%, #a07d4a); }
-  .btn-secondary.cta-slide { color: var(--ecru); background: transparent; }
+  .btn-secondary.cta-slide { color: var(--champagne); background: transparent; }
 
   .cta-dots { display: flex; justify-content: center; gap: 7px; margin-top: 14px; }
 
@@ -133,7 +142,7 @@
     width: 5px; height: 5px; border-radius: 50%; background: var(--frost-dim);
     border: none; padding: 0; cursor: pointer; transition: all 0.4s ease;
   }
-  .cta-dot.active { width: 18px; border-radius: 3px; background: var(--garnet); box-shadow: 0 0 10px rgba(130, 30, 35, 0.5); }
+  .cta-dot.active { width: 18px; border-radius: 3px; background: var(--garnet-bright); box-shadow: 0 0 10px rgba(184, 50, 58, 0.6); }
 
   nav { margin: 8px auto 0; max-width: 900px; padding: 0 24px; }
 
@@ -144,12 +153,12 @@
   }
 
   nav ul li a {
-    display: inline-block; color: var(--frost); text-decoration: none;
+    display: inline-block; color: var(--warm-frost); text-decoration: none;
     font-size: 13px; padding: 6px 13px; border-radius: 999px;
     transition: color 0.35s ease, background 0.35s ease;
   }
 
-  nav ul li a:hover { color: var(--ecru); background: rgba(241, 238, 232, 0.06); }
+  nav ul li a:hover { color: var(--brass-bright); background: rgba(182, 145, 94, 0.12); }
 
   .dropdown { position: relative; }
   .dropdown-content {
@@ -162,9 +171,9 @@
   .dropdown:hover .dropdown-content { display: block; }
   .dropdown-content a {
     display: block; padding: 8px 12px; font-size: 12.5px;
-    color: var(--frost); text-decoration: none; border-radius: 8px;
+    color: var(--warm-frost); text-decoration: none; border-radius: 8px;
   }
-  .dropdown-content a:hover { background: rgba(182, 145, 94, 0.1); color: var(--brass); }
+  .dropdown-content a:hover { background: rgba(182, 145, 94, 0.1); color: var(--brass-bright); }
 
   main { max-width: 900px; margin: 0 auto; padding: 30px 24px 0; }
 
@@ -172,6 +181,7 @@
     font-family: 'Fraunces', Georgia, serif; font-weight: 300;
     font-size: clamp(1.6rem, 3.4vw, 2.2rem); text-align: center;
     color: var(--ecru); margin: 20px 0 26px; opacity: 0.95;
+    text-shadow: 0 0 30px rgba(182, 145, 94, 0.25);
   }
 
   fieldset {
@@ -188,19 +198,20 @@
   legend { padding: 0 14px; margin-left: 8px; }
   legend h2 {
     font-family: 'Fraunces', Georgia, serif; font-weight: 400;
-    font-size: 1.35rem; color: var(--ecru); margin: 0;
+    font-size: 1.35rem; color: var(--brass-light); margin: 0;
+    text-shadow: 0 1px 0 rgba(130, 30, 35, 0.4);
   }
 
-  article p { color: var(--frost); font-size: 0.94rem; margin: 0 0 12px; }
-  article b { color: #e8ddd0; font-weight: 600; }
+  article p { color: var(--warm-frost); font-size: 0.94rem; margin: 0 0 12px; }
+  article b { color: var(--brass-bright); font-weight: 600; }
 
   details {
     margin-top: 14px; padding: 12px 16px; border-radius: 14px;
-    background: rgba(4, 10, 8, 0.5); border: 1px solid rgba(241, 238, 232, 0.06);
+    background: rgba(4, 10, 8, 0.5); border: 1px solid rgba(232, 221, 208, 0.06);
   }
   summary {
     cursor: pointer; font-size: 0.86rem; font-weight: 500;
-    color: var(--brass); list-style: none; padding: 4px 0;
+    color: var(--brass-bright); list-style: none; padding: 4px 0;
   }
   summary::-webkit-details-marker { display: none; }
   summary::after { content: ' →'; opacity: 0.5; }
@@ -209,20 +220,20 @@
   table { width: 100%; border-collapse: collapse; margin: 16px 0 6px; font-size: 0.86rem; }
   th {
     text-align: left; font-weight: 500; font-size: 0.74rem;
-    text-transform: uppercase; color: var(--brass); padding: 9px 12px;
+    text-transform: uppercase; color: var(--brass-bright); padding: 9px 12px;
     border-bottom: 1px solid rgba(182, 145, 94, 0.35);
   }
-  td { padding: 9px 12px; border-bottom: 1px solid rgba(241, 238, 232, 0.06); color: var(--frost); }
+  td { padding: 9px 12px; border-bottom: 1px solid rgba(232, 221, 208, 0.06); color: var(--warm-frost); }
   tr:last-child td { border-bottom: none; }
-  td b { color: #e8ddd0; font-weight: 500; }
+  td b { color: var(--champagne); font-weight: 500; }
 
   code {
     font-family: 'Space Mono', ui-monospace, monospace; font-size: 0.86em;
-    background: rgba(182, 145, 94, 0.08); color: var(--brass);
+    background: rgba(182, 145, 94, 0.12); color: var(--brass-bright);
     padding: 1px 7px; border-radius: 6px;
   }
   pre {
-    background: rgba(2, 7, 5, 0.9); border-left: 2px solid var(--garnet);
+    background: rgba(2, 7, 5, 0.9); border-left: 2px solid var(--garnet-bright);
     border-radius: 12px; padding: 16px 18px; overflow-x: auto;
     font-size: 0.78rem; color: #c4d9cf;
   }
@@ -232,38 +243,38 @@
     padding: 12px 16px; border-radius: 12px; margin: 14px 0;
     font-size: 0.88rem; border-left: 2px solid;
   }
-  .tip { background: rgba(19, 51, 41, 0.4); border-color: #3d8b6e; color: #c7e8d9; }
-  .warn { background: rgba(130, 30, 35, 0.15); border-color: var(--garnet); color: #e8c4c6; }
+  .tip { background: rgba(30, 74, 58, 0.45); border-color: #4a9e7e; color: #d4e8dd; }
+  .warn { background: rgba(130, 30, 35, 0.22); border-color: var(--garnet-bright); color: #f0d0d3; }
 
   .badge {
     display: inline-block; padding: 3px 11px; border-radius: 999px;
     font-size: 0.72rem; font-weight: 600;
   }
   .lv1 { background: rgba(100, 180, 150, 0.12); color: #a8dcc4; border: 1px solid rgba(100, 180, 150, 0.25); }
-  .lv2 { background: rgba(182, 145, 94, 0.1); color: #d4bc8a; border: 1px solid rgba(182, 145, 94, 0.25); }
-  .lv3 { background: rgba(200, 120, 80, 0.1); color: #e8b09a; border: 1px solid rgba(200, 120, 80, 0.25); }
-  .lv4 { background: rgba(130, 30, 35, 0.15); color: #e8a4a8; border: 1px solid rgba(130, 30, 35, 0.3); }
+  .lv2 { background: rgba(182, 145, 94, 0.12); color: var(--brass-light); border: 1px solid rgba(182, 145, 94, 0.28); }
+  .lv3 { background: rgba(200, 120, 80, 0.12); color: #e8b09a; border: 1px solid rgba(200, 120, 80, 0.28); }
+  .lv4 { background: rgba(130, 30, 35, 0.2); color: #e8a4a8; border: 1px solid rgba(184, 50, 58, 0.35); }
 
-  a { color: var(--brass); text-decoration: none; }
-  a:hover { opacity: 0.75; text-decoration: underline; }
+  a { color: var(--brass-bright); text-decoration: none; }
+  a:hover { opacity: 0.8; text-decoration: underline; }
 
   footer {
     max-width: 900px; margin: 60px auto 0; padding: 30px 24px 40px;
     display: flex; flex-wrap: wrap; justify-content: center;
     gap: 10px 26px; font-size: 0.78rem;
-    color: rgba(241, 238, 232, 0.35); border-top: 1px solid var(--frost-dim);
+    color: rgba(232, 221, 208, 0.4); border-top: 1px solid var(--frost-dim);
   }
-  .footer-logo { display: flex; align-items: center; gap: 9px; color: var(--frost); font-weight: 500; }
+  .footer-logo { display: flex; align-items: center; gap: 9px; color: var(--warm-frost); font-weight: 500; }
   #fl { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; border: 1px solid var(--brass); }
 
   #auth-container { position: absolute; top: 18px; right: 18px; z-index: 10; }
   .btn-signin-ghost {
     background: rgba(10, 22, 18, 0.6); backdrop-filter: blur(8px);
-    border: 1px solid var(--frost-dim); color: var(--frost);
+    border: 1px solid var(--frost-dim); color: var(--warm-frost);
     padding: 7px 16px; border-radius: 999px; font-size: 12px;
     cursor: pointer; transition: all 0.4s ease;
   }
-  .btn-signin-ghost:hover { border-color: var(--brass); color: var(--brass); }
+  .btn-signin-ghost:hover { border-color: var(--brass-bright); color: var(--brass-bright); }
 
   #universal-search-overlay {
     display: none; position: fixed; inset: 0;
@@ -281,23 +292,23 @@
     flex: 1; background: transparent; border: none; outline: none;
     color: var(--ecru); font-size: 15px; padding: 14px 0;
   }
-  .search-modal-input::placeholder { color: rgba(241, 238, 232, 0.3); }
+  .search-modal-input::placeholder { color: rgba(232, 221, 208, 0.3); }
   .search-modal-close {
     background: transparent; border: 1px solid var(--frost-dim);
-    color: var(--frost); font-size: 11px; padding: 7px 12px;
+    color: var(--warm-frost); font-size: 11px; padding: 7px 12px;
     border-radius: 8px; cursor: pointer;
   }
   .search-modal-results {
     margin-top: 14px; padding: 10px 12px 14px;
-    border-top: 1px solid rgba(241, 238, 232, 0.06);
-    color: var(--frost); font-size: 13px;
+    border-top: 1px solid rgba(232, 221, 208, 0.06);
+    color: var(--warm-frost); font-size: 13px;
   }
 
   .sound-hint {
     position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
     z-index: 50; padding: 10px 22px;
     background: rgba(19, 51, 41, 0.85); backdrop-filter: blur(10px);
-    border: 1px solid var(--brass); border-radius: 999px;
+    border: 1px solid var(--brass-bright); border-radius: 999px;
     font-size: 12px; letter-spacing: 0.04em; color: var(--ecru);
     cursor: pointer; opacity: 0; animation: hintFade 0.8s ease 3s forwards;
     transition: opacity 0.4s ease, transform 0.4s ease;
@@ -476,13 +487,13 @@ display.add(player);
       <button id="close-search-overlay" class="search-modal-close">ESC</button>
     </div>
     <div id="overlay-search-results" class="search-modal-results">
-      <div style="padding: 16px 0; text-align: center; color: rgba(241,238,232,0.3); font-size: 13px;">Start typing to search...</div>
+      <div style="padding: 16px 0; text-align: center; color: rgba(232,221,208,0.3); font-size: 13px;">Start typing to search...</div>
     </div>
   </div>
 </div>
 
 <audio id="xmasAudio" preload="auto" loop="false">
-  <source src="https://upload.wikimedia.org/wikipedia/commons/d/d1/We_Wish_You_a_Merry_Christmas.ogg" type="audio/ogg">
+  <source src="./merry-christmas.mp3" type="audio/mpeg">
 </audio>
 
 <script type="importmap">
@@ -974,27 +985,42 @@ async function initThreeScene() {
 
   function playGreeting() {
     if (played) return;
-    played = true;
+
     audio.volume = 0.35;
     audio.loop = false;
+    audio.currentTime = 0;
 
     const playPromise = audio.play();
     if (playPromise !== undefined) {
       playPromise
-        .then(() => hint.classList.add('dismissed'))
-        .catch(() => { played = false; });
+        .then(() => {
+          played = true;
+          hint.classList.add('dismissed');
+        })
+        .catch(() => {
+          hint.style.opacity = '1';
+          hint.textContent = '🔊 Click again to play the greeting';
+        });
     }
   }
 
   hint.addEventListener('click', playGreeting);
 
-  document.querySelector('header')?.addEventListener('click', function (e) {
-    if (e.target.closest('a, button')) return;
-    playGreeting();
-  });
+  const header = document.querySelector('header');
+  if (header) {
+    header.addEventListener('click', function (e) {
+      if (e.target.closest('a, button')) return;
+      playGreeting();
+    });
+  }
 
   audio.addEventListener('ended', function () {
     hint.classList.add('dismissed');
+  });
+
+  audio.addEventListener('error', function () {
+    hint.textContent = '🔇 Audio file not found — check merry-christmas.mp3';
+    hint.style.opacity = '1';
   });
 })();
 
