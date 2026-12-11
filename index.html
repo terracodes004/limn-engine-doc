@@ -270,10 +270,6 @@
   .footer-logo { display: flex; align-items: center; gap: 9px; color: var(--warm-frost); font-weight: 500; }
   #fl { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; border: 1px solid var(--brass); }
 
-  /* ============================================================
-     AUTH — user dropdown, avatar ring, banner
-     ============================================================ */
-
   #auth-container {
     position: absolute;
     top: 20px;
@@ -310,45 +306,29 @@
   }
 
   #dropdown-toggle {
-    background: none !important;
-    border: none !important;
-    padding: 0 !important;
-    cursor: pointer !important;
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    pointer-events: auto !important;
-  }
-
-  #dropdown-toggle::before {
-    content: '';
-    position: absolute;
-    inset: 0;
+    background: conic-gradient(from 0deg, var(--brass), var(--garnet), var(--brass), var(--forest), var(--brass)) border-box !important;
+    border: 2px solid transparent !important;
     border-radius: 50%;
-    background: conic-gradient(
-      from 0deg,
-      var(--brass),
-      var(--garnet-bright),
-      var(--brass),
-      var(--forest-light),
-      var(--brass)
-    );
-    animation: avatarRingSpin 8s linear infinite;
-    z-index: 0;
-    pointer-events: none;
+    padding: 2px !important;
+    position: relative;
+    cursor: pointer;
+    width: auto !important;
+    height: auto !important;
+    box-shadow:
+      0 0 12px rgba(232, 201, 122, 0.4),
+      0 0 24px rgba(184, 50, 58, 0.3),
+      0 0 36px rgba(19, 51, 41, 0.3);
   }
 
-  @keyframes avatarRingSpin {
-    to { transform: rotate(360deg); }
+  #dropdown-toggle:hover {
+    box-shadow:
+      0 0 16px rgba(232, 201, 122, 0.6),
+      0 0 32px rgba(184, 50, 58, 0.5),
+      0 0 48px rgba(19, 51, 41, 0.4);
   }
 
   #dropdown-toggle #user-avatar {
-    position: relative;
-    z-index: 1;
-    border: 2px solid var(--night) !important;
+    border: none !important;
     box-shadow: none !important;
     border-radius: 50%;
     width: 40px !important;
@@ -356,32 +336,15 @@
     object-fit: cover;
     display: block;
     background: var(--forest) !important;
-    pointer-events: auto;
+    border: 1px solid var(--brass) !important;
   }
 
   #dropdown-toggle #avatar-badge {
-    z-index: 2;
+    z-index: 999 !important;
     position: absolute;
-    top: -2px;
-    right: -2px;
-    background: var(--garnet-bright);
-    border: 2px solid var(--night);
-    box-shadow: 0 0 8px rgba(184, 50, 58, 0.6);
-    min-width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    font-size: 10px;
-    font-weight: 700;
-    color: white;
-    padding: 0 4px;
-    box-sizing: border-box;
-  }
-
-  #dropdown-toggle #avatar-badge.visible {
-    display: flex;
+    background: var(--garnet) !important;
+    border: 2px solid var(--night) !important;
+    box-shadow: 0 0 8px rgba(184, 50, 58, 0.6) !important;
   }
 
   #dropdown-menu {
@@ -604,10 +567,6 @@
     display: none !important;
   }
 
-  /* ============================================================
-     SEARCH OVERLAY
-     ============================================================ */
-
   #universal-search-overlay {
     display: none; position: fixed; inset: 0;
     background: rgba(4, 9, 7, 0.85); backdrop-filter: blur(16px);
@@ -636,10 +595,6 @@
     color: var(--warm-frost); font-size: 13px;
   }
 
-  /* ============================================================
-     SOUND HINT
-     ============================================================ */
-
   .sound-hint {
     position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
     z-index: 50; padding: 10px 22px;
@@ -660,7 +615,6 @@
     #three-canvas { display: none; }
     .cta-track { transition: none; }
     .sound-hint { display: none; }
-    #dropdown-toggle::before { animation: none; }
     #user-banner { animation: none !important; }
     #user-banner .greeting-emoji { animation: none !important; }
     #user-banner.visible { transform: translateX(-50%) translateY(0) !important; }
@@ -691,7 +645,7 @@
     </div>
 
     <div id="user-dropdown" style="display: none; position: relative;">
-      <button id="dropdown-toggle" type="button" aria-label="Open user menu">
+      <button id="dropdown-toggle" type="button" aria-label="Open dashboard menu">
         <img id="user-avatar" src="img/logo.png" alt="Avatar" />
         <span id="avatar-badge" class="dropdown-badge">!</span>
       </button>
@@ -1187,6 +1141,7 @@ async function initThreeScene() {
   const SNOW_COUNT = 1000;
   const snowPositions = new Float32Array(SNOW_COUNT * 3);
   const snowVelocities = new Float32Array(SNOW_COUNT);
+  const snowPhases = new Float32Array(SNOW_COUNT);
 
   const snowSpreadX = view.w * 1.2;
   const snowSpreadZ = view.w * 0.8;
@@ -1197,14 +1152,43 @@ async function initThreeScene() {
     snowPositions[i * 3 + 1] = Math.random() * snowTop;
     snowPositions[i * 3 + 2] = (Math.random() - 0.5) * snowSpreadZ;
     snowVelocities[i] = 0.015 + Math.random() * 0.035;
+    snowPhases[i] = Math.random() * Math.PI * 2;
   }
 
   const snowGeometry = new THREE.BufferGeometry();
   snowGeometry.setAttribute('position', new THREE.BufferAttribute(snowPositions, 3));
+  snowGeometry.setAttribute('phase', new THREE.BufferAttribute(snowPhases, 1));
 
-  const snowMaterial = new THREE.PointsMaterial({
-    color: 0xf1eee8, size: 0.2, transparent: true, opacity: 0.55,
-    sizeAttenuation: true, depthWrite: false, blending: THREE.AdditiveBlending
+  const snowMaterial = new THREE.ShaderMaterial({
+    uniforms: {
+      uSize: { value: 0.28 },
+      uColor: { value: new THREE.Color(0xf1eee8) }
+    },
+    vertexShader: `
+      uniform float uSize;
+      attribute float phase;
+      varying float vAlpha;
+      void main() {
+        vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+        gl_PointSize = uSize * (280.0 / -mvPosition.z);
+        gl_Position = projectionMatrix * mvPosition;
+        vAlpha = 0.55 + sin(phase) * 0.15;
+      }
+    `,
+    fragmentShader: `
+      uniform vec3 uColor;
+      varying float vAlpha;
+      void main() {
+        vec2 c = gl_PointCoord - 0.5;
+        float d = length(c);
+        if (d > 0.5) discard;
+        float soft = smoothstep(0.5, 0.1, d);
+        gl_FragColor = vec4(uColor, soft * vAlpha);
+      }
+    `,
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending
   });
 
   const snow = new THREE.Points(snowGeometry, snowMaterial);
@@ -1494,7 +1478,7 @@ document.addEventListener('DOMContentLoaded', function () {
   const banner = document.getElementById('user-banner');
   if (!banner) return;
   const observer = new MutationObserver(function () {
-    if (banner.classList.contains('visible')) {
+    if (banner.classList.contains('visible') || banner.style.display === 'inline-flex' || banner.style.display === 'flex') {
       document.body.classList.add('banner-visible');
     } else {
       document.body.classList.remove('banner-visible');
