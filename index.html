@@ -78,8 +78,6 @@
 
   .page-content { position: relative; z-index: 1; }
 
-  /* ---------- HEADER ---------- */
-
   header {
     position: relative;
     padding: 64px 24px 40px;
@@ -93,9 +91,7 @@
 
   body.banner-visible header { padding-top: 120px; }
 
-  #logo {
-    display: none;
-  }
+  #logo { display: none; }
 
   .logo-ring {
     position: relative;
@@ -214,8 +210,6 @@
 
   @keyframes messageReveal { to { opacity: 1; transform: translateY(0); } }
 
-  /* ---------- CTA SLIDER ---------- */
-
   .cta-slider {
     position: relative;
     width: 100%;
@@ -312,8 +306,6 @@
     color: var(--night);
     transform: translateY(-1px);
   }
-
-  /* ---------- AUTH ---------- */
 
   #auth-container {
     position: absolute;
@@ -545,8 +537,6 @@
     display: inline-block !important;
   }
 
-  /* ---------- NAV ---------- */
-
   nav {
     position: sticky;
     top: 0;
@@ -623,8 +613,6 @@
     background: rgba(182, 145, 94, 0.12);
     color: var(--brass-bright);
   }
-
-  /* ---------- MAIN ---------- */
 
   main {
     max-width: 920px;
@@ -830,8 +818,6 @@
   ol, ul { padding-left: 22px; color: var(--warm-frost); font-size: 14px; }
   li { margin-bottom: 4px; }
 
-  /* ---------- FOOTER ---------- */
-
   footer {
     max-width: 920px;
     margin: 0 auto;
@@ -864,8 +850,6 @@
     object-fit: cover;
     border: 1px solid var(--brass);
   }
-
-  /* ---------- SEARCH OVERLAY ---------- */
 
   #universal-search-overlay {
     position: fixed;
@@ -943,8 +927,6 @@
     padding: 14px;
   }
 
-  /* ---------- SOUND HINT ---------- */
-
   .sound-hint {
     position: fixed;
     bottom: 22px;
@@ -977,8 +959,6 @@
   @keyframes hintFade { to { opacity: 1; } }
 
   .hidden { display: none !important; }
-
-  /* ---------- RESPONSIVE ---------- */
 
   @media (max-width: 750px) {
     header { padding: 90px 20px 40px; }
@@ -1878,22 +1858,6 @@ async function initThreeScene() {
 })();
 
 document.addEventListener('DOMContentLoaded', function () {
-  const toggle = document.getElementById('dropdown-toggle');
-  const menu = document.getElementById('dropdown-menu');
-
-  if (toggle && menu) {
-    toggle.addEventListener('click', function (e) {
-      e.stopPropagation();
-      menu.classList.toggle('hidden');
-    });
-
-    document.addEventListener('click', function (e) {
-      if (!menu.contains(e.target) && !toggle.contains(e.target)) {
-        menu.classList.add('hidden');
-      }
-    });
-  }
-
   const track = document.getElementById('ctaTrack');
   const slides = document.querySelectorAll('.cta-slide');
   const dotsContainer = document.getElementById('ctaDots');
