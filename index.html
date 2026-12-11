@@ -101,6 +101,95 @@
   @media (prefers-reduced-motion: reduce) {
     .cta-track { transition: none; }
   }
+
+  #three-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1.5s ease;
+  }
+  #three-canvas.ready { opacity: 1; }
+
+  .page-content { position: relative; z-index: 1; }
+
+  .xmas-message {
+    max-width: 520px;
+    margin: 18px auto 24px;
+    padding: 16px 24px;
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: #e8ddd0;
+    background: linear-gradient(180deg, rgba(30, 74, 58, 0.45), rgba(19, 51, 41, 0.35));
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 18px;
+    border: 1px solid rgba(212, 188, 138, 0.35);
+    box-shadow: inset 0 0 40px rgba(182, 145, 94, 0.08), 0 8px 32px rgba(0, 0, 0, 0.4);
+    position: relative;
+    opacity: 0;
+    transform: translateY(12px);
+    animation: messageReveal 1.6s cubic-bezier(0.22, 1, 0.36, 1) 1.2s forwards;
+  }
+
+  .xmas-message::before {
+    content: '❄';
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 14px;
+    color: #d4bc8a;
+    opacity: 0.7;
+  }
+
+  .xmas-message .signature {
+    display: block;
+    margin-top: 8px;
+    font-size: 0.85rem;
+    font-style: italic;
+    color: #e8c97a;
+    opacity: 0.85;
+  }
+
+  @keyframes messageReveal {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .sound-hint {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 50;
+    padding: 10px 22px;
+    background: rgba(19, 51, 41, 0.85);
+    backdrop-filter: blur(10px);
+    border: 1px solid #e8c97a;
+    border-radius: 999px;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: #F1EEE8;
+    cursor: pointer;
+    opacity: 0;
+    animation: hintFade 0.8s ease 3s forwards;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+  .sound-hint:hover { transform: translateX(-50%) scale(1.04); }
+  .sound-hint.dismissed { opacity: 0; pointer-events: none; }
+
+  @keyframes hintFade { to { opacity: 1; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    #three-canvas { display: none; }
+    .xmas-message { opacity: 1; transform: none; animation: none; }
+    .sound-hint { display: none; }
+  }
 </style>
 
 <script src="head.js" defer></script>
@@ -150,6 +239,14 @@ window.addEventListener('appinstalled', () => {
 </script>
 </head>
 <body>
+
+<canvas id="three-canvas"></canvas>
+
+<button class="sound-hint" id="soundHint" aria-label="Play Christmas greeting">
+  🔊 Click to hear our Christmas greeting
+</button>
+
+<div class="page-content">
 
 <header>
   <div id="auth-container" style="position: absolute; top: 20px; right: 20px; z-index: 10;">
@@ -201,6 +298,12 @@ window.addEventListener('appinstalled', () => {
   <div class="con">
     <h1>Limn Engine</h1>
     <center><p class="hero-text" style="color:white;">A zero-config 2D game engine for the browser. One file. No npm. Just creativity.</p></center>
+
+    <div class="xmas-message">
+      The Limn team wishes you a Merry Christmas and a peaceful New Year.
+      May your holidays be filled with good code, good company, and well-earned rest.
+      <span class="signature">— From all of us at Limn</span>
+    </div>
 
     <div class="cta-slider" id="ctaSlider">
       <div class="cta-track" id="ctaTrack">
@@ -351,6 +454,8 @@ function update(dt) {
   <span>| <a href="/privacy.html" style="color: inherit; text-decoration: underline;">Privacy Policy</a></span>
 </footer>
 
+</div>
+
 <div id="universal-search-overlay">
   <div class="search-modal-box">
     <div class="search-modal-header">
@@ -364,14 +469,589 @@ function update(dt) {
   </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-<script type="module" src="signup/frontend/app.js"></script>
-<script src="/api/env.js"></script>
-<script src="bugTrackerSystem.js"></script>
-<script src="search.js"></script>
-<script type="module" src="script.js"></script>
+<audio id="xmasAudio" preload="auto" loop="false">
+  <source src="./merry-christmas.mp3" type="audio/mpeg">
+</audio>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "./three.module.js"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+
+const canvas = document.getElementById('three-canvas');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (!reducedMotion && canvas) {
+  initThreeScene();
+}
+
+async function initThreeScene() {
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0x060e0b, 0.008);
+
+  const fov = 55;
+  const camera = new THREE.PerspectiveCamera(fov, window.innerWidth / window.innerHeight, 0.1, 500);
+  camera.position.set(0, 8, 55);
+  camera.lookAt(0, 8, 0);
+
+  const renderer = new THREE.WebGLRenderer({
+    canvas,
+    alpha: true,
+    antialias: true,
+    powerPreference: 'low-power'
+  });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setClearColor(0x000000, 0);
+
+  const computeView = () => {
+    const dist = camera.position.z;
+    const vFov = fov * Math.PI / 180;
+    const h = 2 * Math.tan(vFov / 2) * dist;
+    const w = h * camera.aspect;
+    return { w, h };
+  };
+
+  let view = computeView();
+
+  const textureLoader = new THREE.TextureLoader();
+
+  const moonTexture = textureLoader.load('./moon_1024.jpg');
+
+  const moonMaterial = new THREE.MeshStandardMaterial({
+    map: moonTexture,
+    bumpMap: moonTexture,
+    bumpScale: 0.05,
+    roughness: 1.0,
+    metalness: 0.0,
+    emissive: 0x1a1a22,
+    emissiveIntensity: 0.15
+  });
+
+  const moon = new THREE.Mesh(
+    new THREE.SphereGeometry(3.5, 128, 128),
+    moonMaterial
+  );
+  moon.position.set(-view.w * 0.3, view.h * 0.35, -view.w * 0.5);
+  scene.add(moon);
+
+  function makeGlowTexture() {
+    const c = document.createElement('canvas');
+    c.width = c.height = 256;
+    const ctx = c.getContext('2d');
+    const g = ctx.createRadialGradient(128, 128, 0, 128, 128, 128);
+    g.addColorStop(0, 'rgba(245,240,225,0.35)');
+    g.addColorStop(0.4, 'rgba(245,240,225,0.12)');
+    g.addColorStop(1, 'rgba(245,240,225,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 256, 256);
+    return new THREE.CanvasTexture(c);
+  }
+
+  const glow = new THREE.Sprite(new THREE.SpriteMaterial({
+    map: makeGlowTexture(),
+    transparent: true,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+  }));
+  glow.scale.set(16, 16, 1);
+  glow.position.copy(moon.position);
+  scene.add(glow);
+
+  const moonLight = new THREE.DirectionalLight(0xfff4e0, 2.5);
+  moonLight.position.set(-view.w * 0.5, view.h * 0.6, 10);
+  scene.add(moonLight);
+
+  const ambientLight = new THREE.AmbientLight(0x304050, 0.5);
+  scene.add(ambientLight);
+
+  const townGroup = new THREE.Group();
+  townGroup.position.set(0, -view.h * 0.35, -view.w * 0.2);
+  scene.add(townGroup);
+
+  const houseCount = Math.floor(view.w / 2.5);
+  const houseColors = [0x1a2e25, 0x132329, 0x1f2b22, 0x162a2a];
+
+  for (let i = 0; i < houseCount; i++) {
+    const houseGroup = new THREE.Group();
+
+    const x = (i - houseCount / 2) * 2.6 + (Math.random() - 0.5) * 1.2;
+    const z = -Math.random() * view.w * 0.3;
+    const scale = 0.6 + Math.random() * 0.9;
+
+    const bodyWidth = 1.2 + Math.random() * 0.6;
+    const bodyHeight = 0.8 + Math.random() * 0.8;
+    const bodyGeo = new THREE.BoxGeometry(bodyWidth, bodyHeight, 1);
+    const bodyMat = new THREE.MeshBasicMaterial({
+      color: houseColors[Math.floor(Math.random() * houseColors.length)],
+      transparent: true,
+      opacity: 0.85
+    });
+    const body = new THREE.Mesh(bodyGeo, bodyMat);
+    body.position.y = bodyHeight / 2;
+    houseGroup.add(body);
+
+    const roofGeo = new THREE.ConeGeometry(bodyWidth * 0.75, bodyHeight * 0.6, 4);
+    const roofMat = new THREE.MeshBasicMaterial({ color: 0x0f1a14, transparent: true, opacity: 0.9 });
+    const roof = new THREE.Mesh(roofGeo, roofMat);
+    roof.position.y = bodyHeight + bodyHeight * 0.3;
+    roof.rotation.y = Math.PI / 4;
+    houseGroup.add(roof);
+
+    const windowCount = 1 + Math.floor(Math.random() * 3);
+    for (let w = 0; w < windowCount; w++) {
+      const winGeo = new THREE.PlaneGeometry(0.15, 0.15);
+      const winMat = new THREE.MeshBasicMaterial({
+        color: Math.random() > 0.3 ? 0xf5d78a : 0xf5a623,
+        transparent: true,
+        opacity: 0.6 + Math.random() * 0.4
+      });
+      const win = new THREE.Mesh(winGeo, winMat);
+      win.position.set(
+        (Math.random() - 0.5) * bodyWidth * 0.6,
+        bodyHeight * 0.3 + Math.random() * bodyHeight * 0.4,
+        0.51
+      );
+      houseGroup.add(win);
+    }
+
+    if (Math.random() > 0.5) {
+      const chimneyGeo = new THREE.BoxGeometry(0.15, 0.35, 0.15);
+      const chimneyMat = new THREE.MeshBasicMaterial({ color: 0x0f1a14 });
+      const chimney = new THREE.Mesh(chimneyGeo, chimneyMat);
+      chimney.position.set(bodyWidth * 0.25, bodyHeight + bodyHeight * 0.6, 0);
+      houseGroup.add(chimney);
+    }
+
+    houseGroup.position.set(x, 0, z);
+    houseGroup.scale.setScalar(scale);
+    townGroup.add(houseGroup);
+  }
+
+  const groundGeo = new THREE.PlaneGeometry(view.w * 2.5, view.h * 2);
+  const groundMat = new THREE.MeshBasicMaterial({ color: 0x0a1a14, transparent: true, opacity: 0.7 });
+  const ground = new THREE.Mesh(groundGeo, groundMat);
+  ground.rotation.x = -Math.PI / 2;
+  ground.position.y = -0.01;
+  townGroup.add(ground);
+
+  const treeGroup = new THREE.Group();
+  treeGroup.position.set(0, -view.h * 0.15, -view.w * 0.1);
+  scene.add(treeGroup);
+
+  const TREE_COUNT = 3200;
+  const treePositions = new Float32Array(TREE_COUNT * 3);
+  const treeColors = new Float32Array(TREE_COUNT * 3);
+  const treePhases = new Float32Array(TREE_COUNT);
+
+  const colorGarnet = new THREE.Color(0x821E23);
+  const colorBrass = new THREE.Color(0xB6915E);
+  const colorForest = new THREE.Color(0x2a6b4f);
+
+  const treeHeight = view.h * 0.55;
+  const treeRadius = view.w * 0.12;
+
+  for (let i = 0; i < TREE_COUNT; i++) {
+    const t = Math.random();
+    const height = t * treeHeight;
+    const radius = (1 - t) * treeRadius + 0.4;
+    const angle = Math.random() * Math.PI * 2 + t * 8;
+
+    const x = Math.cos(angle) * radius * (0.7 + Math.random() * 0.3);
+    const z = Math.sin(angle) * radius * (0.7 + Math.random() * 0.3);
+    const y = height + (Math.random() - 0.5) * 0.5;
+
+    treePositions[i * 3] = x;
+    treePositions[i * 3 + 1] = y;
+    treePositions[i * 3 + 2] = z;
+
+    const color = new THREE.Color();
+    if (t < 0.4) {
+      color.lerpColors(colorForest, colorGarnet, Math.random());
+    } else if (t < 0.75) {
+      color.lerpColors(colorGarnet, colorBrass, (t - 0.4) / 0.35);
+    } else {
+      color.copy(colorBrass).multiplyScalar(0.8 + Math.random() * 0.4);
+    }
+    treeColors[i * 3] = color.r;
+    treeColors[i * 3 + 1] = color.g;
+    treeColors[i * 3 + 2] = color.b;
+
+    treePhases[i] = Math.random() * Math.PI * 2;
+  }
+
+  const treeGeometry = new THREE.BufferGeometry();
+  treeGeometry.setAttribute('position', new THREE.BufferAttribute(treePositions, 3));
+  treeGeometry.setAttribute('color', new THREE.BufferAttribute(treeColors, 3));
+  treeGeometry.setAttribute('phase', new THREE.BufferAttribute(treePhases, 1));
+
+  const treeMaterial = new THREE.ShaderMaterial({
+    uniforms: { uTime: { value: 0 }, uSize: { value: 5.0 } },
+    vertexShader: `
+      uniform float uTime;
+      uniform float uSize;
+      attribute float phase;
+      attribute vec3 color;
+      varying vec3 vColor;
+      varying float vAlpha;
+      void main() {
+        vColor = color;
+        vec3 pos = position;
+        float pulse = sin(uTime * 1.8 + phase) * 0.12 + 0.88;
+        pos *= pulse;
+        pos.x += sin(uTime * 0.6 + phase) * 0.1;
+        pos.z += cos(uTime * 0.5 + phase) * 0.1;
+        vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
+        gl_PointSize = uSize * (16.0 / -mvPosition.z) * pulse;
+        gl_Position = projectionMatrix * mvPosition;
+        vAlpha = 0.55 + pulse * 0.45;
+      }
+    `,
+    fragmentShader: `
+      varying vec3 vColor;
+      varying float vAlpha;
+      void main() {
+        float d = length(gl_PointCoord - 0.5);
+        if (d > 0.5) discard;
+        float alpha = smoothstep(0.5, 0.05, d) * vAlpha;
+        gl_FragColor = vec4(vColor, alpha);
+      }
+    `,
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending
+  });
+
+  const tree = new THREE.Points(treeGeometry, treeMaterial);
+  treeGroup.add(tree);
+
+  const strandLights = [];
+  const strandColors = [0xff4444, 0xffaa00, 0x44ff88, 0x44aaff, 0xff44aa, 0xffff44];
+
+  function createLightStrand(yPosition, sagAmount, zPosition, bulbCount) {
+    const group = new THREE.Group();
+    const strandWidth = view.w * 1.4;
+    const wirePoints = [];
+    for (let i = 0; i <= 60; i++) {
+      const t = i / 60;
+      const x = (t - 0.5) * strandWidth;
+      const sag = Math.sin(t * Math.PI) * sagAmount;
+      const y = yPosition - sag;
+      wirePoints.push(new THREE.Vector3(x, y, zPosition));
+    }
+
+    const wireGeo = new THREE.BufferGeometry().setFromPoints(wirePoints);
+    const wireMat = new THREE.LineBasicMaterial({ color: 0x1a2e25, transparent: true, opacity: 0.6 });
+    group.add(new THREE.Line(wireGeo, wireMat));
+
+    const bulbGeometry = new THREE.SphereGeometry(0.12, 8, 8);
+
+    for (let i = 0; i < bulbCount; i++) {
+      const t = (i + 0.5) / bulbCount;
+      const x = (t - 0.5) * strandWidth;
+      const sag = Math.sin(t * Math.PI) * sagAmount;
+      const y = yPosition - sag;
+
+      const colorHex = strandColors[i % strandColors.length];
+      const bulbMat = new THREE.MeshBasicMaterial({ color: colorHex, transparent: true, opacity: 0.9 });
+      const bulb = new THREE.Mesh(bulbGeometry, bulbMat);
+      bulb.position.set(x, y, zPosition);
+
+      const glowGeo = new THREE.SphereGeometry(0.32, 8, 8);
+      const glowMat = new THREE.MeshBasicMaterial({
+        color: colorHex, transparent: true, opacity: 0.18,
+        depthWrite: false, blending: THREE.AdditiveBlending
+      });
+      const glowMesh = new THREE.Mesh(glowGeo, glowMat);
+      glowMesh.position.copy(bulb.position);
+      group.add(glowMesh);
+
+      strandLights.push({
+        bulb, glow: glowMesh,
+        baseColor: new THREE.Color(colorHex),
+        phase: Math.random() * Math.PI * 2
+      });
+
+      group.add(bulb);
+    }
+
+    return group;
+  }
+
+  scene.add(createLightStrand(view.h * 0.35, view.h * 0.1, view.w * 0.1, 70));
+  scene.add(createLightStrand(view.h * 0.25, view.h * 0.07, view.w * 0.12, 60));
+
+  const SNOW_COUNT = 1000;
+  const snowPositions = new Float32Array(SNOW_COUNT * 3);
+  const snowVelocities = new Float32Array(SNOW_COUNT);
+  const snowPhases = new Float32Array(SNOW_COUNT);
+
+  const snowSpreadX = view.w * 1.2;
+  const snowSpreadZ = view.w * 0.8;
+  const snowTop = view.h * 0.6;
+
+  for (let i = 0; i < SNOW_COUNT; i++) {
+    snowPositions[i * 3] = (Math.random() - 0.5) * snowSpreadX;
+    snowPositions[i * 3 + 1] = Math.random() * snowTop;
+    snowPositions[i * 3 + 2] = (Math.random() - 0.5) * snowSpreadZ;
+    snowVelocities[i] = 0.015 + Math.random() * 0.035;
+    snowPhases[i] = Math.random() * Math.PI * 2;
+  }
+
+  const snowGeometry = new THREE.BufferGeometry();
+  snowGeometry.setAttribute('position', new THREE.BufferAttribute(snowPositions, 3));
+  snowGeometry.setAttribute('phase', new THREE.BufferAttribute(snowPhases, 1));
+
+  const snowMaterial = new THREE.ShaderMaterial({
+    uniforms: {
+      uSize: { value: 0.28 },
+      uColor: { value: new THREE.Color(0xf1eee8) }
+    },
+    vertexShader: `
+      uniform float uSize;
+      attribute float phase;
+      varying float vAlpha;
+      void main() {
+        vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+        gl_PointSize = uSize * (280.0 / -mvPosition.z);
+        gl_Position = projectionMatrix * mvPosition;
+        vAlpha = 0.55 + sin(phase) * 0.15;
+      }
+    `,
+    fragmentShader: `
+      uniform vec3 uColor;
+      varying float vAlpha;
+      void main() {
+        vec2 c = gl_PointCoord - 0.5;
+        float d = length(c);
+        if (d > 0.5) discard;
+        float soft = smoothstep(0.5, 0.1, d);
+        gl_FragColor = vec4(uColor, soft * vAlpha);
+      }
+    `,
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending
+  });
+
+  const snow = new THREE.Points(snowGeometry, snowMaterial);
+  scene.add(snow);
+
+  const fireworkPool = [];
+  const FIREWORK_COLORS = [0xff4444, 0xffaa00, 0x44ff88, 0x44aaff, 0xff44aa, 0xffff44, 0xff8844];
+
+  function launchFirework() {
+    const origin = new THREE.Vector3(
+      (Math.random() - 0.5) * view.w * 0.8,
+      view.h * 0.05 + Math.random() * view.h * 0.2,
+      -view.w * 0.25 + Math.random() * view.w * 0.15
+    );
+
+    const color1 = FIREWORK_COLORS[Math.floor(Math.random() * FIREWORK_COLORS.length)];
+    const color2 = FIREWORK_COLORS[Math.floor(Math.random() * FIREWORK_COLORS.length)];
+
+    const particleCount = 140;
+    const positions = new Float32Array(particleCount * 3);
+    const velocities = [];
+    const colors = new Float32Array(particleCount * 3);
+
+    const c1 = new THREE.Color(color1);
+    const c2 = new THREE.Color(color2);
+
+    const burstSpeed = view.h * 0.08;
+
+    for (let i = 0; i < particleCount; i++) {
+      positions[i * 3] = origin.x;
+      positions[i * 3 + 1] = origin.y;
+      positions[i * 3 + 2] = origin.z;
+
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.acos(2 * Math.random() - 1);
+      const speed = burstSpeed * (0.5 + Math.random());
+
+      velocities.push(new THREE.Vector3(
+        Math.sin(phi) * Math.cos(theta) * speed,
+        Math.sin(phi) * Math.sin(theta) * speed,
+        Math.cos(phi) * speed
+      ));
+
+      const mixed = c1.clone().lerp(c2, Math.random());
+      colors[i * 3] = mixed.r;
+      colors[i * 3 + 1] = mixed.g;
+      colors[i * 3 + 2] = mixed.b;
+    }
+
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+    const mat = new THREE.PointsMaterial({
+      size: view.h * 0.015,
+      vertexColors: true,
+      transparent: true,
+      opacity: 1,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      sizeAttenuation: true
+    });
+
+    const points = new THREE.Points(geo, mat);
+    scene.add(points);
+
+    fireworkPool.push({
+      points, velocities, geo, mat,
+      life: 3,
+      maxLife: 3
+    });
+  }
+
+  setTimeout(launchFirework, 1500);
+  setInterval(() => {
+    if (Math.random() > 0.15) launchFirework();
+  }, 4000);
+
+  const clock = new THREE.Clock();
+  let frameId = null;
+  let isVisible = true;
+
+  function animate() {
+    frameId = requestAnimationFrame(animate);
+    if (!isVisible) return;
+
+    const elapsed = clock.getElapsedTime();
+    const delta = Math.min(clock.getDelta(), 0.05);
+
+    treeMaterial.uniforms.uTime.value = elapsed;
+
+    moon.rotation.y = elapsed * 0.02;
+
+    const positions = snow.geometry.attributes.position.array;
+    for (let i = 0; i < SNOW_COUNT; i++) {
+      positions[i * 3 + 1] -= snowVelocities[i];
+      positions[i * 3] += Math.sin(elapsed * 0.5 + i) * 0.003;
+      if (positions[i * 3 + 1] < -view.h * 0.2) {
+        positions[i * 3 + 1] = view.h * 0.6;
+        positions[i * 3] = (Math.random() - 0.5) * snowSpreadX;
+        positions[i * 3 + 2] = (Math.random() - 0.5) * snowSpreadZ;
+      }
+    }
+    snow.geometry.attributes.position.needsUpdate = true;
+
+    for (let i = 0; i < strandLights.length; i++) {
+      const light = strandLights[i];
+      const twinkle = Math.sin(elapsed * 2.2 + light.phase) * 0.5 + 0.5;
+      light.bulb.material.opacity = 0.5 + twinkle * 0.5;
+      light.glow.material.opacity = 0.08 + twinkle * 0.22;
+      light.glow.scale.setScalar(0.8 + twinkle * 0.4);
+    }
+
+    for (let i = fireworkPool.length - 1; i >= 0; i--) {
+      const fw = fireworkPool[i];
+      fw.life -= delta;
+
+      const positions = fw.geo.attributes.position.array;
+      for (let j = 0; j < fw.velocities.length; j++) {
+        const v = fw.velocities[j];
+        v.y -= view.h * 0.03 * delta;
+        v.multiplyScalar(0.975);
+        positions[j * 3] += v.x * delta;
+        positions[j * 3 + 1] += v.y * delta;
+        positions[j * 3 + 2] += v.z * delta;
+      }
+      fw.geo.attributes.position.needsUpdate = true;
+
+      fw.mat.opacity = Math.max(0, fw.life / fw.maxLife);
+
+      if (fw.life <= 0) {
+        scene.remove(fw.points);
+        fw.geo.dispose();
+        fw.mat.dispose();
+        fireworkPool.splice(i, 1);
+      }
+    }
+
+    camera.position.x = Math.sin(elapsed * 0.08) * view.w * 0.03;
+    camera.position.y = 8 + Math.cos(elapsed * 0.06) * 0.6;
+    camera.lookAt(0, 8, 0);
+
+    renderer.render(scene, camera);
+  }
+
+  const observer = new IntersectionObserver(([entry]) => {
+    isVisible = entry.isIntersecting;
+    if (isVisible && frameId === null) {
+      animate();
+    }
+  }, { threshold: 0.01 });
+  observer.observe(canvas);
+
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    view = computeView();
+  });
+
+  canvas.classList.add('ready');
+  animate();
+}
+</script>
 
 <script>
+(function () {
+  const audio = document.getElementById('xmasAudio');
+  const hint = document.getElementById('soundHint');
+  if (!audio || !hint) return;
+
+  let played = false;
+
+  function playGreeting() {
+    if (played) return;
+
+    audio.volume = 0.35;
+    audio.loop = false;
+    audio.currentTime = 0;
+
+    const playPromise = audio.play();
+    if (playPromise !== undefined) {
+      playPromise
+        .then(() => {
+          played = true;
+          hint.classList.add('dismissed');
+        })
+        .catch(() => {
+          hint.style.opacity = '1';
+          hint.textContent = '🔊 Click again to play the greeting';
+        });
+    }
+  }
+
+  hint.addEventListener('click', playGreeting);
+
+  const header = document.querySelector('header');
+  if (header) {
+    header.addEventListener('click', function (e) {
+      if (e.target.closest('a, button')) return;
+      playGreeting();
+    });
+  }
+
+  audio.addEventListener('ended', function () {
+    hint.classList.add('dismissed');
+  });
+
+  audio.addEventListener('error', function () {
+    hint.textContent = '🔇 Audio file not found — check merry-christmas.mp3';
+    hint.style.opacity = '1';
+  });
+})();
+
 document.addEventListener('DOMContentLoaded', function () {
   const toggle = document.getElementById('dropdown-toggle');
   const menu = document.getElementById('dropdown-menu');
@@ -423,6 +1103,13 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 });
 </script>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script type="module" src="signup/frontend/app.js"></script>
+<script src="/api/env.js"></script>
+<script src="bugTrackerSystem.js"></script>
+<script src="search.js"></script>
+<script type="module" src="script.js"></script>
 
 </body>
 </html>
