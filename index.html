@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Limn Engine — Christmas Edition</title>
+<title>Limn Engine — Home</title>
 
 <link rel="stylesheet" href="search.css">
 <link rel="manifest" href="manifest.json">
@@ -957,46 +957,26 @@ async function initThreeScene() {
   });
   scene.add(new THREE.Points(snowGeo, snowMat));
 
-  const rocketPool = [];
+  // ==========================================
+  // BULLETPROOF FIREWORKS
+  // ==========================================
+  const explosionPool = [];
   const FIREWORK_COLORS = [0xff4444, 0xffaa00, 0x44ff88, 0x44aaff, 0xff44aa, 0xffff44, 0xff8844];
 
-  function launchRocket() {
-    const startX = (Math.random() - 0.5) * view.w * 0.9;
-    const startY = -view.h * 0.4;
-    const startZ = -view.w * 0.25 + Math.random() * view.w * 0.15;
+  function createExplosion() {
+    const x = (Math.random() - 0.5) * view.w * 0.8;
+    const y = view.h * 0.2 + Math.random() * view.h * 0.2;
+    const z = -view.w * 0.1; 
     
-    const pos = new Float32Array([startX, startY, startZ]);
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    
-    const mat = new THREE.ShaderMaterial({
-      uniforms: { uColor: { value: new THREE.Color(0xffdd88) } },
-      vertexShader: `void main() { gl_PointSize = 30.0 / -modelViewMatrix[3].z; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
-      fragmentShader: `uniform vec3 uColor; void main() { vec2 c = gl_PointCoord - 0.5; if (length(c) > 0.5) discard; gl_FragColor = vec4(uColor, smoothstep(0.5, 0.1, length(c))); }`,
-      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
-    });
-    
-    const point = new THREE.Points(geo, mat);
-    scene.add(point);
-    
-    rocketPool.push({
-      points: point, geo, mat,
-      startX, startY, startZ,
-      velocityY: 0.6 + Math.random() * 0.4,
-      targetY: view.h * 0.2 + Math.random() * view.h * 0.2,
-      exploded: false,
-      color1: FIREWORK_COLORS[Math.floor(Math.random() * FIREWORK_COLORS.length)],
-      color2: FIREWORK_COLORS[Math.floor(Math.random() * FIREWORK_COLORS.length)]
-    });
-  }
+    const color1 = FIREWORK_COLORS[Math.floor(Math.random() * FIREWORK_COLORS.length)];
+    const color2 = FIREWORK_COLORS[Math.floor(Math.random() * FIREWORK_COLORS.length)];
 
-  const explosionPool = [];
-
-  function createExplosion(x, y, z, color1, color2) {
     const particleCount = 200;
     const positions = new Float32Array(particleCount * 3);
-    const velocities = [];
     const colors = new Float32Array(particleCount * 3);
+    const vx = new Float32Array(particleCount);
+    const vy = new Float32Array(particleCount);
+    const vz = new Float32Array(particleCount);
     
     const c1 = new THREE.Color(color1);
     const c2 = new THREE.Color(color2);
@@ -1011,14 +991,14 @@ async function initThreeScene() {
       const phi = Math.acos(2 * Math.random() - 1);
       const speed = burstSpeed * (0.3 + Math.random() * 0.7);
 
-      velocities.push(new THREE.Vector3(
-        Math.sin(phi) * Math.cos(theta) * speed,
-        Math.sin(phi) * Math.sin(theta) * speed,
-        Math.cos(phi) * speed
-      ));
+      vx[i] = Math.sin(phi) * Math.cos(theta) * speed;
+      vy[i] = Math.sin(phi) * Math.sin(theta) * speed;
+      vz[i] = Math.cos(phi) * speed;
 
       const mixed = c1.clone().lerp(c2, Math.random());
-      colors[i * 3] = mixed.r; colors[i * 3 + 1] = mixed.g; colors[i * 3 + 2] = mixed.b;
+      colors[i * 3] = mixed.r; 
+      colors[i * 3 + 1] = mixed.g; 
+      colors[i * 3 + 2] = mixed.b;
     }
 
     const geo = new THREE.BufferGeometry();
@@ -1044,19 +1024,20 @@ async function initThreeScene() {
           gl_FragColor = vec4(vColor, smoothstep(0.5, 0.1, d));
         }
       `,
-      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, vertexColors: true
+      transparent: true, 
+      depthWrite: false, 
+      blending: THREE.AdditiveBlending, 
+      vertexColors: true
     });
 
     const points = new THREE.Points(geo, mat);
     scene.add(points);
 
-    explosionPool.push({ points, geo, mat, velocities, life: 3.0, maxLife: 3.0 });
+    explosionPool.push({ points, geo, mat, vx, vy, vz, life: 3.0, maxLife: 3.0 });
   }
 
-  setTimeout(launchRocket, 1000);
-  setInterval(() => {
-    if (Math.random() > 0.2) launchRocket();
-  }, 4500);
+  setTimeout(createExplosion, 1000);
+  setInterval(createExplosion, 3000);
 
   const clock = new THREE.Clock();
   let frameId = null;
@@ -1092,35 +1073,20 @@ async function initThreeScene() {
       l.glow.scale.setScalar(0.8 + twinkle * 0.4);
     }
 
-    for (let i = rocketPool.length - 1; i >= 0; i--) {
-      const r = rocketPool[i];
-      const posArr = r.geo.attributes.position.array;
-      
-      posArr[1] += r.velocityY;
-      r.geo.attributes.position.needsUpdate = true;
-
-      if (posArr[1] >= r.targetY && !r.exploded) {
-        r.exploded = true;
-        createExplosion(posArr[0], posArr[1], posArr[2], r.color1, r.color2);
-        scene.remove(r.points);
-        r.geo.dispose();
-        r.mat.dispose();
-        rocketPool.splice(i, 1);
-      }
-    }
-
     for (let i = explosionPool.length - 1; i >= 0; i--) {
       const exp = explosionPool[i];
       exp.life -= delta;
       
       const posArr = exp.geo.attributes.position.array;
-      for (let j = 0; j < exp.velocities.length; j++) {
-        const v = exp.velocities[j];
-        v.y -= 4.0 * delta;
-        v.multiplyScalar(0.96);
-        posArr[j * 3] += v.x * delta;
-        posArr[j * 3 + 1] += v.y * delta;
-        posArr[j * 3 + 2] += v.z * delta;
+      for (let j = 0; j < 200; j++) {
+        exp.vy[j] -= 4.0 * delta;
+        exp.vx[j] *= 0.96;
+        exp.vy[j] *= 0.96;
+        exp.vz[j] *= 0.96;
+        
+        posArr[j * 3] += exp.vx[j] * delta;
+        posArr[j * 3 + 1] += exp.vy[j] * delta;
+        posArr[j * 3 + 2] += exp.vz[j] * delta;
       }
       exp.geo.attributes.position.needsUpdate = true;
       exp.mat.uniforms.uSize.value = 0.35 * Math.max(0, exp.life / exp.maxLife);
@@ -1208,40 +1174,53 @@ async function initThreeScene() {
 })();
 
 document.addEventListener('DOMContentLoaded', function () {
+  const toggle = document.getElementById('dropdown-toggle');
+  const menu = document.getElementById('dropdown-menu');
+
+  if (toggle && menu) {
+    toggle.addEventListener('click', function (e) {
+      e.stopPropagation();
+      menu.classList.toggle('hidden');
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!menu.contains(e.target) && !toggle.contains(e.target)) {
+        menu.classList.add('hidden');
+      }
+    });
+  }
+
   const track = document.getElementById('ctaTrack');
   const slides = document.querySelectorAll('.cta-slide');
   const dotsContainer = document.getElementById('ctaDots');
-  if (!track || !slides.length || !dotsContainer) return;
 
-  let currentIndex = 0;
-  const total = slides.length;
+  if (track && slides.length && dotsContainer) {
+    let currentIndex = 0;
+    const total = slides.length;
 
-  for (let i = 0; i < total; i++) {
-    const dot = document.createElement('button');
-    dot.classList.add('cta-dot');
-    if (i === 0) dot.classList.add('active');
-    dot.addEventListener('click', function () { goToSlide(i); });
-    dotsContainer.appendChild(dot);
-  }
+    for (let i = 0; i < total; i++) {
+      const dot = document.createElement('button');
+      dot.classList.add('cta-dot');
+      if (i === 0) dot.classList.add('active');
+      dot.setAttribute('role', 'tab');
+      dot.setAttribute('aria-label', 'Slide ' + (i + 1));
+      dot.addEventListener('click', function () { goToSlide(i); });
+      dotsContainer.appendChild(dot);
+    }
 
-  function goToSlide(index) {
-    if (index < 0) index = total - 1;
-    if (index >= total) index = 0;
-    currentIndex = index;
-    track.style.transform = 'translateX(-' + (currentIndex * 100) + '%)';
-    document.querySelectorAll('.cta-dot').forEach(function (dot, i) {
-      dot.classList.toggle('active', i === currentIndex);
-    });
-  }
+    function goToSlide(index) {
+      if (index < 0) index = total - 1;
+      if (index >= total) index = 0;
+      currentIndex = index;
+      track.style.transform = 'translateX(-' + (currentIndex * 100) + '%)';
+      document.querySelectorAll('.cta-dot').forEach(function (dot, i) {
+        dot.classList.toggle('active', i === currentIndex);
+      });
+    }
 
-  let timer = setInterval(function () { goToSlide(currentIndex + 1); }, 6000);
-
-  const slider = document.getElementById('ctaSlider');
-  if (slider) {
-    slider.addEventListener('mouseenter', function () { clearInterval(timer); });
-    slider.addEventListener('mouseleave', function () {
-      timer = setInterval(function () { goToSlide(currentIndex + 1); }, 6000);
-    });
+    setInterval(function () {
+      goToSlide(currentIndex + 1);
+    }, 5000);
   }
 });
 </script>
@@ -1295,7 +1274,9 @@ document.addEventListener('DOMContentLoaded', function () {
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script type="module" src="signup/frontend/app.js"></script>
 <script src="/api/env.js"></script>
-<script src="script.js"></script>
+<script src="bugTrackerSystem.js"></script>
+<script src="search.js"></script>
+<script type="module" src="script.js"></script>
 
 </body>
 </html>
